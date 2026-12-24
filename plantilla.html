@@ -116,6 +116,8 @@ details.ej summary span{display:block;font-size:.85rem;color:var(--mut);font-wei
 .premium{background:var(--ink);border-color:var(--ink);color:#fff}
 .premium p{color:#d5cbd1}
 .grande{font-size:1.7rem;font-weight:800;margin:0 0 12px;color:var(--acc)}
+.ficha{list-style:none;padding:10px 12px;margin:10px 0;background:var(--soft);border-radius:10px;font-size:.88rem}.ficha b{color:var(--ink)}
+.premium button.sec{border-color:transparent}
 .codigo{word-break:break-all;white-space:pre-line}
 .ruta{display:grid;gap:0;border-left:2px solid var(--line);margin-left:8px}
 .hito{position:relative;padding:0 0 18px 22px}
@@ -413,7 +415,9 @@ function video(nombre) {
   caja.append(ver);
   return el('div', {}, caja, el('a', { href: 'https://www.youtube.com/watch?v=' + id, target: '_blank', rel: 'noopener', textContent: 'Abrir en YouTube', className: 'yt' }));
 }
-const detalle = e => [video(e.nombre), txt('p', e.x[1]), txt('p', 'Más fácil: ' + e.x[2]), txt('p', `Descansá ${e.descanso} segundos entre series.`)];
+const extra = e => { if (!pagado(mes)) return []; const x = specs(e, semana);
+  return [el('ul', { className: 'ficha' }, ...[['Trabaja', x.musculos], ['Ritmo', x.ritmo], ['Respiración', x.respira], ['Esfuerzo', x.esfuerzo]].map(([k, v]) => el('li', {}, el('b', { textContent: k }), ' ' + v)))]; };
+const detalle = e => [video(e.nombre), ...extra(e), txt('p', e.x[1]), txt('p', 'Más fácil: ' + e.x[2]), txt('p', `Descansá ${e.descanso} segundos entre series.`)];
 function plegable(titulo, sub, img, contenido) {
   const cuerpo = el('div', { className: 'cuerpo' });
   const d = el('details', { className: 'ej' }, el('summary', {}, el('img', { src: `https://i.ytimg.com/vi/${img}/mqdefault.jpg`, alt: '', loading: 'lazy' }), el('div', {}, txt('strong', titulo), txt('span', sub))), cuerpo);
@@ -451,8 +455,8 @@ function verRutina() {
 
   const aviso = txt('p', '');
   aviso.setAttribute('role', 'status');
-  nodos.push(el('div', { className: 'card' }, txt('h3', 'Guardá tu semana'), txt('p', 'Las 3 rutinas con series y links a los videos.'),
-    el('div', { className: 'par' }, btn('Copiar', () => copiar(texto(a), aviso), 'sec'), btn('Guardar PDF', () => exportar(a, aviso), 'sec')), aviso,
+  nodos.push(el('div', { className: 'card' + (pagado(mes) ? ' premium' : '') }, txt('h3', pagado(mes) ? 'Tu planilla Premium' : 'Guardá tu semana'), txt('p', pagado(mes) ? 'Tu perfil, el mapa del mes, 12 sesiones con ritmo y respiración, y casillas para registrar tu progreso.' : 'Las 3 rutinas con series y links a los videos.'),
+    el('div', { className: 'par' }, btn('Copiar', () => copiar(texto(a), aviso), 'sec'), btn(pagado(mes) ? 'Descargar planilla' : 'Guardar PDF', () => exportar(a, aviso), 'sec')), aviso,
     ...(/Instagram|FBAN|FBAV/.test(navigator.userAgent) ? [txt('p', 'Estás en el navegador de Instagram: si el PDF no se descarga, usá Copiar.')] : [])));
   if (!pagado(mes)) nodos.push(el('div', { className: 'card premium' }, txt('h3', 'Para avanzar de verdad'), txt('p', 'Una semana es el comienzo. La recuperación de fuerza y postura se construye con constancia: el Plan Premium es un plan completo, con variaciones cada semana, para estar en forma mes a mes.'),
     btn('Conocer Premium', () => { semana = 1; verRutina(); })));
@@ -477,7 +481,7 @@ async function pagar(datos, tipo, a, m, aviso) {
   aviso.textContent = 'Procesando tu pago...';
   let r;
   try {
-    const doc = armarPDF(await cargarPDF(), a, [0, 1, 2, 3], m);
+    const doc = armarPremium(await cargarPDF(), a, m);
     r = await (await fetch(CONFIG.servidor, { method: 'POST', body: JSON.stringify({
       id: crypto.randomUUID(), pago: datos, tipo, mes: m, nombre: a.n, enlace: url() + '#yo=' + b64(a), pdf: doc.output('datauristring').split(',')[1] }) })).json();
   } catch (e) {
@@ -514,6 +518,99 @@ function cobro(a) {
     }).catch(() => aviso.textContent = 'No pudimos cargar el formulario de pago. Revisá tu conexión.');
   }
   return el('div', { className: 'card plan destacado' }, ...nodos);
+}
+
+// Detalle premium por ejercicio.
+const MUSCULOS = { sentadilla:'Piernas y glúteos', bisagra:'Glúteos y parte de atrás del muslo', empuje:'Pecho, hombros y brazos', tiron:'Espalda y postura', carga:'Resistencia y abdomen', equilibrio:'Equilibrio y tobillos', escalon:'Piernas y pantorrillas', gluteo:'Glúteos y cadera', centro:'Abdomen profundo y suelo pélvico', piso:'Movilidad' };
+const RESPIRA = { sentadilla:'Inhalá al bajar, exhalá al subir.', bisagra:'Inhalá al inclinarte, exhalá al volver.', empuje:'Inhalá al acercarte, exhalá al empujar.', tiron:'Exhalá al tirar hacia atrás.', carga:'Respirá parejo, sin contener el aire.', equilibrio:'Respirá lento, con la mirada fija.', escalon:'Exhalá al subir.', gluteo:'Exhalá al hacer el esfuerzo.', centro:'Exhalá largo en el esfuerzo, sin empujar hacia afuera.', piso:'Movete al ritmo de tu respiración.' };
+const ESFUERZO = ['5 a 6 de 10', '6 a 7 de 10', '7 de 10', '7 a 8 de 10'];
+const FOCO_SEMANA = ['Aprender la técnica sin apuro', 'Sumar una serie y sostener la forma', 'Probar variaciones más exigentes', 'Más repeticiones con buena técnica'];
+const ENTRADA = [['Marcha suave en el lugar', 2], ['Círculos de hombros y cadera', 2], ['Media sentadilla suave o balanceo de piernas', 1], ['Respiración profunda subiendo los brazos', 1]];
+const SALIDA = [['Caminata lenta por la casa', 2], ['Estirar pecho en el marco de una puerta', 1], ['Estirar gemelos y muslos apoyada en la pared', 2], ['Respiración acostada o sentada', 1]];
+function specs(e, s) {
+  const patron = porNombre(e.nombre).patron;
+  return { musculos: MUSCULOS[patron], respira: RESPIRA[patron], esfuerzo: ESFUERZO[s],
+    ritmo: /repeticiones/.test(e.cuanto) ? '2 segundos de ida, 1 de pausa, 2 de vuelta' : 'Sostenido, sin trabarte' };
+}
+
+// Planilla premium: portada con tu perfil, mapa del mes, guía y una hoja por cada sesión.
+function armarPremium(PDF, a, m) {
+  const doc = new PDF({ unit: 'mm', format: 'a4', compress: true });
+  const vino = [176, 42, 96], tinta = [26, 20, 25], gris = [101, 92, 99], rosa = [251, 238, 243], linea = [220, 212, 216], blanco = [255, 255, 255];
+  const t = (s, x, y, tam, color = tinta, estilo = 'normal', op) => { doc.setFont('helvetica', estilo); doc.setFontSize(tam); doc.setTextColor(...color); doc.text(s, x, y, op); };
+  const parrafo = (s, x, y, ancho, tam = 9.5, color = gris) => { doc.setFont('helvetica', 'normal'); doc.setFontSize(tam); const l = doc.splitTextToSize(s, ancho); t(l, x, y, tam, color); return y + l.length * tam * .45; };
+  const caja = (x, y, w, h, fondo) => { doc.setFillColor(...fondo); doc.roundedRect(x, y, w, h, 2, 2, 'F'); };
+  const raya = (x1, y, x2) => { doc.setDrawColor(...linea); doc.line(x1, y, x2, y); };
+  const casilla = (x, y, w = 4.5) => { doc.setDrawColor(...gris); doc.rect(x, y, w, 4.5); };
+  const titulo = (s, y) => { t(s, 14, y, 14, tinta, 'bold'); doc.setFillColor(...vino); doc.rect(14, y + 2.5, 14, 1.2, 'F'); return y + 11; };
+  const hoja = sub => { doc.addPage(); doc.setFillColor(...vino); doc.rect(0, 0, 210, 16, 'F'); t('MamaFit Premium', 14, 10.5, 11, blanco, 'bold'); t(sub, 196, 10.5, 10, blanco, 'normal', { align: 'right' }); };
+  const semanas = [0, 1, 2, 3].map(s => semanaDe(a, m, s)), l = analizar(a.msg), op = (k, v) => { const q = PREGUNTAS.find(q => q[0] === k); return Array.isArray(v) ? v.map(i => q[2][i]).join(', ') || 'Ninguna' : q[2][v]; };
+
+  // Portada
+  doc.setFillColor(...tinta); doc.rect(0, 0, 210, 72, 'F');
+  doc.addImage(LOGO, 'JPEG', 14, 14, 24, 24);
+  t('MamaFit Premium', 44, 25, 13, [233, 160, 190], 'bold'); t('Plan de entrenamiento personalizado', 44, 33, 10, blanco);
+  t(a.n, 14, 56, 30, blanco, 'bold'); t(`Mes ${m + 1} · 4 semanas · 12 sesiones`, 14, 65, 11, [220, 210, 216]);
+  let y = titulo('Tu perfil', 86);
+  [['Objetivo', op('meta', a.meta)], ['Experiencia', op('nivel', a.nivel)], ['Tiempo por sesión', op('tiempo', a.tiempo)], ['Equipo', op('equipo', a.equipo)], ['Zonas a priorizar', op('zonas', a.zonas)], ['Molestias', op('dolor', a.dolor)], ['Descanso', op('descanso', a.descanso)], ['Último parto', op('parto', a.parto)]]
+    .forEach(([k, v]) => { t(k, 14, y, 9.5, gris); t(String(v), 62, y, 10, tinta, 'bold'); raya(14, y + 2.5, 196); y += 8.5; });
+  y = titulo('Lo que tuvimos en cuenta', y + 7);
+  if (a.msg) y = parrafo(`Nos escribiste: "${a.msg}"`, 14, y, 182, 10, tinta) + 3;
+  [...l.textos, ...consejos(a), ...(!l.textos.length && !consejos(a).length ? ['Armamos el plan según tus respuestas.'] : [])]
+    .forEach(s => { doc.setFillColor(...vino); doc.circle(16, y - 1.2, .9, 'F'); y = parrafo(s, 20, y, 174, 10) + 2; });
+  const nota = get('equipo')?.m === m && get('equipo').nota;
+  if (nota) y = parrafo('Del equipo: ' + nota, 14, y + 4, 182, 10, tinta);
+
+  // Mapa del mes
+  hoja(`${a.n} · Mes ${m + 1}`); y = titulo('Mapa del mes', 30);
+  const primera = new Set(semanas[0].flat().map(e => e.nombre));
+  semanas.forEach((dias, s) => {
+    caja(14, y, 182, 19, s % 2 ? [255, 255, 255] : rosa);
+    t(`Semana ${s + 1} · ${SEMANAS[s]}`, 18, y + 7, 11, tinta, 'bold'); t(`Esfuerzo ${ESFUERZO[s]}`, 192, y + 7, 9.5, vino, 'bold', { align: 'right' });
+    const nuevos = [...new Set(dias.flat().map(e => e.nombre))].filter(n => !primera.has(n)).length;
+    t(`${FOCO_SEMANA[s]}.${s && nuevos ? ` ${nuevos} ejercicios que no hiciste en la semana 1.` : ''}`, 18, y + 14, 9, gris); y += 21;
+  });
+  y = titulo('Tu calendario', y + 8);
+  t('Marcá cada sesión y anotá la fecha. Dejá al menos un día de descanso entre sesiones.', 14, y - 3, 9, gris); y += 4;
+  semanas.forEach((_, s) => { t('Semana ' + (s + 1), 14, y + 3.5, 10, tinta, 'bold'); [0, 1, 2].forEach(d => { casilla(46 + d * 50, y); t(`Día ${d + 1}  ____/____`, 53 + d * 50, y + 3.5, 9, gris); }); y += 10; });
+  y = titulo('Cómo te fuiste sintiendo', y + 8);
+  ['Semana', 'Energía (1-10)', 'Sueño (1-10)', 'Dolor (0-10)', 'Algo para recordar'].forEach((s, i) => t(s, [14, 34, 64, 92, 120][i], y, 9, gris, 'bold'));
+  [1, 2, 3, 4].forEach(s => { y += 11; t(String(s), 14, y - 2, 10); raya(14, y, 196); });
+
+  // Guía
+  hoja(`${a.n} · Guía`); y = titulo('Entrada en calor', 30);
+  const fases = (lista, video) => { const tot = lista.reduce((n, x) => n + x[1], 0); lista.forEach(([n, min]) => { casilla(14, y - 3.5); t(n, 22, y, 10); t(Math.round(min * bloques(a) / tot * 2) / 2 + ' min', 196, y, 10, vino, 'bold', { align: 'right' }); y += 8; }); doc.setFontSize(9.5); doc.setTextColor(...vino); doc.textWithLink('Ver video', 22, y, { url: 'https://youtu.be/' + VIDEOS[video] }); y += 10; };
+  fases(ENTRADA, 'Entrada en calor'); y = titulo('Vuelta a la calma', y + 4); fases(SALIDA, 'Vuelta a la calma');
+  y = titulo('Cómo medir el esfuerzo', y + 4);
+  [['3 a 4', 'Podés cantar. Es el ritmo de entrada en calor.'], ['5 a 6', 'Podés hablar de corrido, pero sentís que trabajás.'], ['7 a 8', 'Te cuesta hablar en frases largas. Las últimas repeticiones piden concentración.'], ['9 a 10', 'No hace falta llegar ahí. Bajá la intensidad.']]
+    .forEach(([n, s]) => { t(n, 14, y, 10, vino, 'bold'); t(s, 34, y, 9.5, gris); y += 7.5; });
+  y = titulo('Frená y consultá si aparece', y + 6);
+  parrafo('Dolor agudo o que aumenta, mareo, falta de aire fuera de lo normal, dolor de pecho, pérdida de líquido o sangrado, o sensación de peso en el suelo pélvico.', 14, y, 182, 10, tinta);
+
+  // Una hoja por sesión
+  semanas.forEach((dias, s) => dias.forEach((ej, d) => {
+    hoja(`Semana ${s + 1} · ${SEMANAS[s]} · Día ${d + 1}`);
+    t(NOMBRE_DIA[d], 14, 26, 15, tinta, 'bold'); t(`Unos ${minutos(ej, a)} min · esfuerzo ${ESFUERZO[s]} · fecha ____/____`, 196, 26, 9.5, gris, 'normal', { align: 'right' });
+    caja(14, 30, 182, 8, rosa); t(`Entrada en calor · ${bloques(a)} min (ver guía)`, 18, 35.3, 9.5, tinta, 'bold'); casilla(188, 31.8);
+    let y = 43;
+    ej.forEach((e, i) => {
+      const x = specs(e, s);
+      t(`${i + 1}. ${e.nombre}`, 14, y, 11, tinta, 'bold'); t(`${e.series} × ${e.cuanto} · descanso ${e.descanso} s`, 196, y, 10, vino, 'bold', { align: 'right' });
+      t(`${x.musculos}  |  Ritmo: ${x.ritmo}`, 14, y + 4.6, 8, gris);
+      t(e.x[1], 14, y + 9, 8.5, tinta);
+      t(x.respira, 14, y + 13.2, 8, gris);
+      t('Más fácil: ' + e.x[2], 14, y + 17.4, 8, gris);
+      doc.setFontSize(8.5); doc.setTextColor(...vino); doc.textWithLink('Ver video', 14, y + 22.4, { url: 'https://youtu.be/' + VIDEOS[e.nombre] });
+      for (let k = 0; k < e.series; k++) { const px = 82 + k * 30; t(`Serie ${k + 1}`, px, y + 22.4, 8, gris); casilla(px + 13, y + 19, 13); }
+      t('Cómo fue: ___', 196, y + 22.4, 8, gris, 'normal', { align: 'right' });
+      raya(14, y + 25.5, 196); y += 30.5;
+    });
+    caja(14, y - 2, 182, 8, rosa); t(`Vuelta a la calma · ${bloques(a)} min (ver guía)`, 18, y + 3.3, 9.5, tinta, 'bold'); casilla(188, y - .2);
+  }));
+
+  const total = doc.getNumberOfPages();
+  for (let p = 1; p <= total; p++) { doc.setPage(p); t(`MamaFit · plan de ${a.n} · no reemplaza a un médico`, 14, 292, 7.5, gris); t(`${p} / ${total}`, 196, 292, 7.5, gris, 'normal', { align: 'right' }); }
+  return doc;
 }
 
 const PITCH = 'Para seguir avanzando en fuerza y recuperación, el Plan Premium suma variaciones cada semana y continuidad mes a mes.';
@@ -588,7 +685,8 @@ function armarPDF(PDF, a, cuales = [semana], m = mes) {
 async function exportar(a, aviso) {
   aviso.textContent = 'Armando el PDF...';
   try {
-    const blob = armarPDF(await cargarPDF(), a).output('blob'), nombre = `MamaFit-semana-${semana + 1}.pdf`;
+    const PDF = await cargarPDF(), premium = pagado(mes);
+    const blob = (premium ? armarPremium(PDF, a, mes) : armarPDF(PDF, a)).output('blob'), nombre = premium ? `MamaFit-plan-mes-${mes + 1}.pdf` : `MamaFit-semana-${semana + 1}.pdf`;
     const file = new File([blob], nombre, { type: 'application/pdf' });
     if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [file] })) {
       try { await navigator.share({ files: [file] }); return aviso.textContent = ''; } catch (e) { if (e.name === 'AbortError') return aviso.textContent = ''; }
