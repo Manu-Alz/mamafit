@@ -7,53 +7,93 @@
 <meta name="description" content="Rutinas de 30 minutos en casa, según cómo estés. La primera semana es gratis.">
 <link rel="icon" href="__LOGO__">
 <style>
-:root{--ink:#1f1a1d;--mut:#655c61;--line:#e7e2e4;--acc:#b02a60;--soft:#f8f5f6;--bg:#fff}
+:root{--ink:#1a1419;--mut:#655c63;--line:#ebe5e7;--acc:#b02a60;--acc2:#8f1f4c;--soft:#f7f3f4;--tinte:#fbeef3}
 *{box-sizing:border-box}
-body{margin:0 auto;max-width:560px;padding:0 20px 48px;font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-header{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);font-weight:700}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif;background:#fff;color:var(--ink);-webkit-font-smoothing:antialiased}
+.ancho{max-width:1000px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .ancho{display:flex;align-items:center;gap:10px;height:62px;font-weight:700;letter-spacing:-.01em}
 header img{border-radius:50%}
-header button{width:auto;margin:0 0 0 auto;padding:6px 12px;font-size:.9rem}
-h1{font-size:1.9rem;line-height:1.2;margin:28px 0 10px}
-h2{font-size:1.25rem;line-height:1.3;margin:36px 0 12px}
-h3{font-size:1.05rem;margin:0 0 4px}
+header button{width:auto;margin:0 0 0 auto;padding:7px 14px;font-size:.9rem}
+main{max-width:560px;margin:0 auto;padding:0 22px 24px;min-height:60vh}
+main.portada{max-width:1000px}
+h1{font-size:1.9rem;line-height:1.15;letter-spacing:-.025em;margin:30px 0 10px}
+h2{font-size:1.45rem;line-height:1.25;letter-spacing:-.02em;margin:36px 0 14px}
+h3{font-size:1.02rem;margin:0 0 4px}
 p{margin:8px 0;color:var(--mut)}
-button{display:block;width:100%;font:inherit;font-weight:600;padding:14px;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer;margin:10px 0}
-button.sec{background:#fff;color:var(--ink);border-color:var(--line)}
-button.op{background:#fff;color:var(--ink);border-color:var(--line);text-align:left;font-weight:500}
-button.op:hover{border-color:var(--acc)}
-button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-input,textarea{width:100%;font:inherit;padding:13px;border-radius:10px;border:1px solid #bdb5b9;color:var(--ink)}
-.foto{display:block;width:220px;height:220px;border-radius:16px;margin:20px auto 0}
-.card{border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
-.gris{background:var(--soft)}
-ol.pasos{list-style:none;padding:0;margin:0;counter-reset:p}
-ol.pasos li{counter-increment:p;display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-ol.pasos li:before{content:counter(p);flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:.9rem;font-weight:700}
-ol.pasos p{margin:2px 0 0}
+button{display:block;width:100%;font:inherit;font-weight:600;padding:14px 22px;border-radius:12px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer;margin:10px 0;transition:background .2s,transform .2s,box-shadow .2s,border-color .2s}
+button:hover{background:var(--acc2);transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(143,31,76,.6)}
+button.sec,button.op{background:#fff;color:var(--ink);border-color:var(--line)}
+button.sec:hover,button.op:hover{background:#fff;border-color:var(--acc);box-shadow:none}
+button.op{text-align:left;font-weight:500}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,textarea{width:100%;font:inherit;padding:13px;border-radius:12px;border:1px solid #c3babf;color:var(--ink)}
+.hero{display:grid;gap:40px;padding:48px 0 24px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,6vw,3.5rem);line-height:1.04;letter-spacing:-.04em;margin:0 0 18px}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero>div>p{font-size:1.15rem;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.cta button{width:auto;margin:0}
+.datos{display:flex;flex-wrap:wrap;gap:18px;list-style:none;padding:0;margin:26px 0 0;font-size:.9rem;color:var(--mut)}
+.datos li:before{content:"✓ ";color:var(--acc);font-weight:700}
+.vista{background:var(--soft);border-radius:24px;padding:20px}
+.vista .hoja{background:#fff;border-radius:16px;padding:18px;box-shadow:0 24px 50px -30px rgba(26,20,25,.45)}
+.fila{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.fila img{width:76px;height:48px;object-fit:cover;border-radius:8px}
+.fila strong{display:block;font-size:.93rem;line-height:1.3}
+.fila span{font-size:.82rem;color:var(--mut)}
+.seccion{padding:44px 0 4px}
+.seccion>h2{margin-top:0}
+.grilla{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:16px;padding:20px;margin:12px 0}
+.grilla>.card{margin:0;transition:transform .25s,box-shadow .25s}
+.grilla>.card:hover{transform:translateY(-4px);box-shadow:0 18px 36px -24px rgba(26,20,25,.4)}
+.num{font-size:.8rem;font-weight:700;color:var(--acc);background:var(--tinte);border-radius:8px;padding:3px 10px;display:inline-block;margin-bottom:12px}
+.plan{display:flex;flex-direction:column;padding:26px}
+.plan.destacado{border:2px solid var(--ink)}
+.plan button{margin:auto 0 0}
+.precio{font-size:2.4rem;font-weight:800;letter-spacing:-.03em;margin:2px 0 8px}
+.checks{list-style:none;padding:0;margin:8px 0 20px}
+.checks li{padding:7px 0 7px 28px;position:relative;color:var(--mut)}
+.checks li:before{content:"✓";position:absolute;left:0;color:var(--acc);font-weight:800}
+.faq{max-width:640px}
+.gris{background:var(--soft);border-color:transparent}
 ul{padding-left:20px;margin:8px 0;color:var(--mut)}
-.precio{font-size:1.6rem;font-weight:700;margin:4px 0}
-.barra{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:18px 0}
-.barra div{height:100%;background:var(--acc)}
+.barra{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:16px 0}
+.barra div{height:100%;background:var(--acc);border-radius:9px;transform-origin:left;animation:llenar 1s ease both}
 .tabs{display:flex;gap:8px;margin:10px 0}
 .tabs button{margin:0;padding:10px 2px;font-size:.95rem}
 .tabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.video{position:relative;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;margin:0 0 12px}
+.video{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;margin:0 0 12px}
 .video img,.video iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
-.video button{position:absolute;inset:0;margin:0;background:rgba(0,0,0,.25);border:0;font-size:1rem}
+.video button{position:absolute;inset:0;margin:0;background:rgba(0,0,0,.25);border:0;border-radius:0}
+.video button:hover{background:rgba(0,0,0,.4);transform:none}
 .yt{font-size:.85rem;color:var(--mut)}
-.chip{display:inline-block;background:var(--soft);border-radius:6px;padding:2px 10px;font-size:.9rem;font-weight:600}
-.reloj{font-size:3.2rem;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
-details{border-bottom:1px solid var(--line);padding:12px 0}
+.chip{display:inline-block;background:var(--soft);border-radius:8px;padding:2px 10px;font-size:.9rem;font-weight:600}
+.reloj{font-size:3.2rem;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+details{border-bottom:1px solid var(--line);padding:16px 0}
 summary{font-weight:600;cursor:pointer}
-footer{margin-top:40px;font-size:.8rem;color:var(--mut);border-top:1px solid var(--line);padding-top:14px}
+footer{margin-top:56px;border-top:1px solid var(--line);padding:22px 0 40px;font-size:.8rem;color:var(--mut)}
+@keyframes subir{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes llenar{from{transform:scaleX(0)}}
+main>*{animation:subir .5s ease both}
+.hero>div:nth-child(2){animation:subir .7s .15s ease both}
+.oculto{opacity:0;transform:translateY(22px)}
+.visible{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
+@media(max-width:759px){.cta button{width:100%}}
+@media(min-width:760px){.hero{grid-template-columns:1.15fr .85fr;padding:76px 0 40px}.tres{grid-template-columns:repeat(3,1fr)}.dos{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.oculto{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<header><img src="__LOGO__" width="36" height="36" alt=""><span>MamaFit</span><button class="sec" id="mio" hidden>Mi rutina</button></header>
+<header><div class="ancho"><img src="__LOGO__" width="34" height="34" alt=""><span>MamaFit</span><button class="sec" id="mio" hidden>Mi rutina</button></div></header>
 <main id="app"></main>
-<footer>MamaFit es una guía de ejercicio y no reemplaza a un médico ni a un fisioterapeuta. Si sentís dolor, mareo o falta de aire fuera de lo normal, frená y consultá. Los videos son de sus autores en YouTube. Tus respuestas se guardan en tu teléfono y solo nos llegan si nos mandás tu código.</footer>
+<footer class="ancho">MamaFit es una guía de ejercicio y no reemplaza a un médico ni a un fisioterapeuta. Si sentís dolor, mareo o falta de aire fuera de lo normal, frená y consultá. Los videos son de sus autores en YouTube. Tus respuestas se guardan en tu teléfono y solo nos llegan si nos mandás tu código.</footer>
 <script>
-const CONFIG = { instagram: 'equipomamafit', precio: 'US$9' };
+// Para cobrar en la página: pegá el link y el product_id de tu producto de Gumroad (con claves de licencia).
+const CONFIG = { instagram: 'equipomamafit', precio: 'US$9', pagoUrl: '', productoId: '' };
+const cobroOnline = () => CONFIG.pagoUrl && CONFIG.productoId;
 const PUBLICA = __PUBLICA__;
 
 // INICIO DATOS
@@ -121,7 +161,7 @@ const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catc
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const txt = (tag, t, c = '') => el(tag, { textContent: t, className: c });
 const btn = (t, f, cls = '') => el('button', { textContent: t, onclick: f, className: cls, type: 'button' });
-const show = (...n) => { app.replaceChildren(...n); mio.hidden = !(get('yo') || get('plan')); window.scrollTo(0, 0); };
+const show = (...n) => { app.className = ''; app.replaceChildren(...n); mio.hidden = !(get('yo') || get('plan')); window.scrollTo(0, 0); };
 const escribir = () => window.open('https://ig.me/m/' + CONFIG.instagram, '_blank', 'noopener');
 const b64 = o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
 const bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
@@ -131,27 +171,37 @@ mio.onclick = () => verRutina();
 function inicio() {
   clearInterval(reloj);
   const empezar = () => pregunta(0, {});
-  const paso = (t, d) => el('li', {}, el('div', {}, txt('h3', t), txt('p', d)));
   const faq = (q, r) => el('details', {}, txt('summary', q), txt('p', r));
-  const lista = (...l) => el('ul', {}, ...l.map(t => txt('li', t)));
-  show(txt('h1', 'Rutinas de 30 minutos para mamás'),
-    txt('p', 'Contestá unas preguntas y recibí una rutina para hacer en casa, según cómo estés. La primera semana es gratis.'),
-    btn('Empezar mi semana gratis', empezar),
-    el('img', { src: '__FOTO__', alt: 'Una mamá sonriendo mientras mira su bíceps', className: 'foto', width: 220, height: 220 }),
-    txt('h2', 'Cómo funciona'),
-    el('ol', { className: 'pasos' },
-      paso('Contanos de vos', 'Preguntas cortas y un mensaje con lo que quieras que sepamos.'),
-      paso('Hacé tu semana gratis', '3 rutinas con video en cada ejercicio.'),
-      paso('Si te gusta, seguí', 'Pedís las semanas 2, 3 y 4, revisadas por nuestro equipo.')),
-    txt('h2', 'Precios'),
-    el('div', { className: 'card' }, txt('h3', 'Semana 1'), txt('div', 'Gratis', 'precio'), lista('3 rutinas de 30 minutos', 'Adaptadas a tus respuestas y tu mensaje', 'Sin registrarte')),
-    el('div', { className: 'card gris' }, txt('h3', 'Semanas 2, 3 y 4'), txt('div', CONFIG.precio, 'precio'), lista('9 rutinas con más vueltas y repeticiones', 'Revisadas y ajustadas por el equipo', 'Pago único, sin suscripción')),
-    btn('Empezar gratis', empezar),
-    txt('h2', 'Preguntas frecuentes'),
-    faq('¿Necesito equipo?', 'No. Con una silla, una pared y una mesada alcanza. Si tenés botellas o una mochila, se usan.'),
-    faq('Nunca entrené, ¿puedo?', 'Sí. Cada ejercicio tiene una versión más fácil.'),
-    faq('Tuve un bebé hace poco', 'Esperá el alta médica antes de empezar. Si ya la tenés, contanos en las preguntas.'),
-    faq('¿Y si algo me duele?', 'Frená y escribinos.'));
+  const lista = (...l) => el('ul', { className: 'checks' }, ...l.map(t => txt('li', t)));
+  const paso = (n, t, d) => el('div', { className: 'card' }, txt('span', 'Paso ' + n, 'num'), txt('h3', t), txt('p', d));
+  const fila = (nombre, cuanto) => el('div', { className: 'fila' }, el('img', { src: `https://i.ytimg.com/vi/${VIDEOS[nombre]}/mqdefault.jpg`, alt: '' }), el('div', {}, txt('strong', nombre), txt('span', cuanto)));
+  const barra = el('div'); barra.style.width = '33%';
+  const titulo = el('h1', {}, 'Rutinas de 30 minutos, ', txt('em', 'pensadas para mamás.'));
+  const seccion = (t, ...n) => el('section', { className: 'seccion' }, txt('h2', t), ...n);
+  show(el('div', { className: 'hero' },
+      el('div', {}, titulo, txt('p', 'Contanos cómo estás y entrená en casa con una rutina adaptada a vos, con video en cada ejercicio.'),
+        el('div', { className: 'cta' }, btn('Empezar semana gratis', empezar), btn('Ver precios', () => document.getElementById('precios').scrollIntoView(), 'sec')),
+        el('ul', { className: 'datos' }, ...['Sin registrarte', 'Sin gimnasio', 'A tu ritmo'].map(t => txt('li', t)))),
+      el('div', { className: 'vista', ariaHidden: 'true' }, el('div', { className: 'hoja' }, txt('h3', 'Semana 1 · Día 1'), el('div', { className: 'barra' }, barra),
+        fila('Puente de cadera', '10 repeticiones'), fila('Flexiones en la mesada', '10 repeticiones'), fila('Equilibrio en un pie', '30 s por lado')))),
+    seccion('Cómo funciona', el('div', { className: 'grilla tres' },
+      paso(1, 'Contanos de vos', 'Preguntas cortas y un mensaje con lo que quieras que sepamos.'),
+      paso(2, 'Hacé tu semana gratis', 'Tres rutinas listas al instante, con video en cada ejercicio.'),
+      paso(3, 'Seguí si te gusta', 'Sumá las semanas 2, 3 y 4 con un pago único.'))),
+    Object.assign(seccion('Precios', el('div', { className: 'grilla dos' },
+      el('div', { className: 'card plan' }, txt('h3', 'Semana 1'), txt('div', 'Gratis', 'precio'), lista('3 rutinas de 30 minutos', 'Adaptadas a tus respuestas y tu mensaje', 'Sin registrarte'), btn('Empezar gratis', empezar, 'sec')),
+      el('div', { className: 'card plan destacado' }, txt('h3', 'Semanas 2, 3 y 4'), txt('div', CONFIG.precio, 'precio'),
+        lista('9 rutinas con más vueltas y repeticiones', cobroOnline() ? 'Se desbloquean apenas pagás' : 'Revisadas y ajustadas por el equipo', 'Pago único, sin suscripción'), btn('Empezar con la semana gratis', empezar)))), { id: 'precios', style: 'scroll-margin-top:70px' }),
+    el('section', { className: 'seccion faq' }, txt('h2', 'Preguntas frecuentes'),
+      faq('¿Necesito equipo?', 'No. Con una silla, una pared y una mesada alcanza. Si tenés botellas o una mochila, se usan.'),
+      faq('Nunca entrené, ¿puedo?', 'Sí. Cada ejercicio tiene una versión más fácil.'),
+      faq('Tuve un bebé hace poco', 'Esperá el alta médica antes de empezar. Si ya la tenés, contanos en las preguntas.'),
+      faq('¿Y si algo me duele?', 'Frená y escribinos.')));
+  app.className = 'portada';
+  if (window.IntersectionObserver) {
+    const ojo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.replace('oculto', 'visible'); ojo.unobserve(e.target); } }), { threshold: .08 });
+    app.querySelectorAll('.seccion').forEach(s => { s.style.animation = 'none'; s.classList.add('oculto'); ojo.observe(s); });
+  }
 }
 
 const P = [
@@ -218,13 +268,46 @@ function video(nombre) {
 const ficha = ({ x, cuanto }) => el('div', { className: 'card' }, video(x[0]), txt('h3', x[0]), txt('span', cuanto, 'chip'), txt('p', x[1]), txt('p', 'Más fácil: ' + x[2]));
 const bloque = (t, items) => el('div', { className: 'card gris' }, el('strong', { textContent: t }), el('ul', {}, ...items.map(x => txt('li', x))));
 
-// Rutina activa: la del link pago, o la semana gratis armada con las respuestas.
+// Rutina activa: la del link del equipo, o la armada con las respuestas (paga si ya hay clave).
 function actual() {
   const plan = get('plan'), yo = get('yo');
   if (plan) return { ...plan, pago: true, clave: 'hechos:' + plan.id };
   if (!yo) return null;
-  return { n: yo.n, l: yo.r[1], d: sugerir(yo.r, yo.msg).dias, pago: false, clave: 'hechos' };
+  return { n: yo.n, l: yo.r[1], d: sugerir(yo.r, yo.msg).dias, pago: !!get('pagado'), clave: 'hechos' };
 }
+
+async function validarClave(clave) {
+  const r = await fetch('https://api.gumroad.com/v2/licenses/verify', { method: 'POST', body: new URLSearchParams({ product_id: CONFIG.productoId, license_key: clave }) });
+  if (r.status === 404) return false;
+  if (!r.ok) throw new Error('sin respuesta');
+  const d = await r.json();
+  return !!(d.success && !d.purchase.refunded && !d.purchase.chargebacked && !d.purchase.disputed);
+}
+
+function cobro() {
+  const titulo = [txt('h3', 'Semanas 2, 3 y 4'), txt('div', CONFIG.precio, 'precio')];
+  if (cobroOnline()) {
+    const inp = el('input', { placeholder: 'Pegá tu clave', autocomplete: 'off' }), aviso = txt('p', '');
+    aviso.setAttribute('role', 'status');
+    const boton = btn('Desbloquear', async () => {
+      const k = inp.value.trim(); if (!k) return inp.focus();
+      boton.disabled = true; aviso.textContent = 'Comprobando...';
+      try {
+        if (await validarClave(k)) { set('pagado', k); return verRutina(); }
+        aviso.textContent = 'Esa clave no es válida. Revisá que esté completa.';
+      } catch { aviso.textContent = 'No pudimos comprobarla. Revisá tu conexión y probá de nuevo.'; }
+      boton.disabled = false;
+    }, 'sec');
+    return el('div', { className: 'card plan destacado' }, ...titulo, txt('p', 'Pago único. Al pagar recibís una clave para desbloquear.'),
+      btn('Pagar ' + CONFIG.precio, () => window.open(CONFIG.pagoUrl, '_blank', 'noopener')), txt('h3', '¿Ya pagaste?'), inp, boton, aviso);
+  }
+  const yo = get('yo'), mensaje = `Hola! Soy ${yo.n} y quiero seguir mi plan.\nMF-${b64([yo.n, ...yo.r, yo.msg])}`, aviso = txt('p', '');
+  return el('div', { className: 'card plan destacado' }, ...titulo,
+    txt('p', 'El equipo revisa tus respuestas, ajusta la rutina y te manda tu link.'),
+    btn('Pedir por Instagram', () => { navigator.clipboard?.writeText(mensaje).then(() => aviso.textContent = 'Pedido copiado. Pegalo en el chat.', () => aviso.textContent = 'Copiá el pedido de abajo y pegalo en el chat.'); escribir(); }), aviso,
+    el('details', {}, txt('summary', 'Ver mi pedido'), el('p', { textContent: mensaje, style: 'word-break:break-all;white-space:pre-line' })));
+}
+
 function rutinaDelDia(p) {
   const vueltas = semana ? 3 : 2, reps = 8 + p.l * 2 + (semana > 1 ? (semana - 1) * 2 : 0);
   const ejercicios = p.d[dia].map(n => { const patron = Object.keys(E).find(k => E[k].some(x => x[0] === n));
@@ -241,13 +324,7 @@ function verRutina() {
     ...(p.nota ? [el('div', { className: 'card gris' }, el('strong', { textContent: 'Del equipo para vos' }), el('p', { textContent: p.nota }))] : []),
     tabs(4, semana, i => `Sem ${i + 1}${i && !p.pago ? ' 🔒' : ''}`, i => { semana = i; verRutina(); })];
   if (semana && !p.pago) {
-    const yo = get('yo'), codigo = 'MF-' + b64([yo.n, ...yo.r, yo.msg]);
-    const mensaje = `Hola! Soy ${yo.n} y quiero seguir mi plan.\n${codigo}`, aviso = txt('p', '');
-    nodos.push(el('div', { className: 'card' }, txt('h3', 'Semanas 2, 3 y 4'), txt('div', CONFIG.precio, 'precio'),
-      txt('p', 'El equipo revisa tus respuestas y tu mensaje, ajusta la rutina y te manda tu link. Pago único.'),
-      el('ul', {}, ...['Tocá el botón: copia tu pedido y abre Instagram.', 'Pegalo en el chat y envialo.', 'Te contamos cómo pagar.'].map(t => txt('li', t))),
-      btn('Copiar pedido y abrir Instagram', () => { navigator.clipboard?.writeText(mensaje).then(() => aviso.textContent = 'Copiado.', () => aviso.textContent = 'No se pudo copiar. Copialo de abajo.'); escribir(); }), aviso,
-      el('details', {}, txt('summary', 'Ver mi pedido'), el('p', { textContent: mensaje, style: 'word-break:break-all;white-space:pre-line' }))));
+    nodos.push(cobro());
   } else {
     const { vueltas, ejercicios } = rutinaDelDia(p);
     nodos.push(tabs(3, dia, i => (hechos[semana + '-' + i] ? '✓ ' : '') + 'Día ' + (i + 1), i => { dia = i; verRutina(); }),
