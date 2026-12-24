@@ -13,16 +13,15 @@ const b64 = u => btoa(String.fromCharCode(...u)).replace(/\+/g, '-').replace(/\/
 leer.onclick = () => {
   let d;
   try { d = JSON.parse(new TextDecoder().decode(bytes(m.value.match(/MF-([\w-]+)/)[1]))); } catch { z.textContent = 'No encontré un pedido válido en ese mensaje.'; return; }
-  const [nombre, edad, nivel, equipo, dolor, parto, meta] = d;
-  const evitar = ['', 'k', 'b', 's'][dolor] + (parto === 1 ? 'p' : '');
-  const choca = x => [...evitar].some(c => x[3].includes(c)) || (x[4] && !equipo);
-  const resumen = el('p', { textContent: `${nombre} · ${['18 a 34', '35 a 49', '50 o más'][edad]} · ${['sin entrenar hace mucho', 'algo cada tanto', 'entrena seguido'][nivel]} · ${equipo ? 'tiene peso en casa' : 'sin equipo'} · molestias: ${['ninguna', 'rodillas', 'espalda', 'hombros o muñecas'][dolor]}${parto === 1 ? ' · posparto con alta' : ''} · quiere: ${OBJETIVOS[meta]}` });
-  const dias = DIAS.map((patrones, i) => {
-    const sel = patrones.map((patron, j) => {
-      const aptos = E[patron].filter(x => !choca(x));
-      const sugerido = aptos.length ? aptos[nivel ? (i + nivel) % aptos.length : 0][0] : '';
+  const [nombre, edad, nivel, equipo, dolor, parto, meta, mensaje = ''] = d;
+  const sug = sugerir([edad, nivel, equipo, dolor, parto, meta], mensaje), choca = x => !sug.apto(x), leido = analizar(mensaje);
+  const resumen = el('div', {}, el('p', { textContent: `${nombre} · ${['18 a 34', '35 a 49', '50 o más'][edad]} · ${['sin entrenar hace mucho', 'algo cada tanto', 'entrena seguido'][nivel]} · ${equipo ? 'tiene peso en casa' : 'sin equipo'} · molestias: ${['ninguna', 'rodillas', 'espalda', 'hombros o muñecas'][dolor]}${parto === 1 ? ' · posparto con alta' : ''} · quiere: ${OBJETIVOS[meta]}` }),
+    el('p', { className: mensaje ? 'alerta' : '', textContent: mensaje ? 'Su mensaje: ' + mensaje : 'No dejó mensaje.' }),
+    ...(leido.alerta ? [el('p', { className: 'alerta', textContent: 'OJO: menciona ' + leido.alerta + '. Preguntale antes de cobrar.' })] : []));
+  const dias = sug.dias.map((sugeridos, i) => {
+    const sel = [...sugeridos, ''].map(nombreEj => {
       const s = el('select', {}, el('option', { value: '', textContent: '(sin ejercicio)' }), ...todos.map(([x, p]) => el('option', { value: x[0], textContent: `${choca(x) ? '⚠ no apto · ' : ''}${p}: ${x[0]}` })));
-      s.value = sugerido; return s;
+      s.value = nombreEj; return s;
     });
     return { sel, caja: el('fieldset', {}, el('legend', { textContent: 'Día ' + (i + 1) }), ...sel) };
   });
