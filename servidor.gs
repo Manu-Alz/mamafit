@@ -14,14 +14,19 @@ function doGet(e) {
 
 function doPost(e) {
   const d = JSON.parse(e.postData.contents), f = d.pago;
-  const r = UrlFetchApp.fetch('https://api.mercadopago.com/v1/payments', {
+  const total = MONTO.toFixed(2);
+  const r = UrlFetchApp.fetch('https://api.mercadopago.com/v1/orders', {
     method: 'post', contentType: 'application/json', muteHttpExceptions: true,
     headers: { Authorization: 'Bearer ' + props().getProperty('MP_ACCESS_TOKEN'), 'X-Idempotency-Key': d.id },
-    payload: JSON.stringify({ transaction_amount: MONTO, token: f.token, installments: 1, payment_method_id: f.payment_method_id,
-      issuer_id: f.issuer_id, payer: f.payer, description: 'MamaFit Premium, mes ' + (d.mes + 1) })
+    payload: JSON.stringify({ type: 'online', processing_mode: 'automatic', total_amount: total, external_reference: d.id,
+      description: 'MamaFit Premium, mes ' + (d.mes + 1), payer: { email: f.payer.email, identification: f.payer.identification },
+      transactions: { payments: [{ amount: total, payment_method: { id: f.payment_method_id, type: d.tipo, token: f.token, installments: 1 } }] } })
   });
-  const pago = JSON.parse(r.getContentText());
-  if (pago.status !== 'approved') return responder({ ok: false, estado: pago.status === 'in_process' ? 'revision' : 'rechazado' });
+  const orden = JSON.parse(r.getContentText());
+  if (orden.status !== 'processed' || orden.status_detail !== 'accredited') {
+    console.log(r.getContentText()); // para ver el motivo en Ejecuciones
+    return responder({ ok: false, estado: orden.status === 'processing' ? 'revision' : 'rechazado' });
+  }
 
   const clave = Utilities.getUuid();
   props().setProperty('k:' + clave, String(d.mes));
