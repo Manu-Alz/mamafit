@@ -15,7 +15,7 @@ const porInstagram = codigo => 'Si preferís Instagram, mandá el código <b>' +
 // Seguimiento: a los 12 y a los 25 días de la compra. Ejecutá activarSeguimiento() una sola vez.
 const SEGUIMIENTO = [
   { dia: 12, asunto: '¿Cómo venís con tu plan?', texto: ['Ya pasaron casi dos semanas. ¿Pudiste hacer las rutinas?', '<b>Respondé este mail</b> contándonos qué te costó, qué te gustó o si algo te molestó, y te ayudamos a ajustarlo.'] },
-  { dia: 25, asunto: 'Se termina tu mes en MamaFit', texto: ['Estás por completar tu plan. ¿Cómo te sentís?', 'Cuando quieras seguir, entrá a <a href="' + WEB + '">MamaFit</a> desde el mismo teléfono y pedí el mes siguiente: trae rutinas, recetas y reto nuevos.'] }
+  { dia: 25, asunto: 'Se termina tu mes en MamaFit', texto: ['Estás por completar tu plan. ¿Cómo te sentís?', 'Para el mes siguiente, abrí <a href="ENLACE">tu cuenta de MamaFit</a> y contanos cómo te fue: con eso armamos tus rutinas, recetas y reto nuevos.'] }
 ];
 function seguimiento() {
   const todo = props().getProperties();
@@ -24,7 +24,7 @@ function seguimiento() {
     if (!paso) return props().deleteProperty(k);
     if ((Date.now() - c.fecha) / 864e5 < paso.dia) return;
     MailApp.sendEmail({ to: c.mail, name: 'MamaFit', subject: paso.asunto,
-      htmlBody: carta('Hola ' + c.nombre, paso.texto.concat(c.codigo ? porInstagram(c.codigo) : [], 'Si no querés recibir estos mails, respondé "no".')) });
+      htmlBody: carta('Hola ' + c.nombre, paso.texto.map(x => x.replace('ENLACE', c.enlace || WEB)).concat(c.codigo ? porInstagram(c.codigo) : [], 'Si no querés recibir estos mails, respondé "no".')) });
     c.enviados++;
     props().setProperty(k, JSON.stringify(c));
   });
@@ -60,7 +60,7 @@ function doPost(e) {
 
   const clave = Utilities.getUuid();
   props().setProperty('k:' + clave, String(d.mes));
-  props().setProperty('s:' + clave, JSON.stringify({ mail: f.payer.email, nombre: limpio(d.nombre), codigo: /^MAMA-[A-Z0-9]{4}$/.test(d.codigo) ? d.codigo : '', fecha: Date.now(), enviados: 0 }));
+  props().setProperty('s:' + clave, JSON.stringify({ enlace: String(d.enlace).indexOf(WEB) === 0 ? d.enlace + '&k=' + clave : WEB, mail: f.payer.email, nombre: limpio(d.nombre), codigo: /^MAMA-[A-Z0-9]{4}$/.test(d.codigo) ? d.codigo : '', fecha: Date.now(), enviados: 0 }));
   const codigo = /^MAMA-[A-Z0-9]{4}$/.test(d.codigo) ? d.codigo : '';
   if (codigo) props().setProperty('c:' + codigo, f.payer.email); // para saber quién escribe por Instagram
   let enviado = true;

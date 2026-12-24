@@ -129,6 +129,7 @@ details.ej summary span{display:block;font-size:.85rem;color:var(--mut);font-wei
 .oferta .checks{margin:16px 0}.oferta .checks li{color:#f3ecf0;border-top:1px solid rgba(255,255,255,.1);padding:10px 0 10px 28px}.oferta .checks li:before{color:#ff9ec3;top:10px}
 .oferta .precio{margin:8px 0 6px}.oferta .precio small{display:block;color:#c9bfc6;font-size:.85rem;font-weight:500;line-height:1.4}
 .oferta button{background:#fff;border-color:#fff;color:var(--ink);margin:8px 0 0}.oferta button:hover{background:#ffe3ee}
+.rol{font-size:.78rem;text-transform:uppercase;letter-spacing:.09em;color:var(--acc);margin:20px 0 6px}
 .codigo{word-break:break-all;white-space:pre-line}
 .ruta{display:grid;gap:0;border-left:2px solid var(--line);margin-left:8px}
 .hito{position:relative;padding:0 0 18px 22px}
@@ -162,22 +163,27 @@ const LOGO = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQg
 // INICIO DATOS
 // Ejercicios: [nombre, cómo, versión fácil, evitar (k rodilla, b espalda, s hombro/muñeca, p posparto), necesita peso, exigente]
 const E = {
- sentadilla:[['Sentarse y pararse de una silla','Pies al ancho de cadera, pecho arriba, empujá el piso.','Ayudate con las manos en los muslos.',''],['Puente de cadera','Boca arriba, pies apoyados, subí la cadera apretando glúteos.','Subí menos.',''],['Sentadilla sumo','Pies más abiertos que la cadera, puntas hacia afuera, bajá con la espalda larga.','Bajá menos.','k'],['Sentadilla con peso al pecho','Abrazá un bidón o mochila y bajá como para sentarte.','Sin peso.','k',1],['Sentadilla en pared','Espalda apoyada en la pared, bajá un poco y sostené.','Más arriba y menos tiempo.','k',0,1]],
- bisagra:[['Bisagra de cadera','Llevá la cola atrás con la espalda larga y volvé apretando glúteos.','Con las manos en una mesa.',''],['Puente de cadera con pausa','Subí la cadera y sostené 3 segundos.','Sin pausa.',''],['Buenos días sin peso','Manos en el pecho, incliná el tronco con la espalda recta y volvé.','Inclinate menos.','b'],['Peso muerto con dos botellas','Rodillas apenas flexionadas, el peso cerca de las piernas.','Sin peso.','b',1,1]],
- empuje:[['Flexiones en la pared','Cuerpo en línea, acercá el pecho a la pared.','Parate más cerca.','s'],['Puños al frente','Sentada erguida, extendé un brazo y después el otro, despacio.','Menos recorrido.',''],['Flexiones en la mesada','Igual que en la pared, con las manos en una superficie firme.','Volvé a la pared.','sp'],['Empuje de botellas sobre la cabeza','Sentada, subí sin arquear la espalda.','Un brazo por vez.','sb',1],['Elevaciones laterales con botellas','Brazos a los lados hasta la altura de los hombros y bajá lento.','Sin peso.','s',1],['Fondos en silla','Manos en el borde de una silla firme, doblá los codos hacia atrás.','Flexioná menos.','sp',0,1],['Flexiones de rodillas','En el piso, rodillas apoyadas y cuerpo en línea.','Volvé a la mesada.','sp',0,1]],
- tiron:[['Juntar omóplatos','Codos a los lados, apretá la espalda 3 segundos.','Sin sostener.',''],['Ángeles en la pared','Espalda en la pared, subí y bajá los brazos en forma de W.','Sin llegar tan arriba.','s'],['Remo con mochila','Inclinada con una mano apoyada, llevá el codo hacia la cadera.','Mochila más liviana.','s',1],['Remo con dos botellas','Tronco inclinado, llevá los dos codos hacia atrás.','Menos inclinada.','sb',1,1]],
- carga:[['Caminata alta en el lugar','Rodillas arriba, abdomen firme, brazos activos.','Apoyate en la pared.',''],['Pasos laterales','Paso al costado y junto, con las rodillas suaves.','Pasos más cortos.',''],['Jumping jack sin salto','Abrí una pierna por vez mientras subís los brazos.','Sin levantar los brazos.',''],['Caminata cargando bolsas','Una bolsa en cada mano, hombros atrás, pasos cortos.','Menos peso.','s',1]],
- equilibrio:[['Equilibrio en un pie','Cerca de una pared, sostené de cada lado.','Con un dedo en la pared.',''],['Caminar en línea','Talón contra punta, mirando al frente.','Rozando la pared.',''],['El reloj','Parada en un pie, tocá con el otro hacia adelante, al costado y atrás.','Agarrada de una silla.','k',0,1]],
- escalon:[['Elevación de talones','Subí a las puntas y bajá lento.','Apoyada en una silla.',''],['Subir un escalón','Subí apoyando todo el pie y bajá despacio. Alterná.','Agarrada de la baranda.','k'],['Zancada hacia atrás','Un paso atrás, bajá las dos rodillas y volvé.','Agarrada de una silla y bajando poco.','kp',0,1]],
- gluteo:[['Pierna al costado','Parada, abrí la pierna sin inclinar el cuerpo.','Menos altura.',''],['Almeja','De costado, rodillas dobladas, abrí la de arriba sin mover la cadera.','Abrí menos.',''],['Patada de glúteo','En cuatro apoyos, llevá una pierna atrás y arriba.','Sin subir tanto.','ks'],['Puente a un pie','Un pie apoyado, la otra pierna en el aire.','Con los dos pies.','bp',0,1]],
- centro:[['Respiración con abdomen','Exhalá largo llevando el ombligo suave hacia adentro.','Acostada.',''],['Báscula pélvica','Boca arriba, apoyá y despegá suave la zona baja de la espalda.','Movimiento más chico.',''],['Ejercicios de Kegel','Contraé el suelo pélvico, sostené y soltá del todo.','Sostené menos.',''],['Perro y pájaro','En cuatro apoyos, estirá brazo y pierna contrarios.','Solo la pierna.','ks'],['Dead bug','Boca arriba, bajá brazo y pierna contrarios sin arquear.','Solo los brazos.','p',0,1],['Plancha inclinada','Manos en la mesada, cuerpo en línea, respirando.','Contra la pared.','sp'],['Plancha lateral de rodillas','De costado, sobre el codo y las rodillas, subí la cadera.','Sostené menos.','sp',0,1]],
- piso:[['Rodar y sentarse','En la cama o colchoneta, girá de costado y sentate empujando con la mano.','Más lento.',''],['Gato camello','En cuatro apoyos, redondeá y estirá la espalda con la respiración.','Sentada en una silla.','s'],['Levantarse del piso','Bajá a una rodilla, sentate y volvé a pararte, cambiando de lado.','Usá una silla firme.','k']]
+ sentadilla:[["Sentadilla libre","Pies al ancho de cadera, cola atrás y bajá hasta donde controles.","Tocando una silla.","k"],['Sentarse y pararse de una silla','Pies al ancho de cadera, pecho arriba, empujá el piso.','Ayudate con las manos en los muslos.',''],['Sentadilla sumo','Pies más abiertos que la cadera, puntas hacia afuera, bajá con la espalda larga.','Bajá menos.','k'],['Sentadilla con peso al pecho','Abrazá un bidón o mochila y bajá como para sentarte.','Sin peso.','k',1],['Sentadilla en pared','Espalda apoyada en la pared, bajá un poco y sostené.','Más arriba y menos tiempo.','k',0,1]],
+ bisagra:[['Bisagra de cadera','Llevá la cola atrás con la espalda larga y volvé apretando glúteos.','Con las manos en una mesa.',''],['Buenos días sin peso','Manos en el pecho, incliná el tronco con la espalda recta y volvé.','Inclinate menos.','b'],['Peso muerto con dos botellas','Rodillas apenas flexionadas, el peso cerca de las piernas.','Sin peso.','b',1,1]],
+ empuje:[["Press de pecho en el piso","Boca arriba, subí las botellas sobre el pecho y bajá hasta apoyar los codos.","Sin peso.","s",1],["Extensión de tríceps","Sentada, bajá la botella detrás de la cabeza y estirá el brazo.","Con las dos manos.","s",1],['Flexiones en la pared','Cuerpo en línea, acercá el pecho a la pared.','Parate más cerca.','s'],['Puños al frente','Sentada erguida, extendé un brazo y después el otro, despacio.','Menos recorrido.',''],['Flexiones en la mesada','Igual que en la pared, con las manos en una superficie firme.','Volvé a la pared.','sp'],['Empuje de botellas sobre la cabeza','Sentada, subí sin arquear la espalda.','Un brazo por vez.','sb',1],['Elevaciones laterales con botellas','Brazos a los lados hasta la altura de los hombros y bajá lento.','Sin peso.','s',1],['Fondos en silla','Manos en el borde de una silla firme, doblá los codos hacia atrás.','Flexioná menos.','sp',0,1],['Flexiones de rodillas','En el piso, rodillas apoyadas y cuerpo en línea.','Volvé a la mesada.','spk',0,1]],
+ tiron:[["Curl de bíceps con botellas","Codos pegados al cuerpo, subí y bajá lento.","Un brazo por vez.","s",1],["Jalón con toalla","Boca abajo, estirá una toalla adelante y llevala hacia el pecho juntando omóplatos.","Sentada, sin inclinarte.","sbp"],['Juntar omóplatos','Codos a los lados, apretá la espalda 3 segundos.','Sin sostener.',''],['Ángeles en la pared','Espalda en la pared, subí y bajá los brazos en forma de W.','Sin llegar tan arriba.','s'],['Remo con mochila','Inclinada con una mano apoyada, llevá el codo hacia la cadera.','Mochila más liviana.','s',1],['Remo con dos botellas','Tronco inclinado, llevá los dos codos hacia atrás.','Menos inclinada.','sb',1,1]],
+ carga:[["Paso y toque con brazos","Paso al costado, juntá el otro pie y acompañá con los brazos.","Sin brazos.",""],["Rodilla al codo de pie","Llevá una rodilla hacia el codo contrario sin encorvarte.","Tocando la rodilla con la mano.","p"],['Caminata alta en el lugar','Rodillas arriba, abdomen firme, brazos activos.','Apoyate en la pared.',''],['Pasos laterales','Paso al costado y junto, con las rodillas suaves.','Pasos más cortos.',''],['Jumping jack sin salto','Abrí una pierna por vez mientras subís los brazos.','Sin levantar los brazos.',''],['Caminata cargando bolsas','Una bolsa en cada mano, hombros atrás, pasos cortos.','Menos peso.','s',1]],
+ equilibrio:[["Equilibrio en tándem","Un pie justo delante del otro, mirando un punto fijo.","Con un dedo en la pared.",""],['Equilibrio en un pie','Cerca de una pared, sostené de cada lado.','Con un dedo en la pared.',''],['Caminar en línea','Talón contra punta, mirando al frente.','Rozando la pared.',''],['El reloj','Parada en un pie, tocá con el otro hacia adelante, al costado y atrás.','Agarrada de una silla.','k',0,1]],
+ escalon:[["Sentadilla dividida","Un pie adelante y otro atrás, bajá derecho y subí sin mover los pies.","Agarrada de una silla y bajando poco.","kp",0,1],['Elevación de talones','Subí a las puntas y bajá lento.','Apoyada en una silla.',''],['Subir un escalón','Subí apoyando todo el pie y bajá despacio. Alterná.','Agarrada de la baranda.','k'],['Zancada hacia atrás','Un paso atrás, bajá las dos rodillas y volvé.','Agarrada de una silla y bajando poco.','kp',0,1]],
+ gluteo:[["Puente de cadera","Boca arriba, pies apoyados, subí la cadera apretando glúteos.","Subí menos.",""],["Extensión de cadera de pie","Agarrada de una silla, llevá la pierna atrás sin arquear la espalda.","Menos altura.",""],["Puente de cadera con pausa","Subí la cadera y sostené 3 segundos arriba.","Sin pausa.",""],["Abducción acostada","De costado, subí la pierna de arriba estirada y bajá lento.","Con la pierna doblada.",""],['Pierna al costado','Parada, abrí la pierna sin inclinar el cuerpo.','Menos altura.',''],['Almeja','De costado, rodillas dobladas, abrí la de arriba sin mover la cadera.','Abrí menos.',''],['Patada de glúteo','En cuatro apoyos, llevá una pierna atrás y arriba.','Sin subir tanto.','ks'],['Puente a un pie','Un pie apoyado, la otra pierna en el aire.','Con los dos pies.','bp',0,1]],
+ centro:[["Marcha acostada","Boca arriba, levantá un pie por vez sin mover la cadera.","Apenas despegando el talón.",""],["Deslizamiento de talones","Boca arriba, estirá una pierna deslizando el talón y volvé.","Menos recorrido.",""],['Respiración con abdomen','Exhalá largo llevando el ombligo suave hacia adentro.','Acostada.',''],['Báscula pélvica','Boca arriba, apoyá y despegá suave la zona baja de la espalda.','Movimiento más chico.',''],['Ejercicios de Kegel','Contraé el suelo pélvico, sostené y soltá del todo.','Sostené menos.',''],['Perro y pájaro','En cuatro apoyos, estirá brazo y pierna contrarios.','Solo la pierna.','ks'],['Dead bug','Boca arriba, bajá brazo y pierna contrarios sin arquear.','Solo los brazos.','p',0,1],['Plancha inclinada','Manos en la mesada, cuerpo en línea, respirando.','Contra la pared.','sp'],['Plancha lateral de rodillas','De costado, sobre el codo y las rodillas, subí la cadera.','Sostené menos.','spk',0,1]],
+ piso:[["Rotación torácica acostada","De costado, abrí el brazo de arriba hacia atrás siguiéndolo con la mirada.","Menos recorrido.",""],["Estiramiento de cadera de rodillas","Una rodilla apoyada, llevá la cadera hacia adelante sin arquear.","De pie, con un paso largo.","k"],['Rodar y sentarse','En la cama o colchoneta, girá de costado y sentate empujando con la mano.','Más lento.',''],['Gato camello','En cuatro apoyos, redondeá y estirá la espalda con la respiración.','Sentada en una silla.','s'],['Levantarse del piso','Bajá a una rodilla, sentate y volvé a pararte, cambiando de lado.','Usá una silla firme.','k']]
 };
-const VIDEOS = {"Sentarse y pararse de una silla":"I63oel2pBKM","Sentadilla con peso al pecho":"VYES62_3qXw","Puente de cadera":"uuiN9NRFMBo","Bisagra de cadera":"C5uKeqEsWSw","Peso muerto con dos botellas":"67wr8i9lpUg","Puente de cadera con pausa":"UJd09Yn6Ixg","Flexiones en la pared":"JkBOBJjb28w","Flexiones en la mesada":"uaLRu1_aMuc","Empuje de botellas sobre la cabeza":"7UtpqhVAK_k","Puños al frente":"q9xHn_cxkls","Remo con mochila":"nx-HswVw9fw","Juntar omóplatos":"iAkoHH49mpE","Caminata cargando bolsas":"qp8eGtTdmXM","Caminata alta en el lugar":"MXZdRWzox1k","Equilibrio en un pie":"h9XRMF8JCsY","Caminar en línea":"NYxblMZF5ik","Subir un escalón":"SCj5DaQARuM","Elevación de talones":"xDrezw4UkoE","Pierna al costado":"_V98Z1J_jlQ","Puente a un pie":"gKuMm9LpA10","Perro y pájaro":"YHehHSKJyHg","Respiración con abdomen":"bL3SBo5ZSUU","Plancha inclinada":"BXnjFn-b9f0","Levantarse del piso":"ygPEr_KIKzk","Rodar y sentarse":"R2oDnYyWCsg",
+const VIDEOS = {"Sentadilla libre":"MY7ZE1iBV28","Sentadilla dividida":"xfjksBPIic8","Extensión de cadera de pie":"QkV5YiwF9ds","Abducción acostada":"dILxTvY88uI","Press de pecho en el piso":"y9XAsTx3XxQ","Curl de bíceps con botellas":"Fgm1Kd86Wl8","Extensión de tríceps":"elpZvuK2ksU","Marcha acostada":"xfYGsN-nhUw","Deslizamiento de talones":"t2sYmCjr7Hs","Paso y toque con brazos":"wH9hsR7Ck_M","Rodilla al codo de pie":"cUQPUx5n0LY","Equilibrio en tándem":"EmMzmoO9Zwc","Rotación torácica acostada":"otIHVtUbG58","Estiramiento de cadera de rodillas":"-B18vcyiHck","Jalón con toalla":"qHT4bRrItko","Sentarse y pararse de una silla":"I63oel2pBKM","Sentadilla con peso al pecho":"VYES62_3qXw","Puente de cadera":"uuiN9NRFMBo","Bisagra de cadera":"C5uKeqEsWSw","Peso muerto con dos botellas":"67wr8i9lpUg","Puente de cadera con pausa":"UJd09Yn6Ixg","Flexiones en la pared":"JkBOBJjb28w","Flexiones en la mesada":"uaLRu1_aMuc","Empuje de botellas sobre la cabeza":"7UtpqhVAK_k","Puños al frente":"q9xHn_cxkls","Remo con mochila":"nx-HswVw9fw","Juntar omóplatos":"iAkoHH49mpE","Caminata cargando bolsas":"qp8eGtTdmXM","Caminata alta en el lugar":"MXZdRWzox1k","Equilibrio en un pie":"h9XRMF8JCsY","Caminar en línea":"NYxblMZF5ik","Subir un escalón":"SCj5DaQARuM","Elevación de talones":"xDrezw4UkoE","Pierna al costado":"_V98Z1J_jlQ","Puente a un pie":"gKuMm9LpA10","Perro y pájaro":"YHehHSKJyHg","Respiración con abdomen":"bL3SBo5ZSUU","Plancha inclinada":"BXnjFn-b9f0","Levantarse del piso":"ygPEr_KIKzk","Rodar y sentarse":"R2oDnYyWCsg",
 "Sentadilla en pared":"xLpqXW2We-A","Sentadilla sumo":"GAppZ0-rdYE","Buenos días sin peso":"Ram9RfFETXQ","Flexiones de rodillas":"QjN9gIpaOAQ","Elevaciones laterales con botellas":"NX4twx9uRok","Fondos en silla":"7VuY1uy5Odw","Ángeles en la pared":"dcSjjm8eOAs","Remo con dos botellas":"515OE9PadK4","Jumping jack sin salto":"IRi-kDzjcM4","Pasos laterales":"vyls8Cess5Y","Zancada hacia atrás":"luwIDrRXnkQ","Almeja":"tXbePR9szKs","Patada de glúteo":"jX4ojYiFYAg","Dead bug":"XkTtXA3-IqU","Plancha lateral de rodillas":"NA5Ms11e6-M","Báscula pélvica":"CHKV5MeUYX4","Ejercicios de Kegel":"G0EGSskvU4A","Gato camello":"J99uL4J5khE","El reloj":"9K3sJL9eaIc",
 "Entrada en calor":"NOzfSWl8TWM","Vuelta a la calma":"3zwKbroBGGk"};
-const DIAS = [['sentadilla','empuje','bisagra','centro','equilibrio','gluteo','carga'],['escalon','tiron','gluteo','piso','carga','centro','equilibrio'],['bisagra','empuje','sentadilla','carga','tiron','equilibrio','centro']];
-const NOMBRE_DIA = ['Fuerza de base','Postura y piernas','Cuerpo completo'];
+const DIAS = [
+ { act: 'centro', principal: ['sentadilla', 'empuje'], comp: ['gluteo', 'bisagra', 'escalon'], fin: 'carga' },
+ { act: 'piso', principal: ['bisagra', 'tiron'], comp: ['gluteo', 'escalon', 'empuje'], fin: 'equilibrio' },
+ { act: 'centro', principal: ['escalon', 'empuje'], comp: ['sentadilla', 'tiron', 'gluteo'], fin: 'carga' }
+];
+const AISLADOS = ['Elevación de talones', 'Extensión de tríceps', 'Curl de bíceps con botellas', 'Elevaciones laterales con botellas', 'Puños al frente'];
+const NOMBRE_DIA = ['Piernas y empuje', 'Glúteos, espalda y postura', 'Cuerpo completo'];
 const SEMANAS = ['Activar','Construir','Fortalecer','Consolidar'];
 const CALOR = ['Marcha suave en el lugar','Círculos de hombros y cadera','Media sentadilla suave o balanceo de piernas','Respiración profunda subiendo los brazos'];
 const CALMA = ['Caminata lenta por la casa','Estirar pecho en el marco de una puerta, sin forzar','Estirar gemelos y muslos apoyada en la pared','Respiración acostada o sentada'];
@@ -242,42 +248,67 @@ function evitarDe(a) {
 }
 const apto = (x, a) => ![...evitarDe(a)].some(c => x[3].includes(c)) && (!x[4] || a.equipo === 1);
 
-// a = respuestas; mes y semana empiezan en 0. Devuelve los 3 días de esa semana.
+// a = respuestas; mes y semana empiezan en 0. Devuelve los 3 días de esa semana, ordenados por bloques.
+// Criterio: los ejercicios principales se repiten 2 semanas (para progresar) y el resto varía cada semana.
 function sugerir(a, mes, semana) {
-  const l = analizar(a.msg), giro = mes * 4 + semana;
-  const cuantos = a.tiempo === 0 || l.corto ? 4 : a.tiempo === 2 ? 7 : 5;
-  const extras = [...l.extras, ...(a.sintomas.includes(0) ? ['Ejercicios de Kegel'] : []), ...(a.sintomas.includes(1) || (a.meta === 0 && a.parto) ? ['Respiración con abdomen'] : [])];
+  const l = analizar(a.msg), giro = mes * 4 + semana, fase = mes * 2 + Math.floor(semana / 2);
+  const corto = a.tiempo === 0 || l.corto, largo = a.tiempo === 2;
+  const extras = [...new Set([...l.extras, ...(a.sintomas.includes(0) ? ['Ejercicios de Kegel'] : []), ...(a.sintomas.includes(1) || (a.meta === 0 && a.parto) ? ['Respiración con abdomen'] : [])])];
   const focos = [...new Set([...l.focos, ...a.zonas.map(i => ['gluteo','escalon','centro','empuje','tiron','equilibrio'][i]), ['centro','empuje','carga',null,'carga'][a.meta]].filter(Boolean))].slice(0, 3);
-  const exigente = a.nivel > 0 || giro >= 2, usados = new Set(); // lo ya puesto en días anteriores
-  return DIAS.map((patrones, d) => {
+  const costosos = (a.cuesta || []).map(i => ['sentadilla','empuje','equilibrio','centro','escalon'][i]);
+  const exigente = a.nivel > 0 || giro >= 2, usados = new Set();
+  return DIAS.map((dia, d) => {
     const elegidos = [];
-    const fijo = [...new Set(extras)][d % Math.max(1, new Set(extras).size)];
-    if (fijo && apto(porNombre(fijo).x, a)) elegidos.push(fijo);
-    const orden = [...patrones.slice(0, 3), ...focos.slice(d % 2), ...focos.slice(0, d % 2), ...patrones.slice(3)];
-    for (const p of orden) {
-      if (elegidos.length >= cuantos) break;
-      const ok = E[p].filter(x => apto(x, a) && (exigente || !x[5]) && !elegidos.includes(x[0]));
+    const poner = (patron, indice, principal) => {
+      let ok = E[patron].filter(x => apto(x, a) && (exigente && !costosos.includes(patron) || !x[5]) && !elegidos.includes(x[0]));
+      if (principal && ok.some(x => !AISLADOS.includes(x[0]))) ok = ok.filter(x => !AISLADOS.includes(x[0])); // fuerza principal: multiarticular si se puede
+      if (costosos.includes(patron)) ok = ok.slice(0, 2); // lo que costó: versiones más simples
       const frescos = ok.filter(x => !usados.has(x[0])), de = frescos.length ? frescos : ok;
-      if (de.length) elegidos.push(de[(giro + d + a.nivel) % de.length][0]);
-    }
+      if (!de.length) return false;
+      elegidos.push(de[(indice + d) % de.length][0]);
+      return true;
+    };
+    // Activación
+    const fijo = extras[d % Math.max(1, extras.length)];
+    if (fijo && apto(porNombre(fijo).x, a)) elegidos.push(fijo); else poner(dia.act, giro);
+    // Fuerza principal
+    dia.principal.forEach(p => poner(p, fase + a.nivel, true));
+    // Complementarios, con prioridad a las zonas elegidas
+    const cuantos = elegidos.length + (corto ? 1 : largo ? 3 : 2);
+    for (const p of [...focos.slice(d % 2), ...focos.slice(0, d % 2), ...dia.comp, ...Object.keys(E)]) { if (elegidos.length >= cuantos) break; poner(p, giro + a.nivel); }
+    // Cierre
+    if (!corto) poner(dia.fin, giro);
     elegidos.forEach(n => usados.add(n));
     return elegidos;
   });
 }
 
-// Series, repeticiones y descanso según la semana y las respuestas.
-function dosis(nombre, a, mes, semana) {
+// Bloque al que pertenece cada ejercicio según su lugar en la sesión.
+function bloqueDe(nombres) {
+  let fuerza = 0;
+  return nombres.map((n, i) => {
+    const p = porNombre(n).patron;
+    if (i === 0 && (p === 'centro' || p === 'piso')) return 'Activación';
+    if (i === nombres.length - 1 && (p === 'carga' || p === 'equilibrio')) return 'Cierre';
+    return fuerza++ < 2 ? 'Fuerza principal' : 'Complementarios';
+  });
+}
+
+// Series, repeticiones y descanso según el bloque, la semana y las respuestas.
+function dosis(nombre, a, mes, semana, rol) {
   const l = analizar(a.msg), patron = porNombre(nombre).patron, avance = semana + Math.min(mes, 3);
-  let series = semana || mes ? 3 : 2;
-  if (a.tiempo === 0 || l.corto) series = 2;
-  if ((a.descanso === 2 || l.suave) && series > 1) series = Math.max(2, series - 1);
+  const corto = a.tiempo === 0 || l.corto, cansada = a.descanso === 2 || l.suave;
+  let series = rol === 'Fuerza principal' ? (semana || mes ? 3 : 2) : 2;
+  if (rol === 'Complementarios' && a.tiempo === 2 && (semana || mes)) series = 3;
+  if (corto) series = rol === 'Activación' ? 1 : 2;
+  if (cansada && series > 2) series = 2;
   // Cómo le fue en los meses anteriores: -1 difícil, 0 justo, 1 fácil.
   const ajuste = Object.entries(a.ajustes || {}).reduce((t, [n, v]) => Number(n) <= mes ? t + v : t, 0);
   const seg = Math.max(20, 25 + a.nivel * 5 + avance * 5 + ajuste * 5);
   const porTiempo = { equilibrio: seg + ' s por lado', carga: seg + 15 + ' s' }[patron]
-    || (nombre === 'Sentadilla en pared' || nombre.startsWith('Plancha') ? seg - 10 + ' s' : '');
-  const reps = patron === 'piso' ? 4 + Math.floor(avance / 2) + ' repeticiones' : Math.max(6, 8 + a.nivel * 2 + avance + ajuste * 2) + ' repeticiones';
-  return { series, cuanto: porTiempo || reps, descanso: a.nivel === 2 && !l.suave ? 30 : 45 };
+    || (nombre === 'Sentadilla en pared' || nombre.startsWith('Plancha') ? Math.max(15, seg - 10) + ' s' : '');
+  const reps = patron === 'piso' ? 6 + Math.floor(avance / 2) + ' repeticiones' : Math.max(6, 8 + a.nivel * 2 + avance + ajuste * 2) + ' repeticiones';
+  return { rol, series, cuanto: porTiempo || reps, descanso: a.nivel === 2 && !l.suave ? 30 : 45 };
 }
 const bloques = a => a.tiempo === 0 || analizar(a.msg).corto ? 4 : 6; // minutos de entrada en calor y de calma
 const minutos = (ejercicios, a) => Math.round((bloques(a) * 2 + ejercicios.reduce((t, e) => t + e.series * (45 + e.descanso), 0) / 60) / 5) * 5;
@@ -484,7 +515,7 @@ function revisar(a) {
 // Semana activa: la que armó el equipo (link) o la generada con las respuestas.
 function semanaDe(a, m, s) {
   const eq = get('equipo'), propia = eq && eq.m === m;
-  return (propia ? eq.d[s] : sugerir(a, m, s)).map(nombres => nombres.filter(porNombre).map(n => ({ nombre: n, x: porNombre(n).x, ...dosis(n, a, m, s) })));
+  return (propia ? eq.d[s] : sugerir(a, m, s)).map(nombres => { const l = nombres.filter(porNombre), rol = bloqueDe(l); return l.map((n, i) => ({ nombre: n, x: porNombre(n).x, ...dosis(n, a, m, s, rol[i]) })); });
 }
 const pagado = m => get('equipo')?.m >= m || (get('meses') || []).length > m;
 const dosisTexto = e => `${e.series} series × ${e.cuanto}`;
@@ -512,6 +543,56 @@ function miCodigo() {
   return c;
 }
 
+// Control de fin de mes: sus respuestas arman el mes siguiente.
+const CONTROL = [
+ ['intensidad','¿Cómo te resultó el mes?',['Me costó mucho','Estuvo justo','Me quedó fácil']],
+ ['sesiones','¿Cuántas sesiones pudiste hacer?',['4 o menos','5 a 8','9 a 12']],
+ ['dolor','¿Te molesta algo ahora?',['Rodillas','Espalda baja','Cuello u hombros','Muñecas'],true,'Si no te molesta nada, tocá Siguiente.'],
+ ['cuesta','¿Qué movimientos te costaron?',['Sentadillas','Empujes y flexiones','Equilibrio','Abdomen','Escalones y zancadas'],true,'El próximo mes te damos versiones más simples de esos.'],
+ ['mejoras','¿Qué notaste mejor?',['Más fuerza','Más energía','Menos dolor','Mejor postura','Duermo mejor','Todavía nada'],true],
+ ['sintomas','¿Te pasa alguna de estas cosas?',['Pérdidas de orina al toser o saltar','Abdomen separado (diástasis)','Cicatriz de cesárea que molesta'],true,'Si ninguna, tocá Siguiente.'],
+ ['descanso','¿Cómo venís de descanso?',['Duermo bastante bien','Duermo poco','Estoy agotada']],
+ ['peso','¿Querés anotar tu peso?'],
+ ['salud','¿Apareció algo de esto? Embarazo, problema cardíaco, presión sin controlar, cirugía reciente o indicación médica de no hacer fuerza.',['No','Sí']],
+ ['msg','¿Algo más para tu próximo mes?']
+];
+function control(m, i = 0, c) {
+  const a = yo();
+  c ||= { ...(a.controles?.[m] || { dolor: [...a.dolor], sintomas: [...a.sintomas], cuesta: [], mejoras: [] }) };
+  const [clave, texto, ops, varias, ayuda] = CONTROL[i];
+  const seguir = () => i + 1 < CONTROL.length ? control(m, i + 1, c) : cerrar();
+  const cerrar = () => {
+    const guardar = () => {
+      set('yo', { ...a, dolor: c.dolor, sintomas: c.sintomas, descanso: c.descanso, msg: c.msg, cuesta: c.cuesta,
+        ajustes: { ...a.ajustes, [m]: c.sesiones ? c.intensidad - 1 : Math.min(c.intensidad - 1, 0) }, controles: { ...a.controles, [m]: c } });
+      mes = m; semana = dia = 0; set('mes', m); verRutina();
+    };
+    const alerta = analizar(c.msg).alerta;
+    if (alerta) return show(txt('h2', 'Una pregunta antes de seguir'), txt('p', `Mencionás ${alerta}. ¿Es algo que te pasa ahora?`), btn('Sí, es actual', frenar, 'op'), btn('No, ya está resuelto o no aplica', guardar, 'op'));
+    guardar();
+  };
+  const nodos = [txt('span', `Control para tu mes ${m + 1}`, 'num'), barra((i + 1) / CONTROL.length), txt('h2', texto)];
+  if (ayuda) nodos.push(txt('p', ayuda));
+  if (clave === 'peso') {
+    const inp = el('input', { type: 'number', inputMode: 'decimal', min: 30, max: 250, step: '0.1', value: c.peso || '', placeholder: 'Kg (opcional)' });
+    nodos.push(txt('p', 'Es opcional. Sirve para que veas tu evolución en la planilla.'), inp, btn('Siguiente', () => { c.peso = inp.value; seguir(); }));
+  } else if (clave === 'msg') {
+    const area = el('textarea', { rows: 5, maxLength: 400, value: c.msg || '', placeholder: 'Ej: me gustó el trabajo de glúteos, todavía me molesta la espalda al cargar.' });
+    nodos.push(area, btn(`Armar mi mes ${m + 1}`, () => { c.msg = area.value.trim(); seguir(); }));
+  } else if (varias) {
+    c[clave] ||= [];
+    const botones = ops.map((o, v) => {
+      const b = btn(o, () => { const s = c[clave], k = s.indexOf(v); if (k >= 0) s.splice(k, 1); else s.push(v); b.setAttribute('aria-pressed', k < 0); }, 'op multi');
+      b.setAttribute('aria-pressed', c[clave].includes(v));
+      return b;
+    });
+    nodos.push(...botones, btn('Siguiente', seguir));
+  } else nodos.push(...ops.map((o, v) => btn(o, () => { c[clave] = v; if (clave === 'salud' && v === 1) return frenar(); seguir(); }, 'op' + (c[clave] === v ? ' elegida' : ''))));
+  nodos.push(btn('Volver', () => i ? control(m, i - 1, c) : verRutina(), 'texto'));
+  show(...nodos);
+}
+const irAlMes = m => { mes = m; semana = dia = 0; set('mes', m); yo().controles?.[m] ? verRutina() : control(m); };
+
 // Pagado: el plan vive en el mail. La web solo lo dice, bien claro.
 function enviado(a, m, fallo) {
   const mail = get('mail'), aviso = txt('p', '');
@@ -525,7 +606,7 @@ function enviado(a, m, fallo) {
     el('div', { className: 'card' }, txt('h3', '¿Dudas o no te llegó?'), txt('p', `Escribinos a ${CONFIG.mail}. Respondemos dentro de las 48 horas.`), btn('Escribir por mail', escribir, 'sec'),
       txt('p', 'Si preferís Instagram, mandá este código a @' + CONFIG.instagram + ':'), txt('div', miCodigo(), 'grande'),
       btn('Copiar código y abrir Instagram', () => { navigator.clipboard?.writeText(miCodigo()).catch(() => {}); instagram(); }, 'sec')),
-    btn(`¿Terminaste el mes ${m + 1}? Pedí el mes ${m + 2}`, () => { mes = m + 1; semana = dia = 0; set('mes', mes); verRutina(); }, 'texto'));
+    el('div', { className: 'card' }, txt('h3', `¿Terminaste el mes ${m + 1}?`), txt('p', 'Contanos cómo te fue y armamos el siguiente según tus respuestas.'), btn(`Armar mi mes ${m + 2}`, () => irAlMes(m + 1))));
 }
 
 function verRutina() {
@@ -543,7 +624,9 @@ function verRutina() {
   if (!abierto) {
     const nuevos = new Set(semanaDe(a, mes, semana).flat().map(e => e.nombre)), antes = new Set(semanaDe(a, 0, 0).flat().map(e => e.nombre));
     const distintos = [...nuevos].filter(n => !antes.has(n)).length;
-    nodos.push(txt('h2', `Semana ${semana + 1}: ${SEMANAS[semana]}`), txt('p', distintos ? `Trae ${distintos} ejercicios distintos a tu primera semana y sube de a poco la exigencia.` : 'Sube de a poco la exigencia.'), cobro(a));
+    nodos.push(txt('h2', `Semana ${semana + 1}: ${SEMANAS[semana]}`), txt('p', distintos ? `Trae ${distintos} ejercicios distintos a tu primera semana y sube de a poco la exigencia.` : 'Sube de a poco la exigencia.'),
+      ...(mes && !a.controles?.[mes] ? [el('div', { className: 'card' }, txt('h3', `Antes de tu mes ${mes + 1}`), txt('p', 'Contanos cómo te fue: dolores, lo que te costó y lo que mejoró. Con eso lo armamos.'), btn('Contar cómo me fue', () => control(mes)))]
+        : [cobro(a), ...(mes ? [btn('Revisar mis respuestas del control', () => control(mes), 'texto')] : [])]));
     show(...nodos);
     return;
   }
@@ -553,7 +636,7 @@ function verRutina() {
   nodos.push(tabs(3, dia, i => (hechos[`${mes}-${semana}-${i}`] ? '✓ ' : '') + 'Día ' + (i + 1), i => { dia = i; verRutina(); }),
     txt('h2', `${SEMANAS[semana]} · ${NOMBRE_DIA[dia]}`), txt('p', `${ejercicios.length} ejercicios · unos ${minutos(ejercicios, a)} minutos. Tocá cada uno para ver el video.`),
     bloque('Entrada en calor', CALOR, a),
-    ...ejercicios.map(e => plegable(e.nombre, dosisTexto(e), VIDEOS[e.nombre], () => detalle(e))),
+    ...ejercicios.flatMap((e, i) => [...(e.rol !== ejercicios[i - 1]?.rol ? [txt('h3', e.rol, 'rol')] : []), plegable(e.nombre, dosisTexto(e), VIDEOS[e.nombre], () => detalle(e))]),
     bloque('Vuelta a la calma', CALMA, a));
 
   const aviso = txt('p', '');
@@ -626,11 +709,6 @@ function cobro(a) {
   }
   const regalo = recetasDelMes(a, m)[0];
   nodos.splice(3, 0, txt('p', `Este mes: ${regalo ? `recetas como "${regalo[0]}", ` : ''}el reto "${retoDelMes(m)[0]}" y tu rutina exprés.`));
-  if (m) {
-    const elegido = (a.ajustes || {})[m];
-    nodos.splice(1, 0, txt('p', '¿Cómo te resultó el mes pasado? Ajustamos este según tu respuesta.'), el('div', { className: 'tabs' }, ...[['Difícil', -1], ['Justo', 0], ['Fácil', 1]]
-      .map(([t, v]) => btn(t, () => { set('yo', { ...a, ajustes: { ...a.ajustes, [m]: v } }); verRutina(); }, elegido === v ? 'on' : 'sec'))));
-  }
   return el('div', { className: 'card plan destacado' }, ...nodos);
 }
 
@@ -691,35 +769,53 @@ function armarPremium(PDF, a, m) {
   ['Semana', 'Energía (1-10)', 'Sueño (1-10)', 'Dolor (0-10)', 'Algo para recordar'].forEach((s, i) => t(s, [14, 34, 64, 92, 120][i], y, 9, gris, 'bold'));
   [1, 2, 3, 4].forEach(s => { y += 11; t(String(s), 14, y - 2, 10); raya(14, y, 196); });
 
+  // Evolución mes a mes
+  const controles = Object.entries(a.controles || {}).filter(([n]) => Number(n) <= m);
+  if (controles.length) {
+    hoja(`${a.n} · Tu evolución`); y = titulo('Tu evolución', 30);
+    const ver = (k, v) => { const q = CONTROL.find(q => q[0] === k); return Array.isArray(v) ? v.map(i => q[2][i]).join(', ') || 'Nada' : q[2][v] ?? '-'; };
+    controles.forEach(([n, c]) => {
+      t(`Antes del mes ${Number(n) + 1}`, 14, y, 12, vino, 'bold'); y += 7;
+      [['El mes anterior', ver('intensidad', c.intensidad)], ['Sesiones hechas', ver('sesiones', c.sesiones)], ['Mejoras', ver('mejoras', c.mejoras)], ['Molestias', ver('dolor', c.dolor)], ['Te costó', ver('cuesta', c.cuesta)], ['Peso', c.peso ? c.peso + ' kg' : 'Sin anotar']]
+        .forEach(([k, v]) => { t(k, 14, y, 9.5, gris); y = parrafo(v, 55, y, 141, 10, tinta) + 1.5; });
+      y += 7; if (y > 245) { hoja(`${a.n} · Tu evolución`); y = 30; }
+    });
+  }
+
   // Guía
   hoja(`${a.n} · Guía`); y = titulo('Entrada en calor', 30);
   const fases = (lista, video) => { const tot = lista.reduce((n, x) => n + x[1], 0); lista.forEach(([n, min]) => { casilla(14, y - 3.5); t(n, 22, y, 10); t(Math.round(min * bloques(a) / tot * 2) / 2 + ' min', 196, y, 10, vino, 'bold', { align: 'right' }); y += 8; }); doc.setFontSize(9.5); doc.setTextColor(...vino); doc.textWithLink('Ver video', 22, y, { url: 'https://youtu.be/' + VIDEOS[video] }); y += 10; };
   fases(ENTRADA, 'Entrada en calor'); y = titulo('Vuelta a la calma', y + 4); fases(SALIDA, 'Vuelta a la calma');
+  y = titulo('Cómo leer tu planilla', y + 2);
+  [['3 × 10', '3 series de 10 repeticiones, con el descanso indicado entre series.'], ['Ritmo 2-1-2', '2 segundos para ir, 1 de pausa y 2 para volver.'], ['Orden', 'Seguí los bloques: activación, fuerza principal, complementarios y cierre.']].forEach(([k, v]) => { t(k, 14, y, 10, vino, 'bold'); t(v, 44, y, 9.5, gris); y += 6.5; });
   y = titulo('Cómo medir el esfuerzo', y + 4);
   [['3 a 4', 'Podés cantar. Es el ritmo de entrada en calor.'], ['5 a 6', 'Podés hablar de corrido, pero sentís que trabajás.'], ['7 a 8', 'Te cuesta hablar en frases largas. Las últimas repeticiones piden concentración.'], ['9 a 10', 'No hace falta llegar ahí. Bajá la intensidad.']]
     .forEach(([n, s]) => { t(n, 14, y, 10, vino, 'bold'); t(s, 34, y, 9.5, gris); y += 7.5; });
   y = titulo('Frená y consultá si aparece', y + 6);
   parrafo('Dolor agudo o que aumenta, mareo, falta de aire fuera de lo normal, dolor de pecho, pérdida de líquido o sangrado, o sensación de peso en el suelo pélvico.', 14, y, 182, 10, tinta);
 
-  // Una hoja por sesión
+  // Una hoja por sesión, ordenada por bloques.
   semanas.forEach((dias, s) => dias.forEach((ej, d) => {
-    hoja(`Semana ${s + 1} · ${SEMANAS[s]} · Día ${d + 1}`);
-    t(NOMBRE_DIA[d], 14, 26, 15, tinta, 'bold'); t(`Unos ${minutos(ej, a)} min · esfuerzo ${ESFUERZO[s]} · fecha ____/____`, 196, 26, 9.5, gris, 'normal', { align: 'right' });
-    caja(14, 30, 182, 8, rosa); t(`Entrada en calor · ${bloques(a)} min (ver guía)`, 18, 35.3, 9.5, tinta, 'bold'); casilla(188, 31.8);
-    let y = 43;
+    hoja(`Semana ${s + 1} · ${SEMANAS[s]}`);
+    t(`Día ${d + 1} · ${NOMBRE_DIA[d]}`, 14, 27, 17, tinta, 'bold');
+    t(`Unos ${minutos(ej, a)} minutos · esfuerzo ${ESFUERZO[s]}`, 14, 33.5, 10, vino, 'bold'); t('Fecha ____/____', 196, 33.5, 10, gris, 'normal', { align: 'right' });
+    let y = 41, rol = '';
+    t(`Antes de empezar: entrada en calor de ${bloques(a)} minutos (página de guía).`, 14, y, 9.5, gris); casilla(191.5, y - 3.5); y += 6;
     ej.forEach((e, i) => {
       const x = specs(e, s);
-      t(`${i + 1}. ${e.nombre}`, 14, y, 11, tinta, 'bold'); t(`${e.series} × ${e.cuanto} · descanso ${e.descanso} s`, 196, y, 10, vino, 'bold', { align: 'right' });
-      t(`${x.musculos}  |  Ritmo: ${x.ritmo}`, 14, y + 4.6, 8, gris);
-      t(e.x[1], 14, y + 9, 8.5, tinta);
-      t(x.respira, 14, y + 13.2, 8, gris);
-      t('Más fácil: ' + e.x[2], 14, y + 17.4, 8, gris);
-      doc.setFontSize(8.5); doc.setTextColor(...vino); doc.textWithLink('Ver video', 14, y + 22.4, { url: 'https://youtu.be/' + VIDEOS[e.nombre] });
-      for (let k = 0; k < e.series; k++) { const px = 82 + k * 30; t(`Serie ${k + 1}`, px, y + 22.4, 8, gris); casilla(px + 13, y + 19, 13); }
-      t('Cómo fue: ___', 196, y + 22.4, 8, gris, 'normal', { align: 'right' });
-      raya(14, y + 25.5, 196); y += 30.5;
+      if (e.rol !== rol) { rol = e.rol; caja(14, y - 1, 182, 6.5, rosa); t(rol.toUpperCase(), 17, y + 3.5, 8.5, vino, 'bold'); y += 9; }
+      doc.setFillColor(...tinta); doc.circle(17, y - 1.3, 3, 'F'); t(String(i + 1), 17, y, 8.5, blanco, 'bold', { align: 'center' });
+      t(e.nombre, 23, y, 12, tinta, 'bold');
+      t(`${e.series} × ${e.cuanto}`, 196, y, 12.5, vino, 'bold', { align: 'right' });
+      t(e.x[1], 23, y + 5.5, 9.8, tinta);
+      t(`${x.musculos}. ${x.respira}`, 23, y + 10.3, 8.8, gris);
+      t('Más fácil: ' + e.x[2], 23, y + 14.8, 8.8, gris);
+      for (let k = 0; k < e.series; k++) { const px = 23 + k * 27; t(`Serie ${k + 1}`, px, y + 20.6, 8.5, gris); casilla(px + 13, y + 17.2, 10); }
+      t(`Descanso ${e.descanso} s`, 150, y + 20.6, 8.8, gris, 'normal', { align: 'right' });
+      doc.setFontSize(9); doc.setTextColor(...vino); doc.textWithLink('Ver video', 196, y + 20.6, { url: 'https://youtu.be/' + VIDEOS[e.nombre], align: 'right' });
+      raya(14, y + 23, 196); y += 27.5;
     });
-    caja(14, y - 2, 182, 8, rosa); t(`Vuelta a la calma · ${bloques(a)} min (ver guía)`, 18, y + 3.3, 9.5, tinta, 'bold'); casilla(188, y - .2);
+    t(`Al terminar: vuelta a la calma de ${bloques(a)} minutos.   Cómo me sentí: ______________`, 14, y, 9.5, gris); casilla(191.5, y - 3.5);
   }));
 
   // Regalos del mes
