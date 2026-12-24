@@ -406,7 +406,7 @@ function inicio() {
     el('section', { className: 'seccion faq' }, txt('h2', 'Preguntas frecuentes'),
       faq('¿Cuál es la diferencia con Premium?', 'La semana gratis es el punto de partida. Los avances en fuerza, postura y recuperación se construyen con constancia: Premium te da semanas distintas, que van subiendo de exigencia, mes a mes.'),
       faq('¿Cómo recibo el plan pago?', 'Por mail, en un PDF, apenas se aprueba el pago. Guardalo y abrilo cuando quieras, desde cualquier teléfono.'),
-      faq('Tengo una duda sobre mi rutina', `Escribinos a ${CONFIG.mail}. Respondemos dentro de las 48 horas.`),
+      faq('Tengo una duda sobre mi rutina', `Escribinos a ${CONFIG.mail}. Si tenés un plan pago, también podés escribir por Instagram a @${CONFIG.instagram} con tu código. Respondemos dentro de las 48 horas.`),
       faq('¿Necesito equipo?', 'No. Con una silla, una pared y una mesada alcanza. Si tenés botellas o una mochila, se usan.'),
       faq('Nunca entrené, ¿puedo?', 'Sí. Empezás con los ejercicios más simples y cada uno tiene una versión más fácil.'),
       faq('Tuve un bebé hace poco', 'Esperá el alta médica antes de empezar. Si ya la tenés, contanos en las preguntas.'),
@@ -498,6 +498,12 @@ function plegable(titulo, sub, img, contenido) {
 }
 const bloque = (t, pasos, a) => plegable(t, bloques(a) + ' minutos', VIDEOS[t], () => [video(t), lista(pasos)]);
 
+function miCodigo() {
+  let c = get('codigo');
+  if (!c) set('codigo', c = 'MAMA-' + [...crypto.getRandomValues(new Uint8Array(4))].map(n => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[n % 31]).join(''));
+  return c;
+}
+
 // Pagado: el plan vive en el mail. La web solo lo dice, bien claro.
 function enviado(a, m, fallo) {
   const mail = get('mail'), aviso = txt('p', '');
@@ -508,7 +514,9 @@ function enviado(a, m, fallo) {
       el('p', {}, fallo ? 'Descargalo acá y escribinos para que te lo reenviemos.' : 'Lo mandamos a ', ...(!fallo ? [el('b', { textContent: mail || 'tu e-mail' })] : [])),
       ...(fallo ? [btn('Descargar mi plan', () => exportar(a, aviso, m)), aviso] : [])),
     el('div', { className: 'card gris' }, lista([`Buscá el asunto "Tu plan MamaFit, mes ${m + 1}".`, 'Puede tardar unos minutos. Revisá Spam y Promociones.', 'Abrí el PDF adjunto y guardalo: ahí está todo tu plan.'], 'checks')),
-    el('div', { className: 'card' }, txt('h3', '¿Dudas o no te llegó?'), txt('p', `Escribinos a ${CONFIG.mail}. Respondemos dentro de las 48 horas.`), btn('Escribir a soporte', escribir, 'sec')),
+    el('div', { className: 'card' }, txt('h3', '¿Dudas o no te llegó?'), txt('p', `Escribinos a ${CONFIG.mail}. Respondemos dentro de las 48 horas.`), btn('Escribir por mail', escribir, 'sec'),
+      txt('p', 'Si preferís Instagram, mandá este código a @' + CONFIG.instagram + ':'), txt('div', miCodigo(), 'grande'),
+      btn('Copiar código y abrir Instagram', () => { navigator.clipboard?.writeText(miCodigo()).catch(() => {}); instagram(); }, 'sec')),
     btn(`¿Terminaste el mes ${m + 1}? Pedí el mes ${m + 2}`, () => { mes = m + 1; semana = dia = 0; set('mes', mes); verRutina(); }, 'texto'));
 }
 
@@ -569,7 +577,7 @@ async function pagar(datos, tipo, a, m, aviso) {
   try {
     const doc = armarPremium(await cargarPDF(), a, m);
     r = await (await fetch(CONFIG.servidor, { method: 'POST', body: JSON.stringify({
-      id: crypto.randomUUID(), pago: datos, tipo, mes: m, nombre: a.n, enlace: url() + '#yo=' + b64(a), pdf: doc.output('datauristring').split(',')[1] }) })).json();
+      id: crypto.randomUUID(), pago: datos, tipo, mes: m, nombre: a.n, enlace: url() + '#yo=' + b64(a), codigo: miCodigo(), pdf: doc.output('datauristring').split(',')[1] }) })).json();
   } catch (e) {
     aviso.textContent = 'No pudimos confirmar el pago. Antes de reintentar, fijate en tu mail o escribinos.';
     throw e;
@@ -723,7 +731,7 @@ function armarPremium(PDF, a, m) {
   parrafo('Las recetas son ideas generales, no un plan de nutrición. Revisá las etiquetas si tenés alergias o intolerancias.', 14, Math.min(y + 4, 283), 182, 8, gris);
 
   const total = doc.getNumberOfPages();
-  for (let p = 1; p <= total; p++) { doc.setPage(p); t(`MamaFit · plan de ${a.n} · dudas: ${CONFIG.mail} · no reemplaza a un médico`, 14, 292, 7.5, gris); t(`${p} / ${total}`, 196, 292, 7.5, gris, 'normal', { align: 'right' }); }
+  for (let p = 1; p <= total; p++) { doc.setPage(p); t(`MamaFit · ${a.n} · dudas: ${CONFIG.mail} o Instagram con tu código ${miCodigo()} · no reemplaza a un médico`, 14, 292, 7.5, gris); t(`${p} / ${total}`, 196, 292, 7.5, gris, 'normal', { align: 'right' }); }
   return doc;
 }
 

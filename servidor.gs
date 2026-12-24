@@ -10,6 +10,8 @@ const limpio = n => String(n).replace(/[<>&"]/g, '').slice(0, 30);
 const carta = (titulo, parrafos) => '<div style="font-family:Arial,sans-serif;max-width:480px;color:#1a1419"><h2 style="color:#b02a60">' + titulo + '</h2>' +
   parrafos.map(p => '<p>' + p + '</p>').join('') + '<p style="font-size:12px;color:#655c63">MamaFit no reemplaza a un médico. Si algo duele, frená.</p></div>';
 
+const porInstagram = codigo => 'Si preferís Instagram, mandá el código <b>' + codigo + '</b> a @equipomamafit.';
+
 // Seguimiento: a los 12 y a los 25 días de la compra. Ejecutá activarSeguimiento() una sola vez.
 const SEGUIMIENTO = [
   { dia: 12, asunto: '¿Cómo venís con tu plan?', texto: ['Ya pasaron casi dos semanas. ¿Pudiste hacer las rutinas?', '<b>Respondé este mail</b> contándonos qué te costó, qué te gustó o si algo te molestó, y te ayudamos a ajustarlo.'] },
@@ -22,7 +24,7 @@ function seguimiento() {
     if (!paso) return props().deleteProperty(k);
     if ((Date.now() - c.fecha) / 864e5 < paso.dia) return;
     MailApp.sendEmail({ to: c.mail, name: 'MamaFit', subject: paso.asunto,
-      htmlBody: carta('Hola ' + c.nombre, paso.texto.concat('Si no querés recibir estos mails, respondé "no".')) });
+      htmlBody: carta('Hola ' + c.nombre, paso.texto.concat(c.codigo ? porInstagram(c.codigo) : [], 'Si no querés recibir estos mails, respondé "no".')) });
     c.enviados++;
     props().setProperty(k, JSON.stringify(c));
   });
@@ -58,7 +60,9 @@ function doPost(e) {
 
   const clave = Utilities.getUuid();
   props().setProperty('k:' + clave, String(d.mes));
-  props().setProperty('s:' + clave, JSON.stringify({ mail: f.payer.email, nombre: limpio(d.nombre), fecha: Date.now(), enviados: 0 }));
+  props().setProperty('s:' + clave, JSON.stringify({ mail: f.payer.email, nombre: limpio(d.nombre), codigo: /^MAMA-[A-Z0-9]{4}$/.test(d.codigo) ? d.codigo : '', fecha: Date.now(), enviados: 0 }));
+  const codigo = /^MAMA-[A-Z0-9]{4}$/.test(d.codigo) ? d.codigo : '';
+  if (codigo) props().setProperty('c:' + codigo, f.payer.email); // para saber quién escribe por Instagram
   let enviado = true;
   try {
     const nombre = limpio(d.nombre);
@@ -67,7 +71,7 @@ function doPost(e) {
       subject: 'Tu plan MamaFit, mes ' + (d.mes + 1),
       htmlBody: carta('¡Gracias, ' + nombre + '!', ['Tu plan completo está en el <b>PDF adjunto</b>. Guardalo en tu teléfono.',
         '¿Dudas sobre un ejercicio o algo te molesta? <b>Respondé este mail</b>: contestamos dentro de las 48 horas.',
-        'Te vamos a escribir un par de veces durante el mes para saber cómo vas.']),
+        'Te vamos a escribir un par de veces durante el mes para saber cómo vas.'].concat(codigo ? porInstagram(codigo) : [])),
       attachments: [Utilities.newBlob(Utilities.base64Decode(d.pdf), 'application/pdf', 'MamaFit-mes-' + (d.mes + 1) + '.pdf')]
     });
   } catch (err) { enviado = false; console.error(err); }
