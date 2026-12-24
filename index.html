@@ -140,10 +140,9 @@ body:has(.fija) footer{padding-bottom:104px}
 <p class="aviso">MamaFit no reemplaza a un médico. Si sentís dolor o mareo, frená y consultá. Videos de sus autores en YouTube.</p>
 </div></footer>
 <script>
-// Cobro. mail: a dónde llegan los pedidos. pagoUrl: link de pago (Gumroad, Mercado Pago, PayPal...).
-// productoId: solo Gumroad con claves de licencia; con eso el plan se desbloquea solo.
-const CONFIG = { mail: 'equipomamafit@gmail.com', instagram: 'equipomamafit', precio: 'US$9', pagoUrl: '', productoId: '' };
-const cobroOnline = () => CONFIG.pagoUrl && CONFIG.productoId;
+// Cobro con Mercado Pago dentro de la página. Ver PAGOS.md. monto = pesos uruguayos (igual que en servidor.gs).
+const CONFIG = { mail: 'equipomamafit@gmail.com', instagram: 'equipomamafit', precio: 'US$9', monto: 360, mpPublicKey: '', servidor: '' };
+const cobroOnline = () => CONFIG.mpPublicKey && CONFIG.servidor;
 const PUBLICA = {"kty":"EC","x":"hI1gl8T1Lot_pjBL_wTRx6rtZMOy_cet8XDw9a2gZOY","y":"laA_6C0KFSNOA9ugS1D0ZFHYtgkMLEWtuBcn07EvGMI","crv":"P-256"};
 const LOGO = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCACQAJADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDCJOe3QdqTJ9vyoPX8BSVZ98xcn2/KjJ9vyopKYXFyfb8qMn2/KkooC7F3H2/KjJ9vypKKAuxcn2/KjJ9vypKKAHZ+n5UZ+n5U2igLi5+n5Uufp+VNpaQC5+n5UZ9h+VJSUwF3fT8qVSdw6dfSm0q/eH1oAD1/AUUN1/AUUAJRRRQIKKKzdWvWto0ijOJJO/8AdFJtJXZnVqRpQc5dC1NeQwHazZb+6P61ENQ3chOPoTWPGr4+7t925Y1rWkSywsUZtyjpwMmuOdeXQ8eWPrTfu6FiK5EnRc467Tkj8OtTKyt90g461izLMzb2lZMHAJOT+HemwXzpN5ckqyN/fz8w/D+dVCu+ppSzGSdqiubtFNjcOuQee49KdXUndXPXi1JXQUUUUDCiiigApV+8PrSUq/eH1pjFPX8BSUp6/gKbQAUjHaufypagkIadUY4VVJ+pPA/nUVJcsbmNer7Km5GReX8oJw2MHAOTg/Qf1rP3vNOZC7bj3zk06/bdO3oCVH0H/wBfNJOpN88UIwWkCoPrwK5NWrs+bnOc7uTJ1Vl6yKfqcf1qcXkcC/PNlT1SM4z9T1ro9b8Ez6bpC3NtcTXFwib5EdVIZQcMVHUY6854qr4K8PR6xdTXF9aTXccIAjgU7Udz/fbso796z5otXFyyTsXtH8OTapq+nxXACRyRfaZYkHEUXRQT/ebn6CvTR4f0b7P5H9lWZjxjBhX+fWobLTptJgkeNIri8uG3zSs/loMDCqBgkKBwB7U+y1O8mv2s7vTvLwpYXEMweI47HIBB/CueUmzdKyPKNQ006H4rvtMi3G2Rg0e45IRhuUfh0qWtjxVcQXfiOeaBXA2IhZl27iBjI9R6GqWliU6pbeRNFDNv+SSU4VT/AJ/WvTpvlpcx6+FXs6F/mbmkeEXux5l/M9uM48lQN54zgk8A9OO3eqOteHLrSMzrmezJwJlH3PZh2+vQ11ltqVv5ghnDW7KSjBhxtGCFU99x5J71oaZqyaksqvGInU4MbEHcp/Q+mK4lipqV2cqxNVS5n9x5VRXX+JvCq28cmoaamIVG6a3H8A/vL7eo7fSuQr0KdSNRXR6VKrGrG8QpV+8PrSUq/eH1rQ1A9fwFJSnr+FJSAKoX+VOR3/pir9Ub8hmSPuAT/n8qzrfAzjx1vYMwrmMsGbuCf8f61FLuxHOCQW/i9GH+QaucZdG7sU/Sk0oLOJ7RwCJFBGf4SOM/rXPDXQ8GnDnlyd/zPU9GuIPGItbicokEUSi5tmbHnSHI7clRgYH+1XY2dja6fb+RaQpDFnO1RjmuS8K6MtroiQxgmUwLKr/9NOT+oI/KuxgnW5hWVOjDkeh7iuGW9kdDTW+425tLe7iMdxCkiE5wwzzVWw0Sw060ltbSLy0k3B23Et83uamuBcDa0bAoGO9eQSPw549KyNevvsFmLpJI9zcRm2uc7m9GQgED8KIxlLRDUbuy3PPrmB7W7nt5ZJJJIpCjPIcsSDjmou1ST3Et1cSXE7l5ZDudj3NR17MVaKTPehHlikyWO6uIj8kzj2JyPyPFaMXiO/iljk/ckx8DEeDj09qyaKmVKEt0TKlCW6PVdGvFvrISFjJvGcuc5U9j/KvO9c0ttH1WW158o/PCx7oen4jp+FdF4HvM+dZsfuncn0P/ANfP51t+JdG/tjSyIlzdwZkh9W9U/EfqBXBSl7Gq4vY82E/q9Zp7HmNKv3h9aaOlOX7w+tekeugbr+ApKU9fwFJQAjAsuAxU+orInZYZnVWZ5D/E5yf85H6VscAZJqsfDmtXcmbPTbibfyr7Nq9T1JwOlYV7cp52Yp8isc0JcSAH+F2Yn1NbHhfTpb29UIp+YMpb0HGT/Ouv8MfCtLm98vXp2L7Q6wWrghhnB3N7Ejp69a7228NWWhXskNvbRwxkCSONOw6EZ74YH86wcuWHPE8ahUUK1nuh9pbi0+zqowChUj0xyP0qG8WeykM1rja5yVYcZ9/rWjIMrkdVO4Up2uGUgEdCDXCdXNrcxofFOnmXybtjaTAciQHafo3+OK5jxhf2V3c26WMyyhQzSshyu44x+OM/nXQ6j4f057w3V3GfIkKxsyuVaMYwGH0P6Gq194BtLG9iklu7hbGQYAYDcG/ulvcdOOxHauyhGCXtOxpSr0KdVc10/wADgqK9Pi8L6EiADTkcY6u7k/zqvd+C9HuF/crNaP2Mb71/75b/ABrZYyF9juWPhfVM84orqT4E1D7QypdWpgHSVtwJ/wCA4NOk8BXypmK+tJG/ukMv64NafWKXc1+t0e/5md4WmMOuR46Mhz+GDXpoJByOMdDXmVlp19pesxG6tpEVGKu/VRkYzkdulelRPvhRvVRXDiWnUujgxbTnzRPPPGOlCw1f7TEuLe8zIAOiv/EPz5/GufX7w+temeLLIXvhy4IGZLYidPw4b/x0n8q8zX7w+tduGnzQ16Hbg6nPTs+gN1/AUKrO6oilnYhVVRkknoBSn+grsfA+jjLazOudpMdqCP4v4n/DoPfNaVaipx5ma16qpQcjU0DwtBpUaz3iJNqBGTuG5YfZexPqfyroCSTkkn60UV5E5ubuzxJSlJ80txLfEerWUgADO7Qk+zKcfqBWr4jtEmt4bwqT5R3HBIIVsBunodp/A1kni4syOouocf8AfYrs5oFkt/L2hxjG09CMYI/EV2Ydc1NxZ52JbhVUkcUsOw8SSfQtn+dGxxIGVhtIwwI6/SpZYGsp/s0hJHJhc/xqP/Zh0I/HvSVxyi4uzO6M1JcyIntoZSfMQPkY+bnj29K2tMjGr+HlhuCTIgMbMOu5TjcPfKhvrWVWz4XRhYvLj5ZZpJE91JAB/HaT+NdGF+Jo5sZ8KfUxAJFLRzKFmjYpIB0yPT2PUexqOKfzppVUfJGdpb1buB9Kt+L5Dpk4vUTJnXy8Du4+6fxGR+Arj4Z/sYEUl+FYcld4XJPJ96xqw5JtHRQftIcx0zXEaHDkqfdTTklST7uT74OKzLXUgqYbMg/vK+auf2hBjnf/AN81mauLJ3iikDrJGrBxtYEdRTLa3W1j8pHYxj7oY5K+2e9UZ9dsrcZeRV/33C1lz+NbKPIjBkP+wpP6nAqoxlLZDjTnLRI6dkWRWjcZRwVYeoIwa8deMQ3LxKwZY5CgYdwDjNbeq+K7zUU8qJfs8XfafmP49qwV+8PrXoYWlOF3I9LB0Z07uXU0tF0abW9RW3jJSFAGnmxxGv8AiegFeoxRRW8EVvbp5cEShI09AP61W03TINHsEs7c7gMNJIRgyPjqf5AdhVuuOvWdSWmxxV6zqyv06C9umayLnXEtZgJEAjyckNk49fpT9a1aLTLNmZvmxgAdTnoB7muT0S7+33Fy84UzcEL22+g+n9azUZOPN0RMKTcXJrQ7y0kjutS09Y23J5hnYjsqAn+e2u5jBEag9QBmuE8JWoSdbjBEcmIox/sA5z9CQAPZa72vRw8OWGp4uKmpVHboVbuwhvIykqKyk5KsOM+vqD7isp/Dg/5Z3Nwg9CVf9SM1v0VpKEZboxjOUfhZiQ+GrbA+0zz3AHVGIVT9QvX862UjWNdqgAewp1FEYqOyCUpSd2znvGcHmeHJrlU3taET7QOSF+9j8M14JNI1xNJNJgvIxZvxr6ZliSeGSGQZSRSrD1B4NfM0kflSyRf3HK/kcVUYrm5j3MkkvfiMAA6cfTinFmIwXc/VjSUVXKux73KuwmADkAZ+lLRRTGFKv3h9aSlX7w+tMZ7M3X8B/Kqt9fRWFs0srquBnnoPem6pfjT4fOfAiC/NI3ReK821fWJtVnJYsIAcqp6n3P8Ah2rxaVGVR2R4tGi6j8iPVdTl1W8Mz5Eak+Wp7D1Puf8A61Gj3MNrrFrLcrugEgWUEkAqeDn27/hVGg8jBr14wjGPKtj1JUYum6fRo95QeWQUxwQRj26V0MEyzxLIp69R6GuC8I6mdU8OwM5zNB+4kz3K9D+IxXQQyTRv+5Lbj2Azn8KR8TODhJwlujoaKzUub9uBAPqVxUnkXsv+tnEY9EFBJeoqkNNiP35JGPqWoOmx4+SWVfo1AEet6tDo2k3V5IwzFGWC+p7frivnLJYlmOWJyfrXqXxOins9Fto/MzHNcYbH8WFJGfxry2qR9HktJKnKp30+4KKKWqPaCiiigAoX7w+tJSr94fWgZ7JPFHPG0UqK8bptZWHBBHSvLNc0l9G1JrfkwuN8LnuvofcdD+HrXp1pdJexLJGQ2VB+XkHjqPaqev6J/bWmtCF23EZ3wuR0b0PselePh63s5a7HjUKrpT126nldFPkhlhleKWJ45EO10YcqfSm7W9D+VeunfVHsLVXR2Xw71DytSudPY/LcJ5iD/aXr+h/SvTLaTybhHPQHn6V4z4VDDxXpmCy5mxkDrwePx6V7NHDuba4ZM9G28fjUvc+VzamoYltdVf8AT9DfoqC28xEWKVeVGAw5BFT0jzAooooA82+LzH7BpSdjM5P4L/8AXryqvXfi1bNJoVjcKMiG5w3tuU/1AryPa3ofyqlsfVZRrhtO7Ckp20+h/Kk2n0P5VR6gUUuD6H8qTacdD+VACUq/eH1o2n0P5Uqqdw4PX0oA/9k=';
 
@@ -329,7 +328,7 @@ function inicio() {
     Object.assign(seccion('Planes', el('div', { className: 'grilla dos' },
       el('div', { className: 'card plan' }, txt('h3', 'Semana de prueba'), txt('div', 'Gratis', 'precio'), lista(['3 rutinas adaptadas a vos', 'Video en cada ejercicio', 'Copiar o guardar en PDF'], 'checks'), btn('Empezar gratis', empezar, 'sec')),
       el('div', { className: 'card plan destacado' }, txt('span', 'Plan completo', 'num'), txt('h3', 'Premium'), el('div', { className: 'precio' }, CONFIG.precio, txt('small', ' por mes')),
-        lista(['Semanas 2, 3 y 4 con variaciones', 'Progresión de series y repeticiones', 'Continuidad mes a mes', cobroOnline() ? 'Se desbloquea apenas pagás' : 'Revisado y ajustado por el equipo', 'Sin cobro automático'], 'checks'), btn('Empezar con la semana gratis', empezar)))), { id: 'precios', style: 'scroll-margin-top:70px' }),
+        lista(['Semanas 2, 3 y 4 con variaciones', 'Progresión de series y repeticiones', 'Continuidad mes a mes', 'Te llega por mail en PDF', 'Sin cobro automático'], 'checks'), btn('Empezar con la semana gratis', empezar)))), { id: 'precios', style: 'scroll-margin-top:70px' }),
     el('section', { className: 'seccion faq' }, txt('h2', 'Preguntas frecuentes'),
       faq('¿Cuál es la diferencia con Premium?', 'La semana gratis es el punto de partida. Los avances en fuerza, postura y recuperación se construyen con constancia: Premium te da semanas distintas, que van subiendo de exigencia, mes a mes.'),
       faq('¿Necesito equipo?', 'No. Con una silla, una pared y una mesada alcanza. Si tenés botellas o una mochila, se usan.'),
@@ -463,48 +462,56 @@ function verRutina() {
   fija(btn(`▶ Empezar día ${dia + 1}`, () => guiada(a, ejercicios)));
 }
 
-async function validarClave(clave) {
-  const r = await fetch('https://api.gumroad.com/v2/licenses/verify', { method: 'POST', body: new URLSearchParams({ product_id: CONFIG.productoId, license_key: clave }) });
-  if (r.status === 404) return false;
-  if (!r.ok) throw new Error('sin respuesta');
-  const d = await r.json();
-  return !!(d.success && !d.purchase.refunded && !d.purchase.chargebacked && !d.purchase.disputed);
+const scripts = {};
+function cargar(src, extra = {}) {
+  return scripts[src] ||= new Promise((ok, mal) => {
+    const s = el('script', { src, ...extra });
+    s.onload = ok; s.onerror = () => { delete scripts[src]; s.remove(); mal(); };
+    document.head.append(s);
+  });
+}
+const sumarMes = (m, clave) => { const l = get('meses') || []; while (l.length <= m) l.push(clave); set('meses', l); };
+
+// Cobra en el servidor, desbloquea y el servidor manda la rutina al mail de la tarjeta.
+async function pagar(datos, a, m, aviso) {
+  aviso.textContent = 'Procesando tu pago...';
+  let r;
+  try {
+    const doc = armarPDF(await cargarPDF(), a, [0, 1, 2, 3], m);
+    r = await (await fetch(CONFIG.servidor, { method: 'POST', body: JSON.stringify({
+      id: crypto.randomUUID(), pago: datos, mes: m, nombre: a.n, enlace: url() + '#yo=' + b64(a), pdf: doc.output('datauristring').split(',')[1] }) })).json();
+  } catch (e) {
+    aviso.textContent = 'No pudimos confirmar el pago. Antes de reintentar, fijate en tu mail o escribinos.';
+    throw e;
+  }
+  if (!r.ok) {
+    aviso.textContent = r.estado === 'revision' ? 'Tu pago quedó en revisión. Escribinos para confirmarlo.' : 'El pago no se aprobó. Revisá los datos o probá otra tarjeta.';
+    throw new Error(r.estado);
+  }
+  sumarMes(m, r.clave);
+  semana = m ? 0 : 1; dia = 0; verRutina();
+  app.prepend(el('div', { className: 'card gris' }, txt('b', '¡Pago aprobado!'), txt('p', r.enviado ? `Te mandamos la rutina a ${datos.payer.email}.` : 'Tu plan ya está abierto. No pudimos mandar el mail: escribinos.')));
 }
 
 function cobro(a) {
-  const nodos = [txt('h3', `Plan Premium · Mes ${mes + 1}`), el('div', { className: 'precio' }, CONFIG.precio, txt('small', ' por mes')),
-    lista(['Semanas con ejercicios variados', 'Más series y repeticiones de a poco', 'Sin cobro automático'], 'checks')];
-  const aviso = txt('p', '');
+  const aviso = txt('p', ''), caja = el('div', { id: 'mp' }), m = mes;
   aviso.setAttribute('role', 'status');
-  if (cobroOnline()) {
-    const inp = el('input', { placeholder: 'Pegá tu clave', autocomplete: 'off' });
-    const boton = btn('Desbloquear', async () => {
-      const k = inp.value.trim(), usadas = get('meses') || []; if (!k) return inp.focus();
-      if (usadas.includes(k)) return aviso.textContent = 'Esa clave ya se usó en un mes anterior.';
-      boton.disabled = true; aviso.textContent = 'Comprobando...';
-      try {
-        if (await validarClave(k)) { set('meses', [...usadas, k]); return verRutina(); }
-        aviso.textContent = 'Esa clave no es válida. Revisá que esté completa.';
-      } catch { aviso.textContent = 'No pudimos comprobarla. Revisá tu conexión y probá de nuevo.'; }
-      boton.disabled = false;
-    }, 'sec');
-    nodos.push(btn('Pagar ' + CONFIG.precio, () => window.open(CONFIG.pagoUrl, '_blank', 'noopener')), txt('h3', '¿Ya pagaste?'), inp, boton, aviso);
+  const nodos = [txt('h3', `Plan Premium · Mes ${m + 1}`), el('div', { className: 'precio' }, CONFIG.precio, txt('small', ' por mes')),
+    lista(['Semanas con ejercicios variados', 'Más series y repeticiones de a poco', 'La rutina te llega por mail en PDF', 'Sin cobro automático'], 'checks')];
+  if (!cobroOnline()) {
+    const b = btn('Pago disponible muy pronto', null); b.disabled = true;
+    nodos.push(b);
   } else {
-    const asunto = `Plan Premium MamaFit · mes ${mes + 1} · ${a.n}`;
-    const mensaje = `Hola! Soy ${a.n} y quiero el Plan Premium (mes ${mes + 1}).\n\nNo borres este código:\nMF-${b64({ r: a, m: mes })}`;
-    const copiarPedido = () => {
-      const texto = CONFIG.mail ? `Para: ${CONFIG.mail}\nAsunto: ${asunto}\n\n${mensaje}` : mensaje;
-      navigator.clipboard.writeText(texto).then(() => aviso.textContent = 'Pedido copiado.',
-        () => aviso.replaceChildren('Copiá este texto:', el('textarea', { value: texto, rows: 7, readOnly: true })));
-    };
-    if (CONFIG.pagoUrl) nodos.push(txt('h3', '1. Pagá'), btn('Pagar ' + CONFIG.precio, () => window.open(CONFIG.pagoUrl, '_blank', 'noopener')), txt('h3', '2. Mandanos tu pedido'));
-    nodos.push(txt('p', CONFIG.pagoUrl ? 'Te mandamos tu plan por mail, revisado por el equipo.'
-      : 'Mandanos tu pedido. Te respondemos con cómo pagar y después te llega tu plan, revisado por el equipo.'));
-    if (CONFIG.mail) nodos.push(btn('Pedir por mail', () => location.assign(mailto(asunto, mensaje))),
-      btn('¿No se abrió el mail? Copiar pedido', copiarPedido, 'texto'),
-      btn('O escribinos por Instagram', () => { copiarPedido(); instagram(); }, 'texto'));
-    else nodos.push(btn('Pedir por Instagram', () => { copiarPedido(); instagram(); }));
-    nodos.push(aviso);
+    nodos.push(txt('p', `Pagás con tarjeta acá mismo. Se cobra en pesos uruguayos: $ ${CONFIG.monto}.`), caja, aviso);
+    Promise.all([cargar('https://sdk.mercadopago.com/js/v2'), cargarPDF()]).then(() => {
+      if (!caja.isConnected) return;
+      window.brick?.unmount(); 
+      return new MercadoPago(CONFIG.mpPublicKey, { locale: 'es-UY' }).bricks().create('cardPayment', 'mp', {
+        initialization: { amount: CONFIG.monto },
+        customization: { paymentMethods: { maxInstallments: 1 } },
+        callbacks: { onReady: () => {}, onError: e => console.error(e), onSubmit: datos => pagar(datos, a, m, aviso) }
+      }).then(c => window.brick = c);
+    }).catch(() => aviso.textContent = 'No pudimos cargar el formulario de pago. Revisá tu conexión.');
   }
   return el('div', { className: 'card plan destacado' }, ...nodos);
 }
@@ -533,18 +540,18 @@ function cargarPDF() {
     document.head.append(s);
   });
 }
-function armarPDF(PDF, a) {
-  const doc = new PDF({ unit: 'mm', format: 'a4' }), dias = semanaDe(a, mes, semana), b = bloques(a);
+function armarPDF(PDF, a, cuales = [semana], m = mes) {
+  const doc = new PDF({ unit: 'mm', format: 'a4' }), b = bloques(a);
   const vino = [176, 42, 96], tinta = [26, 20, 25], gris = [101, 92, 99], rosa = [251, 238, 243];
   const t = (s, x, y, tam, color = tinta, estilo = 'normal', op) => { doc.setFont('helvetica', estilo); doc.setFontSize(tam); doc.setTextColor(...color); doc.text(s, x, y, op); };
-  dias.forEach((ej, d) => {
-    if (d) doc.addPage();
+  cuales.forEach((s, w) => semanaDe(a, m, s).forEach((ej, d) => {
+    if (w || d) doc.addPage();
     doc.setFillColor(...vino); doc.rect(0, 0, 210, 38, 'F');
     doc.addImage(LOGO, 'JPEG', 14, 9, 20, 20);
     t('MamaFit', 40, 18, 18, [255, 255, 255], 'bold');
     t(`Rutina de ${a.n}`, 40, 26, 11, [255, 255, 255]);
-    t(`Mes ${mes + 1} · Semana ${semana + 1}`, 196, 18, 11, [255, 255, 255], 'normal', { align: 'right' });
-    t(SEMANAS[semana], 196, 26, 14, [255, 255, 255], 'bold', { align: 'right' });
+    t(`Mes ${m + 1} · Semana ${s + 1}`, 196, 18, 11, [255, 255, 255], 'normal', { align: 'right' });
+    t(SEMANAS[s], 196, 26, 14, [255, 255, 255], 'bold', { align: 'right' });
     t(`Día ${d + 1} · ${NOMBRE_DIA[d]}`, 14, 51, 17, tinta, 'bold');
     t(`${ej.length} ejercicios · unos ${minutos(ej, a)} minutos`, 14, 57, 10, gris);
     let y = 63;
@@ -566,7 +573,7 @@ function armarPDF(PDF, a) {
       doc.setTextColor(...vino); doc.textWithLink('Ver video', 25, y + 10 + como.length * 4.2, { url: 'https://youtu.be/' + VIDEOS[e.nombre] });
       t('Series:', 164, y + 11, 8.5, gris);
       doc.setDrawColor(...gris);
-      for (let s = 0; s < e.series; s++) doc.rect(176 + s * 7, y + 7.5, 5, 5);
+      for (let k = 0; k < e.series; k++) doc.rect(176 + k * 7, y + 7.5, 5, 5);
       y += 13 + como.length * 4.2 + 2;
       doc.setDrawColor(235, 229, 231); doc.line(14, y - 2.5, 196, y - 2.5);
     });
@@ -575,7 +582,7 @@ function armarPDF(PDF, a) {
     t('Seguí avanzando con MamaFit Premium', 20, 270, 11.5, [255, 255, 255], 'bold');
     t('Variaciones cada semana y continuidad mes a mes para recuperarte y estar en forma.', 20, 276.5, 9, [220, 210, 216]);
     t(`@${CONFIG.instagram} · MamaFit no reemplaza a un médico. Si algo duele, frená.`, 105, 290, 8, gris, 'normal', { align: 'center' });
-  });
+  }));
   return doc;
 }
 async function exportar(a, aviso) {
@@ -625,12 +632,16 @@ function guiada(a, ejercicios) {
 
 // #plan=DATOS.FIRMA lo crea el panel del equipo; #yo=DATOS es la copia de las respuestas de la propia mamá.
 async function abrirLink() {
-  const copia = location.hash.match(/^#yo=([\w-]+)$/), m = location.hash.match(/^#plan=([\w-]+)\.([\w-]+)$/);
+  const copia = location.hash.match(/^#yo=([\w-]+)(?:&k=([\w-]+))?$/), m = location.hash.match(/^#plan=([\w-]+)\.([\w-]+)$/);
   try {
     if (copia) {
       const a = leer(copia[1]);
       if (a.v !== 2 || !Array.isArray(a.dolor)) return false;
       set('yo', a);
+      if (copia[2] && CONFIG.servidor) {
+        const r = await (await fetch(CONFIG.servidor + '?k=' + copia[2])).json();
+        if (r.ok) { sumarMes(r.mes, copia[2]); mes = r.mes; set('mes', mes); }
+      }
     } else if (m) {
       const key = await crypto.subtle.importKey('jwk', PUBLICA, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
       if (!await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, bytes(m[2]), new TextEncoder().encode(m[1]))) return false;
