@@ -24,8 +24,10 @@ function doPost(e) {
   });
   const orden = JSON.parse(r.getContentText());
   if (orden.status !== 'processed' || orden.status_detail !== 'accredited') {
-    console.log(r.getContentText()); // para ver el motivo en Ejecuciones
-    return responder({ ok: false, estado: orden.status === 'processing' ? 'revision' : 'rechazado' });
+    // Motivo del rechazo, para mostrarlo en la web (no incluye claves ni datos de la tarjeta).
+    const p = (orden.data || orden).transactions?.payments?.[0];
+    const motivo = 'HTTP ' + r.getResponseCode() + ' · ' + (p?.status_detail || JSON.stringify(orden.errors || orden.message || orden.status_detail || '')).slice(0, 250);
+    return responder({ ok: false, estado: orden.status === 'processing' ? 'revision' : 'rechazado', motivo });
   }
 
   const clave = Utilities.getUuid();

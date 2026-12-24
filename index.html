@@ -485,7 +485,7 @@ async function pagar(datos, tipo, a, m, aviso) {
     throw e;
   }
   if (!r.ok) {
-    aviso.textContent = r.estado === 'revision' ? 'Tu pago quedó en revisión. Escribinos para confirmarlo.' : 'El pago no se aprobó. Revisá los datos o probá otra tarjeta.';
+    aviso.textContent = r.estado === 'revision' ? 'Tu pago quedó en revisión. Escribinos para confirmarlo.' : 'El pago no se aprobó. Revisá los datos o probá otra tarjeta.' + (r.motivo ? ` (Detalle: ${r.motivo})` : '');
     throw new Error(r.estado);
   }
   sumarMes(m, r.clave);
