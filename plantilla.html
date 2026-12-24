@@ -121,6 +121,14 @@ details.ej summary span{display:block;font-size:.85rem;color:var(--mut);font-wei
 .enviado{text-align:center;padding-top:28px}.enviado b{word-break:break-all;color:var(--ink)}
 .sobre{width:64px;height:64px;margin:0 auto;border-radius:50%;background:var(--acc);color:#fff;font-size:2rem;display:grid;place-items:center}
 .porMail{background:var(--tinte);border:2px solid var(--acc);border-radius:12px;padding:12px 16px;margin:14px 0}.porMail p{margin:4px 0 0;color:var(--ink)}
+.oferta{margin:28px 0 12px;padding:28px 22px;border-radius:22px;color:#fff;background:radial-gradient(120% 90% at 100% 0,#7d2248 0,var(--ink) 62%);box-shadow:0 24px 40px -28px rgba(26,20,25,.8)}
+.etiqueta{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffc4da;border:1px solid rgba(255,196,218,.4);border-radius:99px;padding:5px 12px}
+.oferta h2{font-size:1.85rem;line-height:1.12;letter-spacing:-.03em;margin:16px 0 8px}
+.oferta h2 em{font-style:normal;color:#ff9ec3}
+.oferta p{color:#d9cfd5}
+.oferta .checks{margin:16px 0}.oferta .checks li{color:#f3ecf0;border-top:1px solid rgba(255,255,255,.1);padding:10px 0 10px 28px}.oferta .checks li:before{color:#ff9ec3;top:10px}
+.oferta .precio{margin:8px 0 6px}.oferta .precio small{display:block;color:#c9bfc6;font-size:.85rem;font-weight:500;line-height:1.4}
+.oferta button{background:#fff;border-color:#fff;color:var(--ink);margin:8px 0 0}.oferta button:hover{background:#ffe3ee}
 .codigo{word-break:break-all;white-space:pre-line}
 .ruta{display:grid;gap:0;border-left:2px solid var(--line);margin-left:8px}
 .hito{position:relative;padding:0 0 18px 22px}
@@ -489,8 +497,13 @@ function verRutina() {
   nodos.push(el('div', { className: 'card' }, txt('h3', 'Guardá tu semana'), txt('p', 'Las 3 rutinas con series y links a los videos.'),
     el('div', { className: 'par' }, btn('Copiar', () => copiar(texto(a), aviso), 'sec'), btn('Guardar PDF', () => exportar(a, aviso), 'sec')), aviso,
     ...(/Instagram|FBAN|FBAV/.test(navigator.userAgent) ? [txt('p', 'Estás en el navegador de Instagram: si el PDF no se descarga, usá Copiar.')] : [])));
-  nodos.push(el('div', { className: 'card premium' }, txt('h3', 'Para avanzar de verdad'), txt('p', 'El Plan Premium te llega por mail: 4 semanas que progresan, recetas, reto y soporte.'),
-    btn('Conocer Premium', () => { semana = 1; verRutina(); })));
+  nodos.push(el('div', { className: 'oferta' },
+    txt('span', 'Plan Premium', 'etiqueta'),
+    el('h2', {}, 'Tu semana 1 es ', el('em', { textContent: 'solo el comienzo.' })),
+    txt('p', 'Sumá tres semanas más y todo lo que necesitás para sostener el hábito.'),
+    lista(['4 semanas que progresan con vos', 'Planilla personalizada en PDF', 'Recetas, lista de compras y reto del mes', 'Soporte y seguimiento'], 'checks'),
+    el('div', { className: 'precio' }, CONFIG.precio, txt('small', ' por mes · sin cobro automático')),
+    btn('Quiero mi plan completo', () => { semana = 1; verRutina(); })));
   nodos.push(btn('Cambiar mis respuestas', () => pregunta(0, { ...a }), 'texto'), btn('Escribinos', escribir, 'texto'), btn('Ir al inicio', inicio, 'texto'));
   show(...nodos);
   fija(btn(`▶ Empezar día ${dia + 1}`, () => guiada(a, ejercicios)));
