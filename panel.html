@@ -10,41 +10,44 @@ const todos = Object.entries(E).flatMap(([p, l]) => l.map(x => [x, p]));
 const el = (t, p = {}, ...k) => { const n = Object.assign(document.createElement(t), p); n.append(...k); return n; };
 const bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const b64 = u => btoa(String.fromCharCode(...u)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
+const opcion = (clave, v) => { const q = PREGUNTAS.find(q => q[0] === clave); return Array.isArray(v) ? v.map(i => q[2][i]).join(', ') || 'ninguna' : q[2][v] ?? '-'; };
 leer.onclick = () => {
-  let d;
-  try { d = JSON.parse(new TextDecoder().decode(bytes(m.value.match(/MF-([\w-]+)/)[1]))); } catch { z.textContent = 'No encontré un pedido válido en ese mensaje.'; return; }
-  const [nombre, edad, nivel, equipo, dolor, parto, meta, mensaje = ''] = d;
-  const sug = sugerir([edad, nivel, equipo, dolor, parto, meta], mensaje), choca = x => !sug.apto(x), leido = analizar(mensaje);
-  const resumen = el('div', {}, el('p', { textContent: `${nombre} · ${['18 a 34', '35 a 49', '50 o más'][edad]} · ${['sin entrenar hace mucho', 'algo cada tanto', 'entrena seguido'][nivel]} · ${equipo ? 'tiene peso en casa' : 'sin equipo'} · molestias: ${['ninguna', 'rodillas', 'espalda', 'hombros o muñecas'][dolor]}${parto === 1 ? ' · posparto con alta' : ''} · quiere: ${OBJETIVOS[meta]}` }),
-    el('p', { className: mensaje ? 'alerta' : '', textContent: mensaje ? 'Su mensaje: ' + mensaje : 'No dejó mensaje.' }),
+  let a, mes;
+  try { ({ r: a, m: mes } = JSON.parse(new TextDecoder().decode(bytes(m.value.match(/MF-([\w-]+)/)[1])))); if (a.v !== 2) throw 0; } catch { z.textContent = 'No encontré un pedido válido en ese mensaje.'; return; }
+  const leido = analizar(a.msg), choca = x => !apto(x, a);
+  const datos = PREGUNTAS.filter(q => q[2] && q[0] !== 'salud' && q[0] !== 'alta').map(([k, t]) => el('li', { textContent: `${t} ${opcion(k, a[k])}` }));
+  const resumen = el('div', {}, el('p', { textContent: `${a.n} · pide el mes ${mes + 1}` }), el('ul', {}, ...datos),
+    el('p', { className: a.msg ? 'alerta' : '', textContent: a.msg ? 'Su mensaje: ' + a.msg : 'No dejó mensaje.' }),
     ...(leido.alerta ? [el('p', { className: 'alerta', textContent: 'OJO: menciona ' + leido.alerta + '. Preguntale antes de cobrar.' })] : []));
-  const dias = sug.dias.map((sugeridos, i) => {
-    const sel = [...sugeridos, ''].map(nombreEj => {
-      const s = el('select', {}, el('option', { value: '', textContent: '(sin ejercicio)' }), ...todos.map(([x, p]) => el('option', { value: x[0], textContent: `${choca(x) ? '⚠ no apto · ' : ''}${p}: ${x[0]}` })));
-      s.value = nombreEj; return s;
+  const semanas = [0, 1, 2, 3].map(s => {
+    const dias = sugerir(a, mes, s).map((sugeridos, i) => {
+      const sel = [...sugeridos, ''].map(nombreEj => {
+        const x = el('select', {}, el('option', { value: '', textContent: '(sin ejercicio)' }), ...todos.map(([e, p]) => el('option', { value: e[0], textContent: `${choca(e) ? '⚠ no apto · ' : ''}${p}: ${e[0]}` })));
+        x.value = nombreEj; return x;
+      });
+      return { sel, caja: el('fieldset', {}, el('legend', { textContent: 'Día ' + (i + 1) }), ...sel) };
     });
-    return { sel, caja: el('fieldset', {}, el('legend', { textContent: 'Día ' + (i + 1) }), ...sel) };
+    return { dias, caja: el('details', { open: !s }, el('summary', { textContent: `Semana ${s + 1} · ${SEMANAS[s]}` }), ...dias.map(d => d.caja)) };
   });
-  const nota = el('textarea', { rows: 4, value: '' , placeholder: `Escribile algo a ${nombre}: por qué elegiste estos ejercicios, qué cuidar...` });
+  const nota = el('textarea', { rows: 4, placeholder: `Escribile algo a ${a.n}: por qué elegiste estos ejercicios, qué cuidar...` });
   const ok = el('input', { type: 'checkbox' }), web = el('input', { type: 'text', value: 'https://manu-alz.github.io/mamafit/' }), salida = el('textarea', { rows: 5, readOnly: true });
   const crear = el('button', { textContent: 'Crear link' });
   crear.onclick = async () => {
-    const elegidos = dias.map(x => x.sel.map(s => s.value).filter(Boolean));
-    const noAptos = elegidos.flat().filter(n => choca(todos.find(([x]) => x[0] === n)[0]));
+    const d = semanas.map(s => s.dias.map(x => x.sel.map(y => y.value).filter(Boolean)));
+    const noAptos = d.flat(2).filter(n => choca(porNombre(n).x));
     if (!ok.checked) return salida.value = 'Antes marcá que revisaste la rutina.';
     if (!nota.value.trim()) return salida.value = 'Escribile una nota: es lo que la hace personal.';
     if (noAptos.length) return salida.value = 'Cambiá los ejercicios no aptos: ' + [...new Set(noAptos)].join(', ');
-    if (elegidos.some(x => !x.length)) return salida.value = 'Cada día necesita al menos un ejercicio.';
+    if (d.flat().some(x => !x.length)) return salida.value = 'Cada día necesita al menos un ejercicio.';
     if (!crypto.subtle) return salida.value = 'Abrí este archivo con Chrome o Edge (doble clic).';
-    const datos = b64(new TextEncoder().encode(JSON.stringify({ n: nombre, l: nivel, nota: nota.value.trim(), d: elegidos })));
+    const carga = b64(new TextEncoder().encode(JSON.stringify({ r: a, m: mes, nota: nota.value.trim(), d })));
     const key = await crypto.subtle.importKey('jwk', PRIVADA, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
-    const firma = b64(new Uint8Array(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, new TextEncoder().encode(datos))));
-    salida.value = `¡Hola ${nombre}! Ya está tu rutina: ${web.value}#plan=${datos}.${firma}`;
+    const firma = b64(new Uint8Array(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, new TextEncoder().encode(carga))));
+    salida.value = `¡Hola ${a.n}! Ya está tu plan: ${web.value}#plan=${carga}.${firma}`;
     navigator.clipboard?.writeText(salida.value);
   };
   z.replaceChildren(el('h3', { textContent: 'Pedido' }), resumen,
-    ...(parto === 1 || edad === 2 || dolor ? [el('p', { className: 'alerta', textContent: 'Revisá con cuidado: hay posparto, edad 50+ o molestias.' })] : []),
-    el('p', { textContent: '2. Revisá y cambiá lo que haga falta.' }), ...dias.map(x => x.caja),
+    el('p', { textContent: '2. Revisá las 4 semanas y cambiá lo que haga falta.' }), ...semanas.map(s => s.caja),
     el('p', { textContent: '3. Nota para ella' }), nota, el('label', {}, ok, ' Revisé la rutina para este caso'),
     el('p', { textContent: '4. Creá el link (cuando ya haya pagado)' }), web, crear, salida);
 };
