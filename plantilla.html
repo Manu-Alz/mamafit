@@ -3,58 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MamaFit — tu rutina de 30 minutos en casa</title>
-<meta name="description" content="Rutinas de fuerza, equilibrio y movilidad para mamás, armadas según tu nivel y tu casa. La primera semana es gratis.">
-<link rel="icon" href="data:image/jpeg;base64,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">
+<title>MamaFit — rutinas personalizadas para mamás</title>
+<meta name="description" content="Contanos cómo estás y te armamos una rutina de 30 minutos para hacer en casa, pensada para vos.">
+<link rel="icon" href="__LOGO__">
 <style>
-:root{--bg:#fff9f5;--card:#fff;--ink:#2b1830;--mut:#6b586e;--line:#f1dfe6;--acc:#c0316b;--acc2:#ef7a4d;--soft:#fdeaf1}
+:root{--bg:#fff8f4;--card:#fff;--ink:#321a2b;--mut:#6f5867;--line:#f0dde3;--acc:#b82d66;--acc2:#ef7a4d;--soft:#fce9ef;--vino:#4a1f2e}
 *{box-sizing:border-box}
-body{margin:0 auto;max-width:560px;padding:16px 18px 60px;font:17px/1.55 "Avenir Next","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-header{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.25rem}
-header b{color:var(--acc)}
-h1{font-size:2.3rem;line-height:1.1;margin:8px 0 12px;letter-spacing:-.02em}
-h2{font-size:1.5rem;line-height:1.2;margin:32px 0 10px}
+html{scroll-behavior:smooth}
+body{margin:0 auto;max-width:600px;padding:0 20px 56px;font:17px/1.6 "Avenir Next","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;align-items:center;gap:10px;padding:16px 0;font-weight:800;font-size:1.2rem}
+header img{border-radius:50%}header b{color:var(--acc)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin:0}
+h1{font-size:2.4rem;letter-spacing:-.02em}
+h2{font-size:1.75rem;margin:56px 0 16px}
+h3{font-size:1.15rem}
 p{margin:8px 0;color:var(--mut)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:12px 0}
-.hero{background:linear-gradient(150deg,#fde3ee,#ffe9dc);color:#2b1830;border-radius:26px;padding:22px 20px;margin-top:16px}
-.hero p{color:#5a4460}
-button,.btn{display:block;width:100%;font:inherit;font-weight:700;padding:15px;border-radius:99px;border:2px solid var(--acc);background:var(--acc);color:#fff;text-align:center;cursor:pointer;margin:10px 0}
-button.sec{background:var(--card);color:var(--acc);border-color:var(--line)}
-button:focus-visible,summary:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
-.paso{display:flex;gap:14px;align-items:flex-start;margin:12px 0}
-.paso i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--acc);display:grid;place-items:center;font-style:normal;font-weight:800}
-.paso p{margin:0}
-.barra{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:18px 0}
+.hero{text-align:center}
+.hero img{width:100%;max-width:340px;height:auto;aspect-ratio:1;border-radius:50%;display:block;margin:4px auto 24px;box-shadow:0 18px 40px -20px rgba(184,45,102,.55)}
+.hero p{font-size:1.1rem}
+.kicker{display:inline-block;color:var(--acc);font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+button{display:block;width:100%;font:inherit;font-weight:700;padding:16px;border-radius:14px;border:2px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer;margin:12px 0}
+button.sec{background:transparent;color:var(--acc);border-color:var(--line)}
+button.op{background:var(--card);color:var(--ink);border-color:var(--line);text-align:left;font-weight:600}
+button.op:hover{border-color:var(--acc);background:var(--soft)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+input[type=text]{width:100%;font:inherit;padding:15px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0}
+.paso{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.paso i{flex:none;font:700 1.8rem/1 Georgia,serif;font-style:normal;color:var(--acc2);width:28px}
+.paso p{margin:4px 0 0}
+.precio{background:var(--vino);color:#fff;border-radius:26px;padding:26px 22px}
+.precio p,.precio li{color:#f7dbe5}
+.precio strong{font:700 3rem/1.1 Georgia,serif;display:block;margin:6px 0}
+.precio ul{padding-left:20px}
+.precio button{background:#fff;color:var(--vino);border-color:#fff}
+.barra{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:14px 0 26px}
 .barra div{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
-.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px;margin:8px 0}
-.tabs button{padding:9px 2px;margin:0;font-size:.95rem}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px;margin:10px 0}
+.tabs button{padding:10px 2px;margin:0;font-size:.95rem}
 .ej{display:flex;gap:14px;align-items:center}
 .ej p{margin:2px 0;font-size:.95rem}
 .fig{flex:none;width:92px;height:92px;background:var(--soft);border-radius:16px;stroke:var(--acc);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;fill:none}
 .fig .obj{stroke:var(--acc2);stroke-width:3}
-.grande .fig{width:min(100%,280px);height:auto;aspect-ratio:1;display:block;margin:10px auto}
 .grande{text-align:center}
+.grande .fig{width:min(100%,280px);height:auto;aspect-ratio:1;display:block;margin:12px auto}
 .reloj{font-size:3.4rem;font-weight:800;color:var(--acc);font-variant-numeric:tabular-nums}
 .chip{display:inline-block;background:var(--soft);color:var(--acc);border-radius:99px;padding:2px 12px;font-size:.9rem;font-weight:700}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:8px 0}
+.nota{border-left:5px solid var(--acc2)}
+.nota p{color:var(--ink);white-space:pre-line}
+details{border-bottom:1px solid var(--line);padding:14px 0}
 summary{font-weight:700;cursor:pointer}
-.msg{display:flex;gap:10px;align-items:flex-end;margin:12px 0}
-.msg i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800}
-.msg div{background:var(--card);border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:10px 14px}
-.msg small{display:block;color:var(--acc);font-weight:700}
-.msg p{margin:2px 0;color:var(--ink)}
-code{display:block;word-break:break-all;background:var(--soft);padding:12px;border-radius:12px;font-size:1.15rem}
-footer{margin-top:40px;font-size:.85rem;color:var(--mut)}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:.85rem;color:var(--mut)}
 </style>
 </head>
 <body>
-<header><img src="data:image/jpeg;base64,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" width="48" height="48" alt="" style="border-radius:50%"><span>Mama<b>Fit</b></span></header>
+<header><img src="__LOGO__" width="44" height="44" alt=""><span>Mama<b>Fit</b></span></header>
 <main id="app"></main>
-<footer>MamaFit es una guía de ejercicio, no reemplaza a un médico ni a un fisioterapeuta. Si sentís dolor, mareo o falta de aire fuera de lo normal, frená y consultá. Tus respuestas se guardan solo en tu teléfono; si pedís el plan completo, van incluidas en el código que nos mandás.</footer>
+<footer>MamaFit es una guía de ejercicio y no reemplaza a un médico ni a un fisioterapeuta. Si sentís dolor, mareo o falta de aire fuera de lo normal, frená y consultá. Tus respuestas se guardan en tu teléfono y solo nos llegan si nos mandás tu pedido.</footer>
 <script>
-const CONFIG = { instagram: 'equipomamafit', precio: 'US$9' };
+const CONFIG = { instagram: 'equipomamafit', precio: 'US$19', entrega: '48 horas' };
 const PUBLICA = __PUBLICA__;
 
+// INICIO DATOS
 // Ejercicios: [nombre, cómo, versión fácil, evitar (k rodilla, b espalda, s hombro/muñeca, p posparto), necesita peso]
 const E = {
  sentadilla:[['Sentarse y pararse de una silla','Pies al ancho de cadera, pecho arriba, empujá el piso.','Ayudate con las manos en los muslos.',''],['Sentadilla con peso al pecho','Abrazá un bidón o mochila y bajá como para sentarte.','Sin peso.','k',1],['Puente de cadera','Boca arriba, pies apoyados, subí la cadera apretando glúteos.','Subí menos.','']],
@@ -72,15 +82,9 @@ const DIAS = [['sentadilla','empuje','bisagra','equilibrio','centro'],['escalon'
 const CALOR = ['Marcha suave en el lugar · 2 min','Círculos de hombros y cadera · 2 min','Media sentadilla suave o balanceo de piernas · 1 min','Respiración profunda subiendo los brazos · 1 min'];
 const CALMA = ['Caminata lenta por la casa · 2 min','Estirar pecho en el marco de una puerta, sin forzar · 1 min','Estirar gemelos y muslos apoyada en la pared · 2 min','Respiración acostada o sentada · 1 min'];
 
-const P = [
- ['edad','¿Cuántos años tenés?',['18 a 34','35 a 49','50 o más']],
- ['nivel','¿Cómo venís con el ejercicio?',['Hace mucho que no hago','Hago algo cada tanto','Entreno seguido']],
- ['equipo','¿Qué tenés en casa?',['Nada especial','Botellas, mochila o mancuernas']],
- ['dolor','¿Algo que te moleste?',['Nada','Rodillas','Espalda','Hombros o muñecas']],
- ['parto','¿Tuviste un parto en el último año?',['No','Sí, y ya tengo el alta para hacer ejercicio','Sí, todavía sin alta']],
- ['salud','¿Alguna de estas cosas? Embarazo, problema cardíaco, presión sin controlar, cirugía reciente o indicación médica de no hacer fuerza.',['No','Sí']]
-];
-
+const OBJETIVOS = ['Tener más energía', 'Ganar fuerza', 'Moverme sin molestias', 'Retomar el hábito'];
+const CUANTO = { equilibrio: '30 s por lado', carga: '45 segundos', piso: '4 veces' };
+// FIN DATOS
 const DE_PIE = '60,18 60,30 60,65 55,88 51,111 65,88 69,111 50,46 47,64 70,46 73,64';
 const SILLA = 'M20 55V111 M20 82H48 M48 82V111', PARED = 'M104 10V112', MESA = 'M74 70H112 M108 70V112', ESCALON = 'M66 112V96H108V112';
 const POSES = {
@@ -121,109 +125,140 @@ function figura(nombre) {
   return t.content.firstChild;
 }
 
+
+
 const app = document.getElementById('app');
 const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
-const msg = (...textos) => el('div', { className: 'msg' }, el('i', { textContent: 'M' }), el('div', {}, el('small', { textContent: 'Equipo MamaFit' }), ...textos.map(t => el('p', { textContent: t }))));
+const txt = (tag, t, c = '') => el(tag, { textContent: t, className: c });
 const btn = (t, f, cls = '') => el('button', { textContent: t, onclick: f, className: cls });
 const show = (...n) => { app.replaceChildren(...n); window.scrollTo(0, 0); };
-let perfil = get('perfil'), semana = 0, dia = 0, reloj;
+const escribir = () => window.open('https://ig.me/m/' + CONFIG.instagram, '_blank', 'noopener');
+const b64 = o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
+const bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+let reloj, semana = 0, dia = 0;
 
 function inicio() {
   clearInterval(reloj);
-  const paso = (n, t, d) => el('div', { className: 'paso' }, el('i', { textContent: n }), el('div', {}, el('strong', { textContent: t }), el('p', { textContent: d })));
-  const faq = (q, r) => el('details', {}, el('summary', { textContent: q }), el('p', { textContent: r }));
+  const pedido = get('pedido'), plan = get('plan');
   const empezar = () => pregunta(0, {});
-  show(el('div', { className: 'hero' }, el('h1', { textContent: 'Fuerte para tu vida de todos los días' }),
-      msg('¡Hola! Somos MamaFit 👋', 'Contanos cómo estás y te armamos rutinas de 30 minutos para hacer en casa.'),
-      btn('Quiero mi rutina gratis', empezar), ...(perfil ? [btn('Volver a mi rutina', plan, 'sec')] : [])),
-    el('h2', { textContent: 'Cómo funciona' }),
-    paso('1', 'Nos contás de vos', 'Seis preguntas sobre tu nivel, tu casa y lo que te molesta. Sin registrarte.'),
-    paso('2', 'Te armamos la semana', 'La primera semana es gratis, con dibujos y una opción más fácil en cada ejercicio.'),
-    paso('3', 'Te acompañamos', 'La seguís paso a paso y, si tenés dudas, nos escribís por Instagram.'),
-    el('h2', { textContent: 'Precio' }),
-    el('div', { className: 'card' }, el('span', { className: 'chip', textContent: 'Semana 1 gratis' }), el('h2', { textContent: CONFIG.precio + ' · semanas 2, 3 y 4' }),
-      el('p', { textContent: 'Pago único, sin suscripción. 9 rutinas más, con más vueltas y repeticiones.' }), btn('Probar la semana gratis', empezar)),
-    el('h2', { textContent: 'Lo que nos suelen preguntar' }),
-    faq('¿Necesito equipo?', 'No. Con una silla, una pared y una mesada alcanza. Si tenés botellas o una mochila, se usan.'),
-    faq('Nunca entrené, ¿puedo?', 'Sí. La rutina arranca suave y cada ejercicio tiene una versión más fácil.'),
+  const paso = (n, t, d) => el('div', { className: 'paso' }, txt('i', n), el('div', {}, txt('h3', t), txt('p', d)));
+  const faq = (q, r) => el('details', {}, txt('summary', q), txt('p', r));
+  show(el('div', { className: 'hero' }, el('img', { src: '__FOTO__', alt: 'Una mamá sonriendo mientras mira su bíceps', width: 340, height: 340 }),
+      txt('span', 'Rutinas personalizadas para mamás', 'kicker'), txt('h1', 'Fuerte para tu vida de todos los días'),
+      txt('p', 'Nos contás cómo estás y armamos tu rutina: 30 minutos, en tu casa y sin gimnasio.'),
+      ...(plan ? [btn('Ver mi rutina', verPlan)] : []),
+      btn('Pedir mi rutina', empezar, plan ? 'sec' : ''),
+      ...(pedido && !plan ? [btn('Ver mi pedido', () => resumen(pedido), 'sec')] : [])),
+    txt('h2', 'Cómo trabajamos'),
+    paso('1', 'Nos contás de vos', 'Tu nivel, lo que tenés en casa, lo que te molesta y qué querés lograr.'),
+    paso('2', 'Armamos tu rutina', 'Leemos tus respuestas y elegimos los ejercicios para tu caso.'),
+    paso('3', 'Te llega tu link', `En ${CONFIG.entrega} desde el pago. La seguís paso a paso desde el teléfono.`),
+    txt('h2', 'Lo que recibís'),
+    muestra('Levantarse del piso', 'Cada ejercicio viene con dibujo, explicación y una versión más fácil.'),
+    el('div', { className: 'precio' }, txt('h3', 'Tu rutina de 4 semanas'), txt('strong', CONFIG.precio), txt('p', 'Pago único, sin suscripción.'),
+      el('ul', {}, ...['3 rutinas de 30 minutos por semana', 'Elegidas según tus respuestas', 'Una nota del equipo para vos', 'Rutina guiada con descansos y progreso', 'Consultas por mensaje de Instagram'].map(t => txt('li', t))),
+      btn('Pedir mi rutina', empezar)),
+    txt('h2', 'Preguntas'),
+    faq('¿Necesito equipo?', 'No. Con una silla, una pared y una mesada alcanza. Si tenés botellas o una mochila, las usamos.'),
+    faq('Nunca entrené, ¿es para mí?', 'Sí. Arrancamos desde donde estés.'),
     faq('Tuve un bebé hace poco', 'Esperá el alta médica antes de empezar. Si ya la tenés, contanos en las preguntas.'),
-    faq('¿Qué pasa con mis datos?', 'Se guardan en tu teléfono. Solo viajan en el código que nos mandás si pedís el plan completo.'));
+    faq('¿Cómo pago?', 'Cuando nos mandás tu pedido, te contamos por mensaje cómo pagar.'),
+    faq('¿Y si un ejercicio me molesta?', 'Frená y escribinos. Lo cambiamos.'));
 }
+
+function muestra(nombre, texto) {
+  const x = Object.values(E).flat().find(y => y[0] === nombre);
+  return el('div', { className: 'card ej' }, figura(x[0]), el('div', {}, el('strong', { textContent: x[0] }), txt('p', x[1]), txt('p', texto)));
+}
+
+const P = [
+ ['nombre', '¿Cómo te llamás?'],
+ ['edad','¿Cuántos años tenés?',['18 a 34','35 a 49','50 o más']],
+ ['nivel','¿Cómo venís con el ejercicio?',['Hace mucho que no hago','Hago algo cada tanto','Entreno seguido']],
+ ['equipo','¿Qué tenés en casa?',['Nada especial','Botellas, mochila o mancuernas']],
+ ['dolor','¿Algo que te moleste?',['Nada','Rodillas','Espalda','Hombros o muñecas']],
+ ['parto','¿Tuviste un parto en el último año?',['No','Sí, y ya tengo el alta para hacer ejercicio','Sí, todavía sin alta']],
+ ['salud','¿Alguna de estas cosas? Embarazo, problema cardíaco, presión sin controlar, cirugía reciente o indicación médica de no hacer fuerza.',['No','Sí']],
+ ['meta','¿Qué querés lograr primero?',OBJETIVOS]
+];
 
 function pregunta(i, r) {
   const [clave, texto, ops] = P[i];
   const llena = el('div'); llena.style.width = (i + 1) / P.length * 100 + '%';
-  show(el('div', { className: 'barra' }, llena), el('p', { textContent: `Pregunta ${i + 1} de ${P.length}` }), msg(texto),
-    ...ops.map((o, v) => btn(o, () => {
-      r[clave] = v;
-      if ((clave === 'parto' && v === 2) || (clave === 'salud' && v === 1)) return frenar();
-      if (i + 1 < P.length) return pregunta(i + 1, r);
-      perfil = { id: Array.from(crypto.getRandomValues(new Uint8Array(5)), b => 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[b % 31]).join(''), r: [r.edad, r.nivel, r.equipo, r.dolor, r.parto] };
-      set('perfil', perfil); set('hechos', {}); semana = 0; dia = 0; plan();
-    }, 'sec')), btn('← Volver', () => i ? pregunta(i - 1, r) : inicio(), 'sec'));
-}
-
-function frenar() {
-  show(el('h2', { textContent: 'Primero hablalo con tu médico' }),
-    el('p', { textContent: 'Por lo que contestaste, no es seguro darte una rutina general. Consultá con tu médico, partera o fisioterapeuta, y cuando tengas el visto bueno volvé.' }),
-    btn('Volver al inicio', inicio, 'sec'));
-}
-
-const codigo = () => `${perfil.id}-${perfil.r.join('')}`;
-const pago = () => get('clave')?.id === perfil.id;
-
-function elegir(patron, d) {
-  const [, nivel, equipo, dolor, parto] = perfil.r;
-  const evitar = ['', 'k', 'b', 's'][dolor] + (parto === 1 ? 'p' : '');
-  const ok = E[patron].filter(x => ![...evitar].some(c => x[3].includes(c)) && (!x[4] || equipo));
-  if (!ok.length) return null;
-  // Sin experiencia: la primera opción apta. Con más nivel: va rotando hacia las otras.
-  return ok[nivel === 0 ? 0 : (d + semana + nivel) % ok.length];
-}
-
-const CUANTO = { equilibrio: '30 s por lado', carga: '45 segundos', piso: '4 veces' };
-function rutina() {
-  const [, nivel] = perfil.r;
-  const vueltas = semana ? 3 : 2, reps = 8 + nivel * 2 + (semana > 1 ? (semana - 1) * 2 : 0);
-  const ejercicios = DIAS[dia].map(p => { const x = elegir(p, dia); return x && { x, cuanto: CUANTO[p] || reps + ' repeticiones' }; }).filter(Boolean);
-  return { vueltas, ejercicios };
-}
-const lista = (t, items) => el('div', { className: 'card' }, el('strong', { textContent: t }), ...items.map(x => el('p', { textContent: x })));
-
-function plan() {
-  clearInterval(reloj);
-  const bloqueado = semana > 0 && !pago();
-  const hechos = get('hechos') || {};
-  const total = Object.keys(hechos).filter(k => /^\d-\d$/.test(k) && hechos[k]).length;
-  const llena = el('div'); llena.style.width = total / 12 * 100 + '%';
-  const tabs = (n, act, nombre, f) => el('div', { className: 'tabs' }, ...[...Array(n).keys()].map(i => btn(nombre(i), () => f(i), i === act ? '' : 'sec')));
-  const nodos = [el('h2', { textContent: 'Tu semana' }), msg(total ? '¡Qué bueno verte de nuevo! Seguimos donde quedaste.' : 'Listo, esta es tu semana. Empezá por el día que quieras.'), el('p', { textContent: `${total} de 12 rutinas completadas` }), el('div', { className: 'barra' }, llena),
-    tabs(4, semana, i => 'Sem ' + (i + 1), i => { semana = i; plan(); })];
-  if (bloqueado) {
-    nodos.push(el('div', { className: 'card' }, el('h2', { textContent: 'Seguí con las semanas 2, 3 y 4' }),
-      el('p', { textContent: `9 rutinas más, con más vueltas y repeticiones. ${CONFIG.precio}, pago único, sin suscripción.` }),
-      el('p', { textContent: '1. Copiá tu código. 2. Mandalo por mensaje a @' + CONFIG.instagram + '. 3. Te respondemos con cómo pagar y tu enlace para desbloquear.' }),
-      el('code', { textContent: codigo() }),
-      btn('Copiar código y abrir Instagram', () => { navigator.clipboard?.writeText('Quiero el plan. Mi código: ' + codigo()); window.open('https://ig.me/m/' + CONFIG.instagram, '_blank', 'noopener'); })));
-  } else {
-    const { vueltas, ejercicios } = rutina();
-    nodos.push(tabs(3, dia, i => (hechos[semana + '-' + i] ? '✓ ' : '') + 'Día ' + (i + 1), i => { dia = i; plan(); }),
-      btn('▶ Empezar rutina guiada', guiada),
-      lista('1. Entrada en calor · 6 min', CALOR),
-      el('h2', { textContent: `2. Circuito · ${vueltas} vueltas` }),
-      el('p', { textContent: 'Tenés que poder hablar mientras hacés los ejercicios. Si algo duele, frená.' }),
-      ...ejercicios.map(({ x, cuanto }) => el('div', { className: 'card ej' }, figura(x[0]), el('div', {}, el('strong', { textContent: x[0] }), el('br'), el('span', { className: 'chip', textContent: cuanto }), el('p', { textContent: x[1] }), el('p', { textContent: 'Más fácil: ' + x[2] })))),
-      lista('3. Vuelta a la calma · 6 min', CALMA));
-  }
-  nodos.push(btn('💬 Escribinos', () => window.open('https://ig.me/m/' + CONFIG.instagram, '_blank', 'noopener'), 'sec'), btn('Cambiar mis respuestas', () => pregunta(0, {}), 'sec'));
+  const seguir = () => {
+    if (i + 1 < P.length) return pregunta(i + 1, r);
+    const pedido = { n: r.nombre, r: [r.edad, r.nivel, r.equipo, r.dolor, r.parto, r.meta] };
+    set('pedido', pedido); resumen(pedido);
+  };
+  const nodos = [el('div', { className: 'barra' }, llena), txt('h2', texto)];
+  if (!ops) {
+    const inp = el('input', { type: 'text', maxLength: 30, value: r.nombre || '', autocomplete: 'given-name', placeholder: 'Tu nombre' });
+    const ok = () => { if (!inp.value.trim()) return inp.focus(); r.nombre = inp.value.trim(); seguir(); };
+    inp.onkeydown = e => { if (e.key === 'Enter') ok(); };
+    nodos.push(inp, btn('Siguiente', ok));
+  } else nodos.push(...ops.map((o, v) => btn(o, () => {
+    r[clave] = v;
+    if ((clave === 'parto' && v === 2) || (clave === 'salud' && v === 1)) return frenar();
+    seguir();
+  }, 'op')));
+  nodos.push(btn('← Volver', () => i ? pregunta(i - 1, r) : inicio(), 'sec'));
   show(...nodos);
 }
 
+function frenar() {
+  show(txt('h2', 'Primero hablalo con tu médico'), txt('p', 'Por lo que nos contás, no es seguro que te mandemos una rutina. Consultá con tu médico, partera o fisioterapeuta, y cuando tengas el visto bueno volvé.'), btn('Volver al inicio', inicio, 'sec'));
+}
+
+function resumen(p) {
+  const mensaje = `Hola! Soy ${p.n} y quiero mi rutina.\nMi pedido: MF-${b64([p.n, ...p.r])}`;
+  const aviso = txt('p', '');
+  const filas = [['Nivel', P[2][2][p.r[1]]], ['En casa', P[3][2][p.r[2]]], ['Molestias', P[4][2][p.r[3]]], ['Primero querés', OBJETIVOS[p.r[5]]]];
+  show(txt('h2', `${p.n}, este es tu pedido`),
+    el('div', { className: 'card' }, ...filas.map(([a, b]) => el('p', {}, el('strong', { textContent: a + ': ' }), b))),
+    txt('p', `Tu rutina de 4 semanas cuesta ${CONFIG.precio}, pago único. Mandanos el pedido, te contamos cómo pagar y en ${CONFIG.entrega} desde el pago te llega.`),
+    btn('Copiar pedido y abrir Instagram', () => {
+      navigator.clipboard?.writeText(mensaje).then(() => { aviso.textContent = 'Copiado. Pegalo en el chat y envialo.'; }, () => { aviso.textContent = 'No pudimos copiarlo. Copialo de abajo.'; });
+      escribir();
+    }), aviso,
+    el('details', {}, txt('summary', 'Ver el mensaje'), el('p', { textContent: mensaje, style: 'word-break:break-all;white-space:pre-line' })),
+    btn('Cambiar respuestas', () => pregunta(0, {}), 'sec'), btn('Volver al inicio', inicio, 'sec'));
+}
+
+const hechosClave = p => 'hechos:' + p.id;
+function rutina(p) {
+  const todos = Object.values(E).flat();
+  const vueltas = semana ? 3 : 2, reps = 8 + p.l * 2 + (semana > 1 ? (semana - 1) * 2 : 0);
+  const ejercicios = p.d[dia].map(n => { const x = todos.find(y => y[0] === n); if (!x) return null;
+    const patron = Object.keys(E).find(k => E[k].includes(x)); return { x, cuanto: CUANTO[patron] || reps + ' repeticiones' }; }).filter(Boolean);
+  return { vueltas, ejercicios };
+}
+const lista = (t, items) => el('div', { className: 'card' }, el('strong', { textContent: t }), ...items.map(x => txt('p', x)));
+
+function verPlan() {
+  clearInterval(reloj);
+  const p = get('plan'); if (!p) return inicio();
+  const hechos = get(hechosClave(p)) || {}, total = Object.values(hechos).filter(Boolean).length;
+  const llena = el('div'); llena.style.width = total / 12 * 100 + '%';
+  const tabs = (n, act, nombre, f) => el('div', { className: 'tabs' }, ...[...Array(n).keys()].map(i => btn(nombre(i), () => f(i), i === act ? '' : 'sec')));
+  const { vueltas, ejercicios } = rutina(p);
+  show(txt('span', 'Tu rutina MamaFit', 'kicker'), txt('h1', `Hola, ${p.n}`),
+    ...(p.nota ? [el('div', { className: 'card nota' }, el('strong', { textContent: 'Del equipo para vos' }), txt('p', p.nota))] : []),
+    txt('p', `${total} de 12 rutinas completadas`), el('div', { className: 'barra' }, llena),
+    tabs(4, semana, i => 'Sem ' + (i + 1), i => { semana = i; verPlan(); }),
+    tabs(3, dia, i => (hechos[semana + '-' + i] ? '✓ ' : '') + 'Día ' + (i + 1), i => { dia = i; verPlan(); }),
+    btn('▶ Empezar rutina guiada', () => guiada(p)),
+    lista('1. Entrada en calor · 6 min', CALOR),
+    txt('h2', `2. Circuito · ${vueltas} vueltas`), txt('p', 'Tenés que poder hablar mientras hacés los ejercicios. Si algo duele, frená y escribinos.'),
+    ...ejercicios.map(({ x, cuanto }) => el('div', { className: 'card ej' }, figura(x[0]), el('div', {}, el('strong', { textContent: x[0] }), el('br'), txt('span', cuanto, 'chip'), txt('p', x[1]), txt('p', 'Más fácil: ' + x[2])))),
+    lista('3. Vuelta a la calma · 6 min', CALMA),
+    btn('💬 Escribinos', escribir, 'sec'), btn('Ir al inicio', inicio, 'sec'));
+}
+
 // Rutina guiada: un paso por pantalla.
-function guiada() {
-  const { vueltas, ejercicios } = rutina();
+function guiada(plan) {
+  const { vueltas, ejercicios } = rutina(plan);
   const pasos = [{ titulo: 'Entrada en calor', textos: CALOR, seg: 360 }];
   for (let v = 1; v <= vueltas; v++) {
     ejercicios.forEach(e => pasos.push({ ...e, vuelta: v }));
@@ -233,39 +268,38 @@ function guiada() {
   const ir = i => {
     clearInterval(reloj);
     if (i >= pasos.length) {
-      set('hechos', { ...get('hechos'), [semana + '-' + dia]: true });
-      return show(el('div', { className: 'hero grande' }, el('h1', { textContent: '¡Terminaste! 💪' }), el('p', { textContent: 'Nos encanta que te hayas hecho este rato.' }), btn('Volver a mi plan', plan)));
+      set(hechosClave(plan), { ...get(hechosClave(plan)), [semana + '-' + dia]: true });
+      return show(el('div', { className: 'grande' }, txt('h1', '¡Terminaste! 💪'), txt('p', 'Nos encanta que te hayas hecho este rato.'), btn('Volver a mi rutina', verPlan)));
     }
     const p = pasos[i], llena = el('div'); llena.style.width = i / pasos.length * 100 + '%';
     const nodos = [el('div', { className: 'barra' }, llena)];
-    if (p.x) nodos.push(el('div', { className: 'grande' }, el('p', { textContent: `Vuelta ${p.vuelta} de ${vueltas}` }), el('h2', { textContent: p.x[0] }), figura(p.x[0]), el('span', { className: 'chip', textContent: p.cuanto }), el('p', { textContent: p.x[1] }), el('p', { textContent: 'Más fácil: ' + p.x[2] })));
+    if (p.x) nodos.push(el('div', { className: 'grande' }, txt('p', `Vuelta ${p.vuelta} de ${vueltas}`), txt('h2', p.x[0]), figura(p.x[0]), txt('span', p.cuanto, 'chip'), txt('p', p.x[1]), txt('p', 'Más fácil: ' + p.x[2])));
     else {
       const t = el('div', { className: 'reloj' }), fin = Date.now() + p.seg * 1000;
       const tic = () => { const s = Math.max(0, Math.ceil((fin - Date.now()) / 1000)); t.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); if (!s) clearInterval(reloj); };
       tic(); reloj = setInterval(tic, 250);
-      nodos.push(el('div', { className: 'grande' }, el('h2', { textContent: p.titulo }), t, ...p.textos.map(x => el('p', { textContent: x }))));
+      nodos.push(el('div', { className: 'grande' }, txt('h2', p.titulo), t, ...p.textos.map(x => txt('p', x))));
     }
-    nodos.push(btn('Listo, siguiente', () => ir(i + 1)), btn(i ? '← Anterior' : '← Volver', () => i ? ir(i - 1) : plan(), 'sec'), ...(i ? [btn('Salir', plan, 'sec')] : []));
+    nodos.push(btn('Listo, siguiente', () => ir(i + 1)), btn(i ? '← Anterior' : '← Volver', () => i ? ir(i - 1) : verPlan(), 'sec'), ...(i ? [btn('Salir', verPlan, 'sec')] : []));
     show(...nodos);
   };
   ir(0);
 }
 
-// El enlace de pago trae #clave=CODIGO.FIRMA, firmado con la clave privada del activador.
-const bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
-async function activar() {
-  const m = location.hash.match(/^#clave=([A-Z0-9]{5})-([0-2][0-2][01][0-3][01])\.([\w-]+)$/);
+// El link de cada clienta trae #plan=DATOS.FIRMA, firmado con la clave privada del panel.
+async function abrirLink() {
+  const m = location.hash.match(/^#plan=([\w-]+)\.([\w-]+)$/);
   if (!m) return false;
   try {
     const key = await crypto.subtle.importKey('jwk', PUBLICA, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
-    if (!await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, bytes(m[3]), new TextEncoder().encode(`${m[1]}-${m[2]}`))) return false;
+    if (!await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, bytes(m[2]), new TextEncoder().encode(m[1]))) return false;
+    set('plan', { ...JSON.parse(new TextDecoder().decode(bytes(m[1]))), id: m[2].slice(0, 12) });
   } catch { return false; }
-  perfil = { id: m[1], r: [...m[2]].map(Number) };
-  set('perfil', perfil); set('clave', { id: m[1] }); history.replaceState(null, '', location.pathname);
-  semana = 1; plan(); return true;
+  history.replaceState(null, '', location.pathname);
+  semana = 0; dia = 0; verPlan(); return true;
 }
-window.onhashchange = activar;
-activar().then(ok => { if (!ok) inicio(); });
+window.onhashchange = abrirLink;
+abrirLink().then(ok => { if (!ok) inicio(); });
 </script>
 </body>
 </html>

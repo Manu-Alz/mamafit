@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Panel MamaFit (privado)</title>
+<style>body{font:16px/1.5 system-ui;max-width:640px;margin:20px auto;padding:0 16px;color:#321a2b}textarea,select,input[type=text]{width:100%;box-sizing:border-box;font:inherit;padding:8px;margin:4px 0}button{font:inherit;font-weight:700;padding:12px 18px;margin:6px 6px 6px 0;border:0;border-radius:10px;background:#b82d66;color:#fff;cursor:pointer}fieldset{border:1px solid #f0dde3;border-radius:12px;margin:12px 0}.alerta{background:#fff1d6;padding:10px;border-radius:10px}</style>
+<h2>Panel MamaFit</h2><p>Solo para el equipo. No compartas este archivo.</p>
+<p>1. Pegá el mensaje de la clienta.</p><textarea id="m" rows="3"></textarea><button id="leer">Leer pedido</button>
+<div id="z"></div>
+<script>
+const PRIVADA = __PRIVADA__;
+__DATOS__
+const todos = Object.entries(E).flatMap(([p, l]) => l.map(x => [x, p]));
+const el = (t, p = {}, ...k) => { const n = Object.assign(document.createElement(t), p); n.append(...k); return n; };
+const bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+const b64 = u => btoa(String.fromCharCode(...u)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
+leer.onclick = () => {
+  let d;
+  try { d = JSON.parse(new TextDecoder().decode(bytes(m.value.match(/MF-([\w-]+)/)[1]))); } catch { z.textContent = 'No encontré un pedido válido en ese mensaje.'; return; }
+  const [nombre, edad, nivel, equipo, dolor, parto, meta] = d;
+  const evitar = ['', 'k', 'b', 's'][dolor] + (parto === 1 ? 'p' : '');
+  const choca = x => [...evitar].some(c => x[3].includes(c)) || (x[4] && !equipo);
+  const resumen = el('p', { textContent: `${nombre} · ${['18 a 34', '35 a 49', '50 o más'][edad]} · ${['sin entrenar hace mucho', 'algo cada tanto', 'entrena seguido'][nivel]} · ${equipo ? 'tiene peso en casa' : 'sin equipo'} · molestias: ${['ninguna', 'rodillas', 'espalda', 'hombros o muñecas'][dolor]}${parto === 1 ? ' · posparto con alta' : ''} · quiere: ${OBJETIVOS[meta]}` });
+  const dias = DIAS.map((patrones, i) => {
+    const sel = patrones.map((patron, j) => {
+      const aptos = E[patron].filter(x => !choca(x));
+      const sugerido = aptos.length ? aptos[nivel ? (i + nivel) % aptos.length : 0][0] : '';
+      const s = el('select', {}, el('option', { value: '', textContent: '(sin ejercicio)' }), ...todos.map(([x, p]) => el('option', { value: x[0], textContent: `${choca(x) ? '⚠ no apto · ' : ''}${p}: ${x[0]}` })));
+      s.value = sugerido; return s;
+    });
+    return { sel, caja: el('fieldset', {}, el('legend', { textContent: 'Día ' + (i + 1) }), ...sel) };
+  });
+  const nota = el('textarea', { rows: 4, value: '' , placeholder: `Escribile algo a ${nombre}: por qué elegiste estos ejercicios, qué cuidar...` });
+  const ok = el('input', { type: 'checkbox' }), web = el('input', { type: 'text', value: 'https://manu-alz.github.io/mamafit/' }), salida = el('textarea', { rows: 5, readOnly: true });
+  const crear = el('button', { textContent: 'Crear link' });
+  crear.onclick = async () => {
+    const elegidos = dias.map(x => x.sel.map(s => s.value).filter(Boolean));
+    const noAptos = elegidos.flat().filter(n => choca(todos.find(([x]) => x[0] === n)[0]));
+    if (!ok.checked) return salida.value = 'Antes marcá que revisaste la rutina.';
+    if (!nota.value.trim()) return salida.value = 'Escribile una nota: es lo que la hace personal.';
+    if (noAptos.length) return salida.value = 'Cambiá los ejercicios no aptos: ' + [...new Set(noAptos)].join(', ');
+    if (elegidos.some(x => !x.length)) return salida.value = 'Cada día necesita al menos un ejercicio.';
+    if (!crypto.subtle) return salida.value = 'Abrí este archivo con Chrome o Edge (doble clic).';
+    const datos = b64(new TextEncoder().encode(JSON.stringify({ n: nombre, l: nivel, nota: nota.value.trim(), d: elegidos })));
+    const key = await crypto.subtle.importKey('jwk', PRIVADA, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+    const firma = b64(new Uint8Array(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, new TextEncoder().encode(datos))));
+    salida.value = `¡Hola ${nombre}! Ya está tu rutina: ${web.value}#plan=${datos}.${firma}`;
+    navigator.clipboard?.writeText(salida.value);
+  };
+  z.replaceChildren(el('h3', { textContent: 'Pedido' }), resumen,
+    ...(parto === 1 || edad === 2 || dolor ? [el('p', { className: 'alerta', textContent: 'Revisá con cuidado: hay posparto, edad 50+ o molestias.' })] : []),
+    el('p', { textContent: '2. Revisá y cambiá lo que haga falta.' }), ...dias.map(x => x.caja),
+    el('p', { textContent: '3. Nota para ella' }), nota, el('label', {}, ok, ' Revisé la rutina para este caso'),
+    el('p', { textContent: '4. Creá el link (cuando ya haya pagado)' }), web, crear, salida);
+};
+</script></html>
