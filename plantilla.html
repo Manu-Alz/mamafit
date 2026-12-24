@@ -155,7 +155,7 @@ body:has(.fija) footer{padding-bottom:104px}
 </div></footer>
 <script>
 // Cobro con Mercado Pago dentro de la página. Ver PAGOS.md. monto = pesos uruguayos (igual que en servidor.gs).
-const CONFIG = { mail: 'equipomamafit@gmail.com', instagram: 'equipomamafit', precio: 'US$9', monto: 360, mpPublicKey: 'APP_USR-b2fb80a1-d9e1-4d62-b4ff-3583673e15b3', servidor: 'https://script.google.com/macros/s/AKfycbzzLnd-iQdPjm-Qb1UNz2qGH4LXPBwOpU4thZp33XSpTlMW0eV-TWXW_xUS0J8UNMBl2g/exec' };
+const CONFIG = { mail: 'equipomamafit@gmail.com', instagram: 'equipomamafit', precio: 'US$9', monto: 360, mpPublicKey: 'APP_USR-fca95d5f-85cc-4c7f-bd36-cad7c0a7b927', servidor: 'https://script.google.com/macros/s/AKfycbzzLnd-iQdPjm-Qb1UNz2qGH4LXPBwOpU4thZp33XSpTlMW0eV-TWXW_xUS0J8UNMBl2g/exec' };
 const cobroOnline = () => CONFIG.mpPublicKey && CONFIG.servidor;
 const PUBLICA = __PUBLICA__;
 const LOGO = '__LOGO__';
@@ -664,12 +664,13 @@ function specs(e, s) {
 // Planilla premium: portada con tu perfil, mapa del mes, guía y una hoja por cada sesión.
 function armarPremium(PDF, a, m) {
   const doc = new PDF({ unit: 'mm', format: 'a4', compress: true });
-  const vino = [176, 42, 96], tinta = [26, 20, 25], gris = [101, 92, 99], rosa = [251, 238, 243], linea = [220, 212, 216], blanco = [255, 255, 255];
+  const vino = [176, 42, 96], tinta = [26, 20, 25], gris = [70, 62, 68], rosa = [251, 238, 243], linea = [220, 212, 216], blanco = [255, 255, 255];
   const t = (s, x, y, tam, color = tinta, estilo = 'normal', op) => { doc.setFont('helvetica', estilo); doc.setFontSize(tam); doc.setTextColor(...color); doc.text(s, x, y, op); };
   const parrafo = (s, x, y, ancho, tam = 9.5, color = gris) => { doc.setFont('helvetica', 'normal'); doc.setFontSize(tam); const l = doc.splitTextToSize(s, ancho); t(l, x, y, tam, color); return y + l.length * tam * .45; };
   const caja = (x, y, w, h, fondo) => { doc.setFillColor(...fondo); doc.roundedRect(x, y, w, h, 2, 2, 'F'); };
   const raya = (x1, y, x2) => { doc.setDrawColor(...linea); doc.line(x1, y, x2, y); };
   const casilla = (x, y, w = 4.5) => { doc.setDrawColor(...gris); doc.rect(x, y, w, 4.5); };
+  const boton = (x, y, id) => { caja(x, y, 34, 8, vino); doc.setFillColor(...blanco); doc.triangle(x + 6, y + 2.3, x + 6, y + 5.7, x + 9, y + 4, 'F'); t('Ver video', x + 20.5, y + 5.4, 10, blanco, 'bold', { align: 'center' }); doc.link(x, y, 34, 8, { url: 'https://youtu.be/' + id }); };
   const titulo = (s, y) => { t(s, 14, y, 14, tinta, 'bold'); doc.setFillColor(...vino); doc.rect(14, y + 2.5, 14, 1.2, 'F'); return y + 11; };
   const hoja = sub => { doc.addPage(); doc.setFillColor(...vino); doc.rect(0, 0, 210, 16, 'F'); t('MamaFit Premium', 14, 10.5, 11, blanco, 'bold'); t(sub, 196, 10.5, 10, blanco, 'normal', { align: 'right' }); };
   const semanas = [0, 1, 2, 3].map(s => semanaDe(a, m, s)), l = analizar(a.msg), op = (k, v) => { const q = PREGUNTAS.find(q => q[0] === k); return Array.isArray(v) ? v.map(i => q[2][i]).join(', ') || 'Ninguna' : q[2][v]; };
@@ -720,7 +721,7 @@ function armarPremium(PDF, a, m) {
 
   // Guía
   hoja(`${a.n} · Guía`); y = titulo('Entrada en calor', 30);
-  const fases = (lista, video) => { const tot = lista.reduce((n, x) => n + x[1], 0); lista.forEach(([n, min]) => { casilla(14, y - 3.5); t(n, 22, y, 10); t(Math.round(min * bloques(a) / tot * 2) / 2 + ' min', 196, y, 10, vino, 'bold', { align: 'right' }); y += 8; }); doc.setFontSize(9.5); doc.setTextColor(...vino); doc.textWithLink('Ver video', 22, y, { url: 'https://youtu.be/' + VIDEOS[video] }); y += 10; };
+  const fases = (lista, video) => { const tot = lista.reduce((n, x) => n + x[1], 0); lista.forEach(([n, min]) => { casilla(14, y - 3.5); t(n, 22, y, 10); t(Math.round(min * bloques(a) / tot * 2) / 2 + ' min', 196, y, 10, vino, 'bold', { align: 'right' }); y += 8; }); boton(14, y - 3.5, VIDEOS[video]); y += 12; };
   fases(ENTRADA, 'Entrada en calor'); y = titulo('Vuelta a la calma', y + 4); fases(SALIDA, 'Vuelta a la calma');
   y = titulo('Cómo leer tu planilla', y + 2);
   [['3 × 10', '3 series de 10 repeticiones, con el descanso indicado entre series.'], ['Ritmo 2-1-2', '2 segundos para ir, 1 de pausa y 2 para volver.'], ['Orden', 'Seguí los bloques: activación, fuerza principal, complementarios y cierre.']].forEach(([k, v]) => { t(k, 14, y, 10, vino, 'bold'); t(v, 44, y, 9.5, gris); y += 6.5; });
@@ -730,28 +731,35 @@ function armarPremium(PDF, a, m) {
   y = titulo('Frená y consultá si aparece', y + 6);
   parrafo('Dolor agudo o que aumenta, mareo, falta de aire fuera de lo normal, dolor de pecho, pérdida de líquido o sangrado, o sensación de peso en el suelo pélvico.', 14, y, 182, 10, tinta);
 
-  // Una hoja por sesión, ordenada por bloques.
+  // Sesiones: una tarjeta por ejercicio, con aire; si no entra, sigue en otra hoja.
   semanas.forEach((dias, s) => dias.forEach((ej, d) => {
-    hoja(`Semana ${s + 1} · ${SEMANAS[s]}`);
-    t(`Día ${d + 1} · ${NOMBRE_DIA[d]}`, 14, 27, 17, tinta, 'bold');
-    t(`Unos ${minutos(ej, a)} minutos · esfuerzo ${ESFUERZO[s]}`, 14, 33.5, 10, vino, 'bold'); t('Fecha ____/____', 196, 33.5, 10, gris, 'normal', { align: 'right' });
-    let y = 41, rol = '';
-    t(`Antes de empezar: entrada en calor de ${bloques(a)} minutos (página de guía).`, 14, y, 9.5, gris); casilla(191.5, y - 3.5); y += 6;
+    const sub = `Semana ${s + 1} · ${SEMANAS[s]}`;
+    hoja(sub);
+    t(`Día ${d + 1} · ${NOMBRE_DIA[d]}`, 14, 29, 20, tinta, 'bold');
+    t(`Unos ${minutos(ej, a)} minutos · esfuerzo ${ESFUERZO[s]}`, 14, 37, 11.5, vino, 'bold'); t('Fecha ____/____', 196, 37, 11, gris, 'normal', { align: 'right' });
+    casilla(14, 41.5); t(`Antes de empezar: entrada en calor de ${bloques(a)} minutos (página de guía).`, 22, 45, 10.5, gris);
+    let y = 52, rol = '';
+    const sigue = alto => { if (y + alto <= 281) return false; hoja(sub); t(`Día ${d + 1} · continúa`, 14, 29, 15, tinta, 'bold'); y = 36; return true; };
     ej.forEach((e, i) => {
-      const x = specs(e, s);
-      if (e.rol !== rol) { rol = e.rol; caja(14, y - 1, 182, 6.5, rosa); t(rol.toUpperCase(), 17, y + 3.5, 8.5, vino, 'bold'); y += 9; }
-      doc.setFillColor(...tinta); doc.circle(17, y - 1.3, 3, 'F'); t(String(i + 1), 17, y, 8.5, blanco, 'bold', { align: 'center' });
-      t(e.nombre, 23, y, 12, tinta, 'bold');
-      t(`${e.series} × ${e.cuanto}`, 196, y, 12.5, vino, 'bold', { align: 'right' });
-      t(e.x[1], 23, y + 5.5, 9.8, tinta);
-      t(`${x.musculos}. ${x.respira}`, 23, y + 10.3, 8.8, gris);
-      t('Más fácil: ' + e.x[2], 23, y + 14.8, 8.8, gris);
-      for (let k = 0; k < e.series; k++) { const px = 23 + k * 27; t(`Serie ${k + 1}`, px, y + 20.6, 8.5, gris); casilla(px + 13, y + 17.2, 10); }
-      t(`Descanso ${e.descanso} s`, 150, y + 20.6, 8.8, gris, 'normal', { align: 'right' });
-      doc.setFontSize(9); doc.setTextColor(...vino); doc.textWithLink('Ver video', 196, y + 20.6, { url: 'https://youtu.be/' + VIDEOS[e.nombre], align: 'right' });
-      raya(14, y + 23, 196); y += 27.5;
+      const x = specs(e, s), nuevo = e.rol !== rol, otra = sigue(nuevo ? 56 : 48);
+      if (nuevo || otra) { rol = e.rol; t(rol.toUpperCase(), 14, y + 4, 10, vino, 'bold'); y += 7; }
+      doc.setDrawColor(...linea); doc.roundedRect(14, y, 182, 47, 3, 3);
+      doc.setFillColor(...tinta); doc.circle(22, y + 8, 3.6, 'F'); t(String(i + 1), 22, y + 9.3, 10, blanco, 'bold', { align: 'center' });
+      t(e.nombre, 29, y + 10, 14.5, tinta, 'bold');
+      // Dosis en un recuadro propio
+      const porLado = e.cuanto.endsWith(' por lado'), valor = e.cuanto.replace(' repeticiones', '').replace(' por lado', '');
+      const unidad = e.cuanto.endsWith('repeticiones') ? 'series × repeticiones' : porLado ? 'series × tiempo, por lado' : 'series × tiempo';
+      caja(146, y + 4, 46, 19, rosa);
+      t(`${e.series} × ${valor}`, 169, y + 13, 17, vino, 'bold', { align: 'center' }); t(unidad, 169, y + 19.5, 8.5, tinta, 'normal', { align: 'center' });
+      doc.setFontSize(11); t(doc.splitTextToSize(e.x[1], 112).slice(0, 2), 22, y + 17.5, 11, tinta);
+      t(`${x.musculos}. ${x.respira}`, 22, y + 28.5, 9.5, gris);
+      t('Más fácil: ' + e.x[2], 22, y + 34, 9.5, gris);
+      for (let k = 0; k < e.series; k++) { const px = 22 + k * 30; t(`Serie ${k + 1}`, px, y + 42, 10, tinta); casilla(px + 14, y + 38, 11); }
+      t(`Descanso ${e.descanso} s`, 115, y + 42, 10, gris);
+      boton(158, y + 36.5, VIDEOS[e.nombre]);
+      y += 50;
     });
-    t(`Al terminar: vuelta a la calma de ${bloques(a)} minutos.   Cómo me sentí: ______________`, 14, y, 9.5, gris); casilla(191.5, y - 3.5);
+    sigue(10); casilla(14, y + 1.5); t(`Al terminar: vuelta a la calma de ${bloques(a)} minutos.   Cómo me sentí: ______________`, 22, y + 5, 10.5, gris);
   }));
 
   // Regalos del mes
@@ -772,7 +780,7 @@ function armarPremium(PDF, a, m) {
   y += 42;
   if (y > 240) { hoja(`${a.n} · Regalos del mes ${m + 1}`); y = 30; }
   y = titulo('Rutina exprés · 8 minutos', y); t('Para los días imposibles: 2 vueltas, 40 segundos cada uno y 20 de descanso.', 14, y - 3, 9, gris); y += 5;
-  expres(a, m).forEach(n => { casilla(14, y - 3.5); t(n, 22, y, 10, tinta); doc.setFontSize(9); doc.setTextColor(...vino); doc.textWithLink('Ver video', 196, y, { url: 'https://youtu.be/' + VIDEOS[n], align: 'right' }); y += 7.5; });
+  expres(a, m).forEach(n => { casilla(14, y - 3.5); t(n, 22, y, 10, tinta); boton(162, y - 5, VIDEOS[n]); y += 11; });
   parrafo('Las recetas son ideas generales, no un plan de nutrición. Revisá las etiquetas si tenés alergias o intolerancias.', 14, Math.min(y + 4, 283), 182, 8, gris);
 
   const total = doc.getNumberOfPages();
