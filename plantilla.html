@@ -185,6 +185,7 @@ const PREGUNTAS = [
  ['descanso','¿Cómo venís de descanso?',['Duermo bastante bien','Duermo poco','Estoy agotada']],
  ['tiempo','¿Cuánto tiempo tenés por rutina?',['20 minutos','30 minutos','40 minutos']],
  ['equipo','¿Qué tenés en casa para usar?',['Nada especial','Botellas, mochila o mancuernas']],
+ ['comida','Para las recetas: ¿alguna preferencia o algo que no comas?',['Vegetariana','Sin gluten','Sin lácteos','Sin frutos secos','Sin huevo'],true,'Si comés de todo, tocá Siguiente.'],
  ['salud','¿Alguna de estas cosas? Embarazo, problema cardíaco, presión sin controlar, cirugía reciente o indicación médica de no hacer fuerza.',['No','Sí']],
  ['msg','Contanos con tus palabras']
 ];
@@ -259,10 +260,12 @@ function dosis(nombre, a, mes, semana) {
   let series = semana || mes ? 3 : 2;
   if (a.tiempo === 0 || l.corto) series = 2;
   if ((a.descanso === 2 || l.suave) && series > 1) series = Math.max(2, series - 1);
-  const seg = 25 + a.nivel * 5 + avance * 5;
+  // Cómo le fue en los meses anteriores: -1 difícil, 0 justo, 1 fácil.
+  const ajuste = Object.entries(a.ajustes || {}).reduce((t, [n, v]) => Number(n) <= mes ? t + v : t, 0);
+  const seg = Math.max(20, 25 + a.nivel * 5 + avance * 5 + ajuste * 5);
   const porTiempo = { equilibrio: seg + ' s por lado', carga: seg + 15 + ' s' }[patron]
     || (nombre === 'Sentadilla en pared' || nombre.startsWith('Plancha') ? seg - 10 + ' s' : '');
-  const reps = patron === 'piso' ? 4 + Math.floor(avance / 2) + ' repeticiones' : 8 + a.nivel * 2 + avance + ' repeticiones';
+  const reps = patron === 'piso' ? 4 + Math.floor(avance / 2) + ' repeticiones' : Math.max(6, 8 + a.nivel * 2 + avance + ajuste * 2) + ' repeticiones';
   return { series, cuanto: porTiempo || reps, descanso: a.nivel === 2 && !l.suave ? 30 : 45 };
 }
 const bloques = a => a.tiempo === 0 || analizar(a.msg).corto ? 4 : 6; // minutos de entrada en calor y de calma
@@ -276,6 +279,8 @@ function consejos(a) {
     ...(a.parto === 2 ? ['Estás en los primeros meses: andá de a poco y frená si notás dolor, pesadez o sangrado.'] : [])])];
 }
 // FIN DATOS
+
+//__EXTRAS__
 
 const app = document.getElementById('app');
 const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
@@ -330,7 +335,7 @@ function inicio() {
     Object.assign(seccion('Planes', el('div', { className: 'grilla dos' },
       el('div', { className: 'card plan' }, txt('h3', 'Semana de prueba'), txt('div', 'Gratis', 'precio'), lista(['3 rutinas adaptadas a vos', 'Video en cada ejercicio', 'Copiar o guardar en PDF'], 'checks'), btn('Empezar gratis', empezar, 'sec')),
       el('div', { className: 'card plan destacado' }, txt('span', 'Plan completo', 'num'), txt('h3', 'Premium'), el('div', { className: 'precio' }, CONFIG.precio, txt('small', ' por mes')),
-        lista(['Semanas 2, 3 y 4 con variaciones', 'Progresión de series y repeticiones', 'Continuidad mes a mes', 'Te llega por mail en PDF', 'Sin cobro automático'], 'checks'), btn('Empezar con la semana gratis', empezar)))), { id: 'precios', style: 'scroll-margin-top:70px' }),
+        lista(['Semanas 2, 3 y 4 con variaciones', 'Planilla personalizada en PDF', '8 recetas nuevas por mes con lista de compras', 'Reto del mes y rutina exprés de 8 minutos', 'Ajuste según cómo te fue', 'Te llega por mail en PDF', 'Sin cobro automático'], 'checks'), btn('Empezar con la semana gratis', empezar)))), { id: 'precios', style: 'scroll-margin-top:70px' }),
     el('section', { className: 'seccion faq' }, txt('h2', 'Preguntas frecuentes'),
       faq('¿Cuál es la diferencia con Premium?', 'La semana gratis es el punto de partida. Los avances en fuerza, postura y recuperación se construyen con constancia: Premium te da semanas distintas, que van subiendo de exigencia, mes a mes.'),
       faq('¿Necesito equipo?', 'No. Con una silla, una pared y una mesada alcanza. Si tenés botellas o una mochila, se usan.'),
@@ -453,6 +458,16 @@ function verRutina() {
     ...ejercicios.map(e => plegable(e.nombre, dosisTexto(e), VIDEOS[e.nombre], () => detalle(e))),
     bloque('Vuelta a la calma', CALMA, a));
 
+  if (pagado(mes)) {
+    const recetas = recetasDelMes(a, mes), reto = retoDelMes(mes);
+    const extraCaja = (t, sub, contenido) => { const c = el('div'); const d = el('details', { className: 'card' }, el('summary', {}, t), txt('p', sub), c); d.ontoggle = () => c.replaceChildren(...(d.open ? contenido() : [])); return d; };
+    nodos.push(txt('h2', 'Tus regalos del mes'),
+      extraCaja('Recetas del mes', recetas.length + ' ideas simples y la lista de compras', () => [...recetas.map(r => el('details', {}, txt('summary', `${r[0]} · ${r[2]} min`), lista(r[4]), txt('p', r[5]))),
+        el('details', {}, txt('summary', 'Lista de compras'), lista(compras(recetas)))]),
+      extraCaja('Reto: ' + reto[0], '30 días, un hábito chico', () => [txt('p', reto[1])]),
+      extraCaja('Rutina exprés', '8 minutos para los días complicados', () => [txt('p', '2 vueltas, 40 segundos cada ejercicio y 20 de descanso.'), ...expres(a, mes).map(n => plegable(n, '40 segundos', VIDEOS[n], () => [video(n), txt('p', porNombre(n).x[1])]))]));
+  }
+
   const aviso = txt('p', '');
   aviso.setAttribute('role', 'status');
   nodos.push(el('div', { className: 'card' + (pagado(mes) ? ' premium' : '') }, txt('h3', pagado(mes) ? 'Tu planilla Premium' : 'Guardá tu semana'), txt('p', pagado(mes) ? 'Tu perfil, el mapa del mes, 12 sesiones con ritmo y respiración, y casillas para registrar tu progreso.' : 'Las 3 rutinas con series y links a los videos.'),
@@ -501,7 +516,7 @@ function cobro(a) {
   const aviso = txt('p', ''), caja = el('div', { id: 'mp' }), m = mes;
   aviso.setAttribute('role', 'status');
   const nodos = [txt('h3', `Plan Premium · Mes ${m + 1}`), el('div', { className: 'precio' }, CONFIG.precio, txt('small', ' por mes')),
-    lista(['Semanas con ejercicios variados', 'Más series y repeticiones de a poco', 'La rutina te llega por mail en PDF', 'Sin cobro automático'], 'checks')];
+    lista(['Semanas con ejercicios variados', 'Más series y repeticiones de a poco', '8 recetas nuevas con lista de compras', 'Reto del mes y rutina exprés', 'Todo te llega por mail en PDF', 'Sin cobro automático'], 'checks')];
   if (!cobroOnline()) {
     const b = btn('Pago disponible muy pronto', null); b.disabled = true;
     nodos.push(b);
@@ -516,6 +531,13 @@ function cobro(a) {
         callbacks: { onReady: () => {}, onError: e => console.error(e), onSubmit: (datos, extra) => pagar(datos, extra?.paymentTypeId, a, m, aviso) }
       }).then(c => window.brick = c);
     }).catch(() => aviso.textContent = 'No pudimos cargar el formulario de pago. Revisá tu conexión.');
+  }
+  const regalo = recetasDelMes(a, m)[0];
+  nodos.splice(3, 0, txt('p', `Este mes: ${regalo ? `recetas como "${regalo[0]}", ` : ''}el reto "${retoDelMes(m)[0]}" y tu rutina exprés.`));
+  if (m) {
+    const elegido = (a.ajustes || {})[m];
+    nodos.splice(1, 0, txt('p', '¿Cómo te resultó el mes pasado? Ajustamos este según tu respuesta.'), el('div', { className: 'tabs' }, ...[['Difícil', -1], ['Justo', 0], ['Fácil', 1]]
+      .map(([t, v]) => btn(t, () => { set('yo', { ...a, ajustes: { ...a.ajustes, [m]: v } }); verRutina(); }, elegido === v ? 'on' : 'sec'))));
   }
   return el('div', { className: 'card plan destacado' }, ...nodos);
 }
@@ -607,6 +629,27 @@ function armarPremium(PDF, a, m) {
     });
     caja(14, y - 2, 182, 8, rosa); t(`Vuelta a la calma · ${bloques(a)} min (ver guía)`, 18, y + 3.3, 9.5, tinta, 'bold'); casilla(188, y - .2);
   }));
+
+  // Regalos del mes
+  const recetas = recetasDelMes(a, m), reto = retoDelMes(m);
+  hoja(`${a.n} · Recetas del mes ${m + 1}`); y = titulo('Tus recetas', 30);
+  recetas.forEach(r => {
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
+    const ing = doc.splitTextToSize(r[4].join(' · '), 182), pasos = doc.splitTextToSize(r[5], 182), alto = 14 + (ing.length + pasos.length) * 4.3;
+    if (y + alto > 282) { hoja(`${a.n} · Recetas del mes ${m + 1}`); y = 30; }
+    t(r[0], 14, y, 11.5, tinta, 'bold'); t(`${{ d: 'Desayuno', p: 'Almuerzo o cena', s: 'Colación' }[r[1]]} · ${r[2]} min`, 196, y, 9, vino, 'bold', { align: 'right' });
+    t(ing, 14, y + 5.5, 9.5, tinta); t(pasos, 14, y + 6.5 + ing.length * 4.3, 9.5, gris); raya(14, y + alto - 5, 196); y += alto + 1;
+  });
+  hoja(`${a.n} · Regalos del mes ${m + 1}`); y = titulo('Lista de compras', 30);
+  const items = compras(recetas), filas = Math.ceil(items.length / 3);
+  items.forEach((s, i) => { const x = 14 + Math.floor(i / filas) * 62, py = y + (i % filas) * 6.5; casilla(x, py - 3.5); t(s, x + 7, py, 9, tinta); });
+  y = titulo('Reto del mes: ' + reto[0], y + filas * 6.5 + 8); y = parrafo(reto[1], 14, y - 2, 182, 10, tinta) + 4;
+  for (let i = 0; i < 30; i++) { const x = 14 + (i % 10) * 18.4, py = y + Math.floor(i / 10) * 11; casilla(x, py, 7); t(String(i + 1), x + 9, py + 3.5, 8, gris); }
+  y += 42;
+  if (y > 240) { hoja(`${a.n} · Regalos del mes ${m + 1}`); y = 30; }
+  y = titulo('Rutina exprés · 8 minutos', y); t('Para los días imposibles: 2 vueltas, 40 segundos cada uno y 20 de descanso.', 14, y - 3, 9, gris); y += 5;
+  expres(a, m).forEach(n => { casilla(14, y - 3.5); t(n, 22, y, 10, tinta); doc.setFontSize(9); doc.setTextColor(...vino); doc.textWithLink('Ver video', 196, y, { url: 'https://youtu.be/' + VIDEOS[n], align: 'right' }); y += 7.5; });
+  parrafo('Las recetas son ideas generales, no un plan de nutrición. Revisá las etiquetas si tenés alergias o intolerancias.', 14, Math.min(y + 4, 283), 182, 8, gris);
 
   const total = doc.getNumberOfPages();
   for (let p = 1; p <= total; p++) { doc.setPage(p); t(`MamaFit · plan de ${a.n} · no reemplaza a un médico`, 14, 292, 7.5, gris); t(`${p} / ${total}`, 196, 292, 7.5, gris, 'normal', { align: 'right' }); }

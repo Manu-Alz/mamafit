@@ -185,6 +185,7 @@ const PREGUNTAS = [
  ['descanso','¿Cómo venís de descanso?',['Duermo bastante bien','Duermo poco','Estoy agotada']],
  ['tiempo','¿Cuánto tiempo tenés por rutina?',['20 minutos','30 minutos','40 minutos']],
  ['equipo','¿Qué tenés en casa para usar?',['Nada especial','Botellas, mochila o mancuernas']],
+ ['comida','Para las recetas: ¿alguna preferencia o algo que no comas?',['Vegetariana','Sin gluten','Sin lácteos','Sin frutos secos','Sin huevo'],true,'Si comés de todo, tocá Siguiente.'],
  ['salud','¿Alguna de estas cosas? Embarazo, problema cardíaco, presión sin controlar, cirugía reciente o indicación médica de no hacer fuerza.',['No','Sí']],
  ['msg','Contanos con tus palabras']
 ];
@@ -259,10 +260,12 @@ function dosis(nombre, a, mes, semana) {
   let series = semana || mes ? 3 : 2;
   if (a.tiempo === 0 || l.corto) series = 2;
   if ((a.descanso === 2 || l.suave) && series > 1) series = Math.max(2, series - 1);
-  const seg = 25 + a.nivel * 5 + avance * 5;
+  // Cómo le fue en los meses anteriores: -1 difícil, 0 justo, 1 fácil.
+  const ajuste = Object.entries(a.ajustes || {}).reduce((t, [n, v]) => Number(n) <= mes ? t + v : t, 0);
+  const seg = Math.max(20, 25 + a.nivel * 5 + avance * 5 + ajuste * 5);
   const porTiempo = { equilibrio: seg + ' s por lado', carga: seg + 15 + ' s' }[patron]
     || (nombre === 'Sentadilla en pared' || nombre.startsWith('Plancha') ? seg - 10 + ' s' : '');
-  const reps = patron === 'piso' ? 4 + Math.floor(avance / 2) + ' repeticiones' : 8 + a.nivel * 2 + avance + ' repeticiones';
+  const reps = patron === 'piso' ? 4 + Math.floor(avance / 2) + ' repeticiones' : Math.max(6, 8 + a.nivel * 2 + avance + ajuste * 2) + ' repeticiones';
   return { series, cuanto: porTiempo || reps, descanso: a.nivel === 2 && !l.suave ? 30 : 45 };
 }
 const bloques = a => a.tiempo === 0 || analizar(a.msg).corto ? 4 : 6; // minutos de entrada en calor y de calma
@@ -276,6 +279,72 @@ function consejos(a) {
     ...(a.parto === 2 ? ['Estás en los primeros meses: andá de a poco y frená si notás dolor, pesadez o sangrado.'] : [])])];
 }
 // FIN DATOS
+
+// Contenido de regalo de cada mes. Se puede editar acá y correr `node crear.js`.
+// Receta: [nombre, tipo (d desayuno, p plato, s colación), minutos, contiene (g gluten, l lácteos, c carne o pescado, n frutos secos, h huevo), ingredientes, pasos]
+const RECETAS = [
+ ['Avena cremosa con banana','d',8,'gl',['avena (½ taza)','leche (1 taza)','banana (1)','canela'],'Cociná la avena en la leche 5 minutos revolviendo. Sumá la banana en rodajas y canela.'],
+ ['Tostadas con palta y huevo','d',10,'gh',['pan integral (2 rodajas)','palta (½)','huevo (1)','limón'],'Tostá el pan, pisá la palta con limón y coroná con el huevo a la plancha.'],
+ ['Licuado de frutillas y yogur','d',5,'l',['frutillas (1 taza)','yogur natural (1 pote)','banana (½)'],'Licuá todo. Si queda espeso, agregá agua fría.'],
+ ['Panqueques de banana','d',12,'h',['banana (1)','huevo (2)','canela'],'Pisá la banana, mezclá con los huevos y cociná de a cucharadas en sartén antiadherente.'],
+ ['Bol de frutas con semillas','d',5,'',['manzana (1)','naranja (1)','banana (½)','semillas de chía (1 cda)'],'Cortá las frutas, regalas con el jugo de media naranja y espolvoreá la chía.'],
+ ['Tostadas de boniato','d',15,'',['boniato (1)','palta (½)','tomate (1)'],'Cortá el boniato en láminas, doralo en la tostadora u horno y sumá palta y tomate.'],
+ ['Yogur con granola y manzana','d',5,'gln',['yogur natural (1 pote)','granola (3 cdas)','manzana (1)','nueces (4)'],'Armá en capas. La granola al final para que quede crocante.'],
+ ['Chía pudding de durazno','d',5,'',['semillas de chía (3 cdas)','bebida de arroz (1 taza)','durazno (1)'],'Mezclá chía y bebida, dejá en la heladera toda la noche y sumá el durazno.'],
+ ['Guiso rápido de lentejas','p',25,'',['lentejas en lata (1)','cebolla (1)','zanahoria (1)','morrón (½)','tomate triturado (1 taza)'],'Rehogá las verduras, sumá tomate y lentejas y cociná 15 minutos.'],
+ ['Pollo al horno con boniato','p',40,'c',['muslos de pollo (2)','boniato (2)','cebolla (1)','aceite de oliva'],'Todo en una asadera con aceite y condimentos, 35 minutos a horno fuerte.'],
+ ['Tortilla de espinaca','p',20,'h',['huevo (3)','espinaca (1 atado)','cebolla (½)'],'Saltá la espinaca con la cebolla, mezclá con los huevos y cuajá de los dos lados.'],
+ ['Arroz con arvejas y atún','p',20,'c',['arroz (1 taza)','arvejas (1 taza)','atún al natural (1 lata)','morrón (½)'],'Cociná el arroz y mezclalo con las arvejas, el atún y el morrón picado.'],
+ ['Fideos integrales con brócoli','p',18,'gl',['fideos integrales (150 g)','brócoli (1)','ajo (1 diente)','queso rallado (2 cdas)'],'Herví los fideos con el brócoli en la misma olla. Saltealos con ajo y queso.'],
+ ['Zapallo relleno','p',45,'l',['zapallo cabutiá (1 chico)','choclo (1 taza)','cebolla (1)','queso fresco (100 g)'],'Horneá el zapallo al medio, rellená con choclo y cebolla salteados y gratiná con queso.'],
+ ['Ensalada completa de garbanzos','p',10,'',['garbanzos en lata (1)','tomate (2)','pepino (1)','cebolla morada (½)','aceite de oliva'],'Escurrí los garbanzos y mezclá con todo picado. Condimentá con limón y oliva.'],
+ ['Wok de verduras y arroz','p',20,'',['arroz (1 taza)','zapallito (2)','zanahoria (1)','morrón (1)','cebolla (1)'],'Salteá las verduras a fuego fuerte y mezclá con el arroz cocido.'],
+ ['Hamburguesas de lentejas','p',25,'g',['lentejas en lata (1)','pan rallado (4 cdas)','zanahoria (1)','perejil'],'Procesá, armá las hamburguesas y doralas en sartén 4 minutos por lado.'],
+ ['Carne salteada con verduras','p',20,'c',['carne magra en tiras (250 g)','cebolla (1)','morrón (1)','zanahoria (1)'],'Sellá la carne, retirala, salteá las verduras y juntá todo un minuto.'],
+ ['Sopa de calabaza','p',30,'',['calabaza (1 kg)','cebolla (1)','zanahoria (1)','jengibre'],'Herví todo con agua que apenas cubra y licuá. Se puede congelar.'],
+ ['Merluza con puré','p',30,'cl',['filetes de merluza (2)','papa (3)','leche (½ taza)','limón'],'Cociná el pescado al horno con limón y acompañá con puré.'],
+ ['Tarta de zapallitos','p',40,'glh',['tapa de tarta (1)','zapallito (4)','cebolla (1)','huevo (2)','queso (100 g)'],'Salteá el relleno, sumá huevo y queso y horneá 30 minutos.'],
+ ['Porotos con arroz','p',20,'',['porotos en lata (1)','arroz (1 taza)','cebolla (1)','tomate (1)'],'Rehogá cebolla y tomate, sumá los porotos y serví sobre el arroz.'],
+ ['Wraps de pollo y vegetales','p',20,'gc',['tortillas (2)','pechuga (200 g)','lechuga','tomate (1)','zanahoria (1)'],'Dorá el pollo en tiras y armá los wraps con las verduras.'],
+ ['Revuelto de zapallito','p',12,'h',['zapallito (3)','huevo (2)','cebolla (1)'],'Salteá cebolla y zapallito y sumá los huevos revolviendo.'],
+ ['Manzana con manteca de maní','s',3,'n',['manzana (1)','manteca de maní (1 cda)'],'Cortá la manzana en gajos y usá el maní para untar.'],
+ ['Hummus con bastones','s',10,'',['garbanzos en lata (1)','limón','ajo (1 diente)','zanahoria (2)'],'Procesá los garbanzos con limón, ajo y un poco de agua. Comé con bastones de zanahoria.'],
+ ['Huevo duro y tomatitos','s',12,'h',['huevo (2)','tomates cherry (1 taza)'],'Herví los huevos 10 minutos. Se guardan pelados en la heladera.'],
+ ['Yogur helado con frutillas','s',5,'l',['yogur natural (1 pote)','frutillas (1 taza)'],'Mezclá, poné en moldes y llevá al freezer dos horas.'],
+ ['Bananas congeladas','s',5,'',['banana (2)','cacao amargo'],'Congelá en rodajas y procesá hasta que quede cremoso. Sumá cacao.'],
+ ['Garbanzos crocantes','s',30,'',['garbanzos en lata (1)','pimentón','aceite de oliva'],'Secalos bien, condimentá y horneá 25 minutos moviendo a la mitad.'],
+ ['Puñado de frutos secos y pasas','s',1,'n',['mix de frutos secos (un puñado)','pasas (1 cda)'],'Dejá porciones armadas en frascos para tener a mano.'],
+ ['Sándwich de queso y tomate','s',5,'gl',['pan integral (2 rodajas)','queso fresco (2 fetas)','tomate (1)'],'Armá y, si querés, tostalo un minuto.']
+];
+const RESTRICCION = ['c', 'g', 'l', 'n', 'h']; // mismo orden que la pregunta sobre comida
+
+// Reto de 30 días: [título, qué hacer]
+const RETOS = [
+ ['Agua a mano','Dejá una botella donde pasás más tiempo y tomá un vaso cada vez que le des de comer a alguien.'],
+ ['Diez minutos de caminata','Salí a caminar diez minutos, con o sin cochecito. Cuenta aunque sea ida y vuelta a la esquina.'],
+ ['Medio plato de color','En una comida del día, que la mitad del plato sea verdura o fruta.'],
+ ['Pantalla afuera','Media hora antes de dormir, dejá el teléfono lejos de la cama.'],
+ ['Tres respiraciones','Antes de levantarte y antes de dormir, tres respiraciones largas apoyando la mano en el abdomen.'],
+ ['Pausa de postura','Cada vez que te sientes a dar de comer, apoyá la espalda y relajá los hombros.']
+];
+
+function recetasDelMes(a, m) {
+  const no = (a.comida || []).map(i => RESTRICCION[i]);
+  return [['d', 2], ['p', 4], ['s', 2]].flatMap(([tipo, n]) => {
+    const l = RECETAS.filter(r => r[1] === tipo && !no.some(c => r[3].includes(c)));
+    return [...Array(Math.min(n, l.length))].map((_, i) => l[(m * n + i) % l.length]);
+  });
+}
+const compras = recetas => [...new Set(recetas.flatMap(r => r[4].map(i => i.split(' (')[0])))].sort();
+const retoDelMes = m => RETOS[m % RETOS.length];
+// Rutina para los días imposibles: 4 ejercicios simples que ella puede hacer.
+function expres(a, m) {
+  return ['sentadilla', 'empuje', 'gluteo', 'centro', 'carga', 'tiron'].map(p => {
+    const l = E[p].filter(x => apto(x, a) && !x[5]);
+    return l.length && l[m % l.length][0];
+  }).filter(Boolean).slice(0, 4);
+}
+
 
 const app = document.getElementById('app');
 const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
@@ -330,7 +399,7 @@ function inicio() {
     Object.assign(seccion('Planes', el('div', { className: 'grilla dos' },
       el('div', { className: 'card plan' }, txt('h3', 'Semana de prueba'), txt('div', 'Gratis', 'precio'), lista(['3 rutinas adaptadas a vos', 'Video en cada ejercicio', 'Copiar o guardar en PDF'], 'checks'), btn('Empezar gratis', empezar, 'sec')),
       el('div', { className: 'card plan destacado' }, txt('span', 'Plan completo', 'num'), txt('h3', 'Premium'), el('div', { className: 'precio' }, CONFIG.precio, txt('small', ' por mes')),
-        lista(['Semanas 2, 3 y 4 con variaciones', 'Progresión de series y repeticiones', 'Continuidad mes a mes', 'Te llega por mail en PDF', 'Sin cobro automático'], 'checks'), btn('Empezar con la semana gratis', empezar)))), { id: 'precios', style: 'scroll-margin-top:70px' }),
+        lista(['Semanas 2, 3 y 4 con variaciones', 'Planilla personalizada en PDF', '8 recetas nuevas por mes con lista de compras', 'Reto del mes y rutina exprés de 8 minutos', 'Ajuste según cómo te fue', 'Te llega por mail en PDF', 'Sin cobro automático'], 'checks'), btn('Empezar con la semana gratis', empezar)))), { id: 'precios', style: 'scroll-margin-top:70px' }),
     el('section', { className: 'seccion faq' }, txt('h2', 'Preguntas frecuentes'),
       faq('¿Cuál es la diferencia con Premium?', 'La semana gratis es el punto de partida. Los avances en fuerza, postura y recuperación se construyen con constancia: Premium te da semanas distintas, que van subiendo de exigencia, mes a mes.'),
       faq('¿Necesito equipo?', 'No. Con una silla, una pared y una mesada alcanza. Si tenés botellas o una mochila, se usan.'),
@@ -453,6 +522,16 @@ function verRutina() {
     ...ejercicios.map(e => plegable(e.nombre, dosisTexto(e), VIDEOS[e.nombre], () => detalle(e))),
     bloque('Vuelta a la calma', CALMA, a));
 
+  if (pagado(mes)) {
+    const recetas = recetasDelMes(a, mes), reto = retoDelMes(mes);
+    const extraCaja = (t, sub, contenido) => { const c = el('div'); const d = el('details', { className: 'card' }, el('summary', {}, t), txt('p', sub), c); d.ontoggle = () => c.replaceChildren(...(d.open ? contenido() : [])); return d; };
+    nodos.push(txt('h2', 'Tus regalos del mes'),
+      extraCaja('Recetas del mes', recetas.length + ' ideas simples y la lista de compras', () => [...recetas.map(r => el('details', {}, txt('summary', `${r[0]} · ${r[2]} min`), lista(r[4]), txt('p', r[5]))),
+        el('details', {}, txt('summary', 'Lista de compras'), lista(compras(recetas)))]),
+      extraCaja('Reto: ' + reto[0], '30 días, un hábito chico', () => [txt('p', reto[1])]),
+      extraCaja('Rutina exprés', '8 minutos para los días complicados', () => [txt('p', '2 vueltas, 40 segundos cada ejercicio y 20 de descanso.'), ...expres(a, mes).map(n => plegable(n, '40 segundos', VIDEOS[n], () => [video(n), txt('p', porNombre(n).x[1])]))]));
+  }
+
   const aviso = txt('p', '');
   aviso.setAttribute('role', 'status');
   nodos.push(el('div', { className: 'card' + (pagado(mes) ? ' premium' : '') }, txt('h3', pagado(mes) ? 'Tu planilla Premium' : 'Guardá tu semana'), txt('p', pagado(mes) ? 'Tu perfil, el mapa del mes, 12 sesiones con ritmo y respiración, y casillas para registrar tu progreso.' : 'Las 3 rutinas con series y links a los videos.'),
@@ -501,7 +580,7 @@ function cobro(a) {
   const aviso = txt('p', ''), caja = el('div', { id: 'mp' }), m = mes;
   aviso.setAttribute('role', 'status');
   const nodos = [txt('h3', `Plan Premium · Mes ${m + 1}`), el('div', { className: 'precio' }, CONFIG.precio, txt('small', ' por mes')),
-    lista(['Semanas con ejercicios variados', 'Más series y repeticiones de a poco', 'La rutina te llega por mail en PDF', 'Sin cobro automático'], 'checks')];
+    lista(['Semanas con ejercicios variados', 'Más series y repeticiones de a poco', '8 recetas nuevas con lista de compras', 'Reto del mes y rutina exprés', 'Todo te llega por mail en PDF', 'Sin cobro automático'], 'checks')];
   if (!cobroOnline()) {
     const b = btn('Pago disponible muy pronto', null); b.disabled = true;
     nodos.push(b);
@@ -516,6 +595,13 @@ function cobro(a) {
         callbacks: { onReady: () => {}, onError: e => console.error(e), onSubmit: (datos, extra) => pagar(datos, extra?.paymentTypeId, a, m, aviso) }
       }).then(c => window.brick = c);
     }).catch(() => aviso.textContent = 'No pudimos cargar el formulario de pago. Revisá tu conexión.');
+  }
+  const regalo = recetasDelMes(a, m)[0];
+  nodos.splice(3, 0, txt('p', `Este mes: ${regalo ? `recetas como "${regalo[0]}", ` : ''}el reto "${retoDelMes(m)[0]}" y tu rutina exprés.`));
+  if (m) {
+    const elegido = (a.ajustes || {})[m];
+    nodos.splice(1, 0, txt('p', '¿Cómo te resultó el mes pasado? Ajustamos este según tu respuesta.'), el('div', { className: 'tabs' }, ...[['Difícil', -1], ['Justo', 0], ['Fácil', 1]]
+      .map(([t, v]) => btn(t, () => { set('yo', { ...a, ajustes: { ...a.ajustes, [m]: v } }); verRutina(); }, elegido === v ? 'on' : 'sec'))));
   }
   return el('div', { className: 'card plan destacado' }, ...nodos);
 }
@@ -607,6 +693,27 @@ function armarPremium(PDF, a, m) {
     });
     caja(14, y - 2, 182, 8, rosa); t(`Vuelta a la calma · ${bloques(a)} min (ver guía)`, 18, y + 3.3, 9.5, tinta, 'bold'); casilla(188, y - .2);
   }));
+
+  // Regalos del mes
+  const recetas = recetasDelMes(a, m), reto = retoDelMes(m);
+  hoja(`${a.n} · Recetas del mes ${m + 1}`); y = titulo('Tus recetas', 30);
+  recetas.forEach(r => {
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5);
+    const ing = doc.splitTextToSize(r[4].join(' · '), 182), pasos = doc.splitTextToSize(r[5], 182), alto = 14 + (ing.length + pasos.length) * 4.3;
+    if (y + alto > 282) { hoja(`${a.n} · Recetas del mes ${m + 1}`); y = 30; }
+    t(r[0], 14, y, 11.5, tinta, 'bold'); t(`${{ d: 'Desayuno', p: 'Almuerzo o cena', s: 'Colación' }[r[1]]} · ${r[2]} min`, 196, y, 9, vino, 'bold', { align: 'right' });
+    t(ing, 14, y + 5.5, 9.5, tinta); t(pasos, 14, y + 6.5 + ing.length * 4.3, 9.5, gris); raya(14, y + alto - 5, 196); y += alto + 1;
+  });
+  hoja(`${a.n} · Regalos del mes ${m + 1}`); y = titulo('Lista de compras', 30);
+  const items = compras(recetas), filas = Math.ceil(items.length / 3);
+  items.forEach((s, i) => { const x = 14 + Math.floor(i / filas) * 62, py = y + (i % filas) * 6.5; casilla(x, py - 3.5); t(s, x + 7, py, 9, tinta); });
+  y = titulo('Reto del mes: ' + reto[0], y + filas * 6.5 + 8); y = parrafo(reto[1], 14, y - 2, 182, 10, tinta) + 4;
+  for (let i = 0; i < 30; i++) { const x = 14 + (i % 10) * 18.4, py = y + Math.floor(i / 10) * 11; casilla(x, py, 7); t(String(i + 1), x + 9, py + 3.5, 8, gris); }
+  y += 42;
+  if (y > 240) { hoja(`${a.n} · Regalos del mes ${m + 1}`); y = 30; }
+  y = titulo('Rutina exprés · 8 minutos', y); t('Para los días imposibles: 2 vueltas, 40 segundos cada uno y 20 de descanso.', 14, y - 3, 9, gris); y += 5;
+  expres(a, m).forEach(n => { casilla(14, y - 3.5); t(n, 22, y, 10, tinta); doc.setFontSize(9); doc.setTextColor(...vino); doc.textWithLink('Ver video', 196, y, { url: 'https://youtu.be/' + VIDEOS[n], align: 'right' }); y += 7.5; });
+  parrafo('Las recetas son ideas generales, no un plan de nutrición. Revisá las etiquetas si tenés alergias o intolerancias.', 14, Math.min(y + 4, 283), 182, 8, gris);
 
   const total = doc.getNumberOfPages();
   for (let p = 1; p <= total; p++) { doc.setPage(p); t(`MamaFit · plan de ${a.n} · no reemplaza a un médico`, 14, 292, 7.5, gris); t(`${p} / ${total}`, 196, 292, 7.5, gris, 'normal', { align: 'right' }); }

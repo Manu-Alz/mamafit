@@ -9,7 +9,7 @@ if (!fs.existsSync('privado/claves.json')) {
 }
 const { publica, privada } = JSON.parse(fs.readFileSync('privado/claves.json', 'utf8'));
 const img = f => 'data:image/jpeg;base64,' + fs.readFileSync('img/' + f).toString('base64');
-const plantilla = fs.readFileSync('plantilla.html', 'utf8');
+const plantilla = fs.readFileSync('plantilla.html', 'utf8').replace('//__EXTRAS__', () => fs.readFileSync('extras.js', 'utf8'));
 fs.writeFileSync('index.html', plantilla.replace('__PUBLICA__', () => JSON.stringify(publica))
   .replace(/__LOGO__/g, () => img('logo.jpg')).replace('__FOTO__', () => img('mama.jpg')));
 const datos = plantilla.split('// INICIO DATOS')[1].split('// FIN DATOS')[0];
