@@ -81,6 +81,8 @@ footer{margin-top:64px;background:var(--ink);color:#fff;padding:40px 0 28px}
 footer p{margin:8px 0 0;color:#c9bfc6;font-size:.92rem}
 .ig{color:#fff;text-decoration:none;font-weight:600;font-size:.92rem;border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:11px 18px;transition:background .2s,color .2s}
 .ig:hover{background:#fff;color:var(--ink)}
+button.legal{all:unset;cursor:pointer;color:#fff;text-decoration:underline;font-size:.85rem;padding:8px 0}button.legal:focus-visible{outline:2px solid #fff}
+.verLegal{text-decoration:underline;cursor:pointer;color:var(--acc);font-weight:600}
 footer .aviso{margin-top:18px;font-size:.78rem;color:#a89da5}
 @keyframes subir{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes llenar{from{transform:scaleX(0)}}
@@ -151,6 +153,7 @@ body:has(.fija) footer{padding-bottom:104px}
 <div><div class="marca"><img src="data:image/jpeg;base64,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" width="34" height="34" alt="">MamaFit</div><p>Rutinas de 30 minutos para mamás, en casa.</p></div>
 <a class="ig" href="https://ig.me/m/equipomamafit" target="_blank" rel="noopener">Escribinos por Instagram</a>
 </div>
+<p id="legales"></p>
 <p class="aviso">MamaFit no reemplaza a un médico. Si sentís dolor o mareo, frená y consultá. Videos de sus autores en YouTube.</p>
 </div></footer>
 <script>
@@ -417,6 +420,32 @@ function fija(boton, desde) {
   if (desde && window.IntersectionObserver) new IntersectionObserver(([e]) => f.classList.toggle('oculta', e.isIntersecting)).observe(desde);
 }
 mio.onclick = () => verRutina();
+
+const LEGAL = [
+  ['Privacidad', [
+    'Qué pedimos: tu nombre, tu e-mail y las respuestas sobre tu entrenamiento, que incluyen datos de salud (molestias, posparto, síntomas), lo que comés y, si querés, tu peso. Responder el peso y el mensaje es opcional.',
+    'Para qué: armar tu plan, mandártelo por mail, darte soporte y escribirte dos mails de seguimiento en el mes. No vendemos tus datos ni los usamos para publicidad.',
+    'Dónde quedan: tus respuestas se guardan en tu teléfono. Cuando pagás, tu nombre, tu e-mail, tu plan y el enlace a tus respuestas pasan por servicios de Google (Apps Script y Gmail). El pago lo procesa Mercado Pago: nosotros no vemos ni guardamos los datos de tu tarjeta. La página también usa GitHub, YouTube y una biblioteca de cdnjs, que pueden registrar tu visita.',
+    'Tus derechos: podés pedir ver, corregir o borrar tus datos, o dejar de recibir mails, escribiendo a ' + CONFIG.mail + '. Guardamos lo de tu compra hasta que pidas borrarlo. En Uruguay te ampara la Ley 18.331.'
+  ]],
+  ['Términos', [
+    'MamaFit ofrece rutinas, recetas y material de apoyo para hacer en casa. La semana 1 es gratis. Cada mes pago se compra por separado: no hay cobro automático.',
+    'No es atención médica ni un plan de nutrición. Consultá a tu médico antes de empezar, sobre todo si estás embarazada, tuviste un parto reciente o tenés alguna condición de salud. Si algo duele o te mareás, frená.',
+    'Es para mayores de 18 años. El material es para tu uso personal: no lo revendas ni lo publiques.'
+  ]],
+  ['Devoluciones', [
+    'Tenés 5 días hábiles desde la compra para arrepentirte y pedir la devolución del dinero. Escribí a ' + CONFIG.mail + ' desde el e-mail con el que compraste.',
+    'Si el plan no te llegó, primero revisá Spam y Promociones y escribinos: te lo reenviamos o te devolvemos el pago.',
+    'La devolución se hace por Mercado Pago, al mismo medio con el que pagaste.'
+  ]]
+];
+function legal() {
+  clearInterval(reloj);
+  show(txt('h2', 'Privacidad, términos y devoluciones'), ...LEGAL.flatMap(([titulo, parrafos]) => [txt('h3', titulo), ...parrafos.map(p => txt('p', p))]),
+    txt('p', 'Actualizado: diciembre de 2026.'), btn('Volver', () => yo() ? verRutina() : inicio(), 'sec'));
+}
+const enlaceLegal = txt('button', 'Privacidad, términos y devoluciones', 'legal');
+enlaceLegal.type = 'button'; enlaceLegal.onclick = () => legal();
 
 function inicio() {
   clearInterval(reloj);
@@ -696,7 +725,7 @@ function cobro(a) {
     const b = btn('Pago disponible muy pronto', null); b.disabled = true;
     nodos.push(b);
   } else {
-    nodos.push(el('div', { className: 'porMail' }, txt('b', '📩 Tu plan te llega por mail'), txt('p', 'En un PDF, apenas se aprueba el pago. No se muestra en la web. Escribí bien tu e-mail en el formulario.')), txt('p', `Pagás con tarjeta acá mismo. Se cobra en pesos uruguayos: $ ${CONFIG.monto}.`), caja, aviso);
+    nodos.push(el('div', { className: 'porMail' }, txt('b', '📩 Tu plan te llega por mail'), txt('p', 'En un PDF, apenas se aprueba el pago. No se muestra en la web. Escribí bien tu e-mail en el formulario.')), txt('p', `Pagás con tarjeta acá mismo. Se cobra en pesos uruguayos: $ ${CONFIG.monto}.`), el('p', {}, 'Al pagar aceptás nuestros ', el('a', { textContent: 'términos y la política de privacidad', className: 'verLegal', href: '', onclick: e => { e.preventDefault(); legal(); } }), '.'), caja, aviso);
     Promise.all([cargar('https://sdk.mercadopago.com/js/v2'), cargarPDF()]).then(() => {
       if (!caja.isConnected) return;
       window.brick?.unmount(); 
@@ -991,6 +1020,7 @@ async function abrirLink() {
 }
 window.onhashchange = abrirLink;
 if (CONFIG.mail) Object.assign(document.querySelector('footer .ig'), { href: mailto('Consulta MamaFit'), textContent: 'Escribinos por mail', target: '' });
+document.getElementById('legales').append(enlaceLegal);
 abrirLink().then(ok => { if (!ok) inicio(); });
 </script>
 </body>

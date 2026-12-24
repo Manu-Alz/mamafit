@@ -81,6 +81,8 @@ footer{margin-top:64px;background:var(--ink);color:#fff;padding:40px 0 28px}
 footer p{margin:8px 0 0;color:#c9bfc6;font-size:.92rem}
 .ig{color:#fff;text-decoration:none;font-weight:600;font-size:.92rem;border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:11px 18px;transition:background .2s,color .2s}
 .ig:hover{background:#fff;color:var(--ink)}
+button.legal{all:unset;cursor:pointer;color:#fff;text-decoration:underline;font-size:.85rem;padding:8px 0}button.legal:focus-visible{outline:2px solid #fff}
+.verLegal{text-decoration:underline;cursor:pointer;color:var(--acc);font-weight:600}
 footer .aviso{margin-top:18px;font-size:.78rem;color:#a89da5}
 @keyframes subir{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes llenar{from{transform:scaleX(0)}}
@@ -151,6 +153,7 @@ body:has(.fija) footer{padding-bottom:104px}
 <div><div class="marca"><img src="__LOGO__" width="34" height="34" alt="">MamaFit</div><p>Rutinas de 30 minutos para mamás, en casa.</p></div>
 <a class="ig" href="https://ig.me/m/equipomamafit" target="_blank" rel="noopener">Escribinos por Instagram</a>
 </div>
+<p id="legales"></p>
 <p class="aviso">MamaFit no reemplaza a un médico. Si sentís dolor o mareo, frená y consultá. Videos de sus autores en YouTube.</p>
 </div></footer>
 <script>
@@ -353,6 +356,32 @@ function fija(boton, desde) {
   if (desde && window.IntersectionObserver) new IntersectionObserver(([e]) => f.classList.toggle('oculta', e.isIntersecting)).observe(desde);
 }
 mio.onclick = () => verRutina();
+
+const LEGAL = [
+  ['Privacidad', [
+    'Qué pedimos: tu nombre, tu e-mail y las respuestas sobre tu entrenamiento, que incluyen datos de salud (molestias, posparto, síntomas), lo que comés y, si querés, tu peso. Responder el peso y el mensaje es opcional.',
+    'Para qué: armar tu plan, mandártelo por mail, darte soporte y escribirte dos mails de seguimiento en el mes. No vendemos tus datos ni los usamos para publicidad.',
+    'Dónde quedan: tus respuestas se guardan en tu teléfono. Cuando pagás, tu nombre, tu e-mail, tu plan y el enlace a tus respuestas pasan por servicios de Google (Apps Script y Gmail). El pago lo procesa Mercado Pago: nosotros no vemos ni guardamos los datos de tu tarjeta. La página también usa GitHub, YouTube y una biblioteca de cdnjs, que pueden registrar tu visita.',
+    'Tus derechos: podés pedir ver, corregir o borrar tus datos, o dejar de recibir mails, escribiendo a ' + CONFIG.mail + '. Guardamos lo de tu compra hasta que pidas borrarlo. En Uruguay te ampara la Ley 18.331.'
+  ]],
+  ['Términos', [
+    'MamaFit ofrece rutinas, recetas y material de apoyo para hacer en casa. La semana 1 es gratis. Cada mes pago se compra por separado: no hay cobro automático.',
+    'No es atención médica ni un plan de nutrición. Consultá a tu médico antes de empezar, sobre todo si estás embarazada, tuviste un parto reciente o tenés alguna condición de salud. Si algo duele o te mareás, frená.',
+    'Es para mayores de 18 años. El material es para tu uso personal: no lo revendas ni lo publiques.'
+  ]],
+  ['Devoluciones', [
+    'Tenés 5 días hábiles desde la compra para arrepentirte y pedir la devolución del dinero. Escribí a ' + CONFIG.mail + ' desde el e-mail con el que compraste.',
+    'Si el plan no te llegó, primero revisá Spam y Promociones y escribinos: te lo reenviamos o te devolvemos el pago.',
+    'La devolución se hace por Mercado Pago, al mismo medio con el que pagaste.'
+  ]]
+];
+function legal() {
+  clearInterval(reloj);
+  show(txt('h2', 'Privacidad, términos y devoluciones'), ...LEGAL.flatMap(([titulo, parrafos]) => [txt('h3', titulo), ...parrafos.map(p => txt('p', p))]),
+    txt('p', 'Actualizado: diciembre de 2026.'), btn('Volver', () => yo() ? verRutina() : inicio(), 'sec'));
+}
+const enlaceLegal = txt('button', 'Privacidad, términos y devoluciones', 'legal');
+enlaceLegal.type = 'button'; enlaceLegal.onclick = () => legal();
 
 function inicio() {
   clearInterval(reloj);
@@ -632,7 +661,7 @@ function cobro(a) {
     const b = btn('Pago disponible muy pronto', null); b.disabled = true;
     nodos.push(b);
   } else {
-    nodos.push(el('div', { className: 'porMail' }, txt('b', '📩 Tu plan te llega por mail'), txt('p', 'En un PDF, apenas se aprueba el pago. No se muestra en la web. Escribí bien tu e-mail en el formulario.')), txt('p', `Pagás con tarjeta acá mismo. Se cobra en pesos uruguayos: $ ${CONFIG.monto}.`), caja, aviso);
+    nodos.push(el('div', { className: 'porMail' }, txt('b', '📩 Tu plan te llega por mail'), txt('p', 'En un PDF, apenas se aprueba el pago. No se muestra en la web. Escribí bien tu e-mail en el formulario.')), txt('p', `Pagás con tarjeta acá mismo. Se cobra en pesos uruguayos: $ ${CONFIG.monto}.`), el('p', {}, 'Al pagar aceptás nuestros ', el('a', { textContent: 'términos y la política de privacidad', className: 'verLegal', href: '', onclick: e => { e.preventDefault(); legal(); } }), '.'), caja, aviso);
     Promise.all([cargar('https://sdk.mercadopago.com/js/v2'), cargarPDF()]).then(() => {
       if (!caja.isConnected) return;
       window.brick?.unmount(); 
@@ -927,6 +956,7 @@ async function abrirLink() {
 }
 window.onhashchange = abrirLink;
 if (CONFIG.mail) Object.assign(document.querySelector('footer .ig'), { href: mailto('Consulta MamaFit'), textContent: 'Escribinos por mail', target: '' });
+document.getElementById('legales').append(enlaceLegal);
 abrirLink().then(ok => { if (!ok) inicio(); });
 </script>
 </body>
