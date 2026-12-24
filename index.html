@@ -118,6 +118,9 @@ details.ej summary span{display:block;font-size:.85rem;color:var(--mut);font-wei
 .grande{font-size:1.7rem;font-weight:800;margin:0 0 12px;color:var(--acc)}
 .ficha{list-style:none;padding:10px 12px;margin:10px 0;background:var(--soft);border-radius:10px;font-size:.88rem}.ficha b{color:var(--ink)}
 .premium button.sec{border-color:transparent}
+.enviado{text-align:center;padding-top:28px}.enviado b{word-break:break-all;color:var(--ink)}
+.sobre{width:64px;height:64px;margin:0 auto;border-radius:50%;background:var(--acc);color:#fff;font-size:2rem;display:grid;place-items:center}
+.porMail{background:var(--tinte);border:2px solid var(--acc);border-radius:12px;padding:12px 16px;margin:14px 0}.porMail p{margin:4px 0 0;color:var(--ink)}
 .codigo{word-break:break-all;white-space:pre-line}
 .ruta{display:grid;gap:0;border-left:2px solid var(--line);margin-left:8px}
 .hito{position:relative;padding:0 0 18px 22px}
@@ -393,15 +396,17 @@ function inicio() {
     seccion('Cómo funciona', el('div', { className: 'grilla tres' },
       paso(1, 'Contanos de vos', 'Tu momento, tus molestias, tu tiempo y lo que quieras escribirnos.'),
       paso(2, 'Probá tu semana gratis', 'Tres rutinas con series, repeticiones y video. Podés guardarlas en PDF.'),
-      paso(3, 'Seguí progresando', 'Cada semana cambian los ejercicios y sube de a poco la exigencia.'))),
+      paso(3, 'Recibí tu plan por mail', 'Si querés seguir, pagás acá y el plan completo llega a tu mail en PDF.'))),
     seccion('Tu progreso en un mes', el('div', { className: 'ruta' }, ...[['Activar', 'Aprendés los movimientos y despertás los músculos.'], ['Construir', 'Ejercicios nuevos y una serie más.'], ['Fortalecer', 'Variaciones más exigentes, a tu nivel.'], ['Consolidar', 'Más repeticiones y base lista para el mes siguiente.']]
       .map(([t, d], i) => el('div', { className: 'hito' }, txt('b', 'Semana ' + (i + 1) + ' · ' + t), txt('p', d))))),
     Object.assign(seccion('Planes', el('div', { className: 'grilla dos' },
       el('div', { className: 'card plan' }, txt('h3', 'Semana de prueba'), txt('div', 'Gratis', 'precio'), lista(['3 rutinas adaptadas a vos', 'Video en cada ejercicio', 'Copiar o guardar en PDF'], 'checks'), btn('Empezar gratis', empezar, 'sec')),
       el('div', { className: 'card plan destacado' }, txt('span', 'Plan completo', 'num'), txt('h3', 'Premium'), el('div', { className: 'precio' }, CONFIG.precio, txt('small', ' por mes')),
-        lista(['Semanas 2, 3 y 4 con variaciones', 'Planilla personalizada en PDF', '8 recetas nuevas por mes con lista de compras', 'Reto del mes y rutina exprés de 8 minutos', 'Ajuste según cómo te fue', 'Te llega por mail en PDF', 'Sin cobro automático'], 'checks'), btn('Empezar con la semana gratis', empezar)))), { id: 'precios', style: 'scroll-margin-top:70px' }),
+        lista(['Semanas 2, 3 y 4 con variaciones', 'Planilla personalizada en PDF', '8 recetas nuevas por mes con lista de compras', 'Reto del mes y rutina exprés de 8 minutos', 'Soporte y seguimiento por mail', 'Te llega por mail en PDF', 'Sin cobro automático'], 'checks'), btn('Empezar con la semana gratis', empezar)))), { id: 'precios', style: 'scroll-margin-top:70px' }),
     el('section', { className: 'seccion faq' }, txt('h2', 'Preguntas frecuentes'),
       faq('¿Cuál es la diferencia con Premium?', 'La semana gratis es el punto de partida. Los avances en fuerza, postura y recuperación se construyen con constancia: Premium te da semanas distintas, que van subiendo de exigencia, mes a mes.'),
+      faq('¿Cómo recibo el plan pago?', 'Por mail, en un PDF, apenas se aprueba el pago. Guardalo y abrilo cuando quieras, desde cualquier teléfono.'),
+      faq('Tengo una duda sobre mi rutina', `Escribinos a ${CONFIG.mail}. Respondemos dentro de las 48 horas.`),
       faq('¿Necesito equipo?', 'No. Con una silla, una pared y una mesada alcanza. Si tenés botellas o una mochila, se usan.'),
       faq('Nunca entrené, ¿puedo?', 'Sí. Empezás con los ejercicios más simples y cada uno tiene una versión más fácil.'),
       faq('Tuve un bebé hace poco', 'Esperá el alta médica antes de empezar. Si ya la tenés, contanos en las preguntas.'),
@@ -484,9 +489,7 @@ function video(nombre) {
   caja.append(ver);
   return el('div', {}, caja, el('a', { href: 'https://www.youtube.com/watch?v=' + id, target: '_blank', rel: 'noopener', textContent: 'Abrir en YouTube', className: 'yt' }));
 }
-const extra = e => { if (!pagado(mes)) return []; const x = specs(e, semana);
-  return [el('ul', { className: 'ficha' }, ...[['Trabaja', x.musculos], ['Ritmo', x.ritmo], ['Respiración', x.respira], ['Esfuerzo', x.esfuerzo]].map(([k, v]) => el('li', {}, el('b', { textContent: k }), ' ' + v)))]; };
-const detalle = e => [video(e.nombre), ...extra(e), txt('p', e.x[1]), txt('p', 'Más fácil: ' + e.x[2]), txt('p', `Descansá ${e.descanso} segundos entre series.`)];
+const detalle = e => [video(e.nombre), txt('p', e.x[1]), txt('p', 'Más fácil: ' + e.x[2]), txt('p', `Descansá ${e.descanso} segundos entre series.`)];
 function plegable(titulo, sub, img, contenido) {
   const cuerpo = el('div', { className: 'cuerpo' });
   const d = el('details', { className: 'ej' }, el('summary', {}, el('img', { src: `https://i.ytimg.com/vi/${img}/mqdefault.jpg`, alt: '', loading: 'lazy' }), el('div', {}, txt('strong', titulo), txt('span', sub))), cuerpo);
@@ -495,10 +498,25 @@ function plegable(titulo, sub, img, contenido) {
 }
 const bloque = (t, pasos, a) => plegable(t, bloques(a) + ' minutos', VIDEOS[t], () => [video(t), lista(pasos)]);
 
+// Pagado: el plan vive en el mail. La web solo lo dice, bien claro.
+function enviado(a, m, fallo) {
+  const mail = get('mail'), aviso = txt('p', '');
+  aviso.setAttribute('role', 'status');
+  show(el('div', { className: 'enviado' },
+      el('div', { className: 'sobre', textContent: fallo ? '!' : '✓' }),
+      txt('h1', fallo ? 'Pago aprobado, pero el mail no salió' : 'Tu plan está en tu mail'),
+      el('p', {}, fallo ? 'Descargalo acá y escribinos para que te lo reenviemos.' : 'Lo mandamos a ', ...(!fallo ? [el('b', { textContent: mail || 'tu e-mail' })] : [])),
+      ...(fallo ? [btn('Descargar mi plan', () => exportar(a, aviso, m)), aviso] : [])),
+    el('div', { className: 'card gris' }, lista([`Buscá el asunto "Tu plan MamaFit, mes ${m + 1}".`, 'Puede tardar unos minutos. Revisá Spam y Promociones.', 'Abrí el PDF adjunto y guardalo: ahí está todo tu plan.'], 'checks')),
+    el('div', { className: 'card' }, txt('h3', '¿Dudas o no te llegó?'), txt('p', `Escribinos a ${CONFIG.mail}. Respondemos dentro de las 48 horas.`), btn('Escribir a soporte', escribir, 'sec')),
+    btn(`¿Terminaste el mes ${m + 1}? Pedí el mes ${m + 2}`, () => { mes = m + 1; semana = dia = 0; set('mes', mes); verRutina(); }, 'texto'));
+}
+
 function verRutina() {
   clearInterval(reloj);
   const a = yo(); if (!a) return inicio();
   cargarPDF().catch(() => {});
+  if (pagado(mes)) return enviado(a, mes);
   const libre = !mes && !semana, abierto = libre || pagado(mes), eq = get('equipo');
   const hechos = get('hechos') || {};
   const tabs = (n, act, nombre, f) => el('div', { className: 'tabs' }, ...[...Array(n).keys()].map(i => btn(nombre(i), () => f(i), i === act ? 'on' : 'sec')));
@@ -522,24 +540,13 @@ function verRutina() {
     ...ejercicios.map(e => plegable(e.nombre, dosisTexto(e), VIDEOS[e.nombre], () => detalle(e))),
     bloque('Vuelta a la calma', CALMA, a));
 
-  if (pagado(mes)) {
-    const recetas = recetasDelMes(a, mes), reto = retoDelMes(mes);
-    const extraCaja = (t, sub, contenido) => { const c = el('div'); const d = el('details', { className: 'card' }, el('summary', {}, t), txt('p', sub), c); d.ontoggle = () => c.replaceChildren(...(d.open ? contenido() : [])); return d; };
-    nodos.push(txt('h2', 'Tus regalos del mes'),
-      extraCaja('Recetas del mes', recetas.length + ' ideas simples y la lista de compras', () => [...recetas.map(r => el('details', {}, txt('summary', `${r[0]} · ${r[2]} min`), lista(r[4]), txt('p', r[5]))),
-        el('details', {}, txt('summary', 'Lista de compras'), lista(compras(recetas)))]),
-      extraCaja('Reto: ' + reto[0], '30 días, un hábito chico', () => [txt('p', reto[1])]),
-      extraCaja('Rutina exprés', '8 minutos para los días complicados', () => [txt('p', '2 vueltas, 40 segundos cada ejercicio y 20 de descanso.'), ...expres(a, mes).map(n => plegable(n, '40 segundos', VIDEOS[n], () => [video(n), txt('p', porNombre(n).x[1])]))]));
-  }
-
   const aviso = txt('p', '');
   aviso.setAttribute('role', 'status');
-  nodos.push(el('div', { className: 'card' + (pagado(mes) ? ' premium' : '') }, txt('h3', pagado(mes) ? 'Tu planilla Premium' : 'Guardá tu semana'), txt('p', pagado(mes) ? 'Tu perfil, el mapa del mes, 12 sesiones con ritmo y respiración, y casillas para registrar tu progreso.' : 'Las 3 rutinas con series y links a los videos.'),
-    el('div', { className: 'par' }, btn('Copiar', () => copiar(texto(a), aviso), 'sec'), btn(pagado(mes) ? 'Descargar planilla' : 'Guardar PDF', () => exportar(a, aviso), 'sec')), aviso,
+  nodos.push(el('div', { className: 'card' }, txt('h3', 'Guardá tu semana'), txt('p', 'Las 3 rutinas con series y links a los videos.'),
+    el('div', { className: 'par' }, btn('Copiar', () => copiar(texto(a), aviso), 'sec'), btn('Guardar PDF', () => exportar(a, aviso), 'sec')), aviso,
     ...(/Instagram|FBAN|FBAV/.test(navigator.userAgent) ? [txt('p', 'Estás en el navegador de Instagram: si el PDF no se descarga, usá Copiar.')] : [])));
-  if (!pagado(mes)) nodos.push(el('div', { className: 'card premium' }, txt('h3', 'Para avanzar de verdad'), txt('p', 'Una semana es el comienzo. La recuperación de fuerza y postura se construye con constancia: el Plan Premium es un plan completo, con variaciones cada semana, para estar en forma mes a mes.'),
+  nodos.push(el('div', { className: 'card premium' }, txt('h3', 'Para avanzar de verdad'), txt('p', 'El Plan Premium te llega por mail: 4 semanas que progresan, recetas, reto y soporte.'),
     btn('Conocer Premium', () => { semana = 1; verRutina(); })));
-  else if (semana === 3) nodos.push(el('div', { className: 'card premium' }, txt('h3', `Seguí con el mes ${mes + 2}`), txt('p', 'Nuevas variaciones sobre la base que ya construiste.'), btn('Ver mes ' + (mes + 2), () => { mes++; semana = dia = 0; set('mes', mes); verRutina(); })));
   nodos.push(btn('Cambiar mis respuestas', () => pregunta(0, { ...a }), 'texto'), btn('Escribinos', escribir, 'texto'), btn('Ir al inicio', inicio, 'texto'));
   show(...nodos);
   fija(btn(`▶ Empezar día ${dia + 1}`, () => guiada(a, ejercicios)));
@@ -571,21 +578,21 @@ async function pagar(datos, tipo, a, m, aviso) {
     aviso.textContent = r.estado === 'revision' ? 'Tu pago quedó en revisión. Escribinos para confirmarlo.' : 'El pago no se aprobó. Revisá los datos o probá otra tarjeta.' + (r.motivo ? ` (Detalle: ${r.motivo})` : '');
     throw new Error(r.estado);
   }
-  sumarMes(m, r.clave);
-  semana = m ? 0 : 1; dia = 0; verRutina();
-  app.prepend(el('div', { className: 'card gris' }, txt('b', '¡Pago aprobado!'), txt('p', r.enviado ? `Te mandamos la rutina a ${datos.payer.email}.` : 'Tu plan ya está abierto. No pudimos mandar el mail: escribinos.')));
+  set('mail', datos.payer.email); sumarMes(m, r.clave);
+  mes = m; set('mes', m);
+  enviado(a, m, !r.enviado);
 }
 
 function cobro(a) {
   const aviso = txt('p', ''), caja = el('div', { id: 'mp' }), m = mes;
   aviso.setAttribute('role', 'status');
   const nodos = [txt('h3', `Plan Premium · Mes ${m + 1}`), el('div', { className: 'precio' }, CONFIG.precio, txt('small', ' por mes')),
-    lista(['Semanas con ejercicios variados', 'Más series y repeticiones de a poco', '8 recetas nuevas con lista de compras', 'Reto del mes y rutina exprés', 'Todo te llega por mail en PDF', 'Sin cobro automático'], 'checks')];
+    lista(['Semanas con ejercicios variados', 'Más series y repeticiones de a poco', '8 recetas nuevas con lista de compras', 'Reto del mes y rutina exprés', 'Soporte por mail', 'Sin cobro automático'], 'checks')];
   if (!cobroOnline()) {
     const b = btn('Pago disponible muy pronto', null); b.disabled = true;
     nodos.push(b);
   } else {
-    nodos.push(txt('p', `Pagás con tarjeta acá mismo. Se cobra en pesos uruguayos: $ ${CONFIG.monto}.`), caja, aviso);
+    nodos.push(el('div', { className: 'porMail' }, txt('b', '📩 Tu plan te llega por mail'), txt('p', 'En un PDF, apenas se aprueba el pago. No se muestra en la web. Escribí bien tu e-mail en el formulario.')), txt('p', `Pagás con tarjeta acá mismo. Se cobra en pesos uruguayos: $ ${CONFIG.monto}.`), caja, aviso);
     Promise.all([cargar('https://sdk.mercadopago.com/js/v2'), cargarPDF()]).then(() => {
       if (!caja.isConnected) return;
       window.brick?.unmount(); 
@@ -716,7 +723,7 @@ function armarPremium(PDF, a, m) {
   parrafo('Las recetas son ideas generales, no un plan de nutrición. Revisá las etiquetas si tenés alergias o intolerancias.', 14, Math.min(y + 4, 283), 182, 8, gris);
 
   const total = doc.getNumberOfPages();
-  for (let p = 1; p <= total; p++) { doc.setPage(p); t(`MamaFit · plan de ${a.n} · no reemplaza a un médico`, 14, 292, 7.5, gris); t(`${p} / ${total}`, 196, 292, 7.5, gris, 'normal', { align: 'right' }); }
+  for (let p = 1; p <= total; p++) { doc.setPage(p); t(`MamaFit · plan de ${a.n} · dudas: ${CONFIG.mail} · no reemplaza a un médico`, 14, 292, 7.5, gris); t(`${p} / ${total}`, 196, 292, 7.5, gris, 'normal', { align: 'right' }); }
   return doc;
 }
 
@@ -789,11 +796,11 @@ function armarPDF(PDF, a, cuales = [semana], m = mes) {
   }));
   return doc;
 }
-async function exportar(a, aviso) {
+async function exportar(a, aviso, m) {
   aviso.textContent = 'Armando el PDF...';
   try {
-    const PDF = await cargarPDF(), premium = pagado(mes);
-    const blob = (premium ? armarPremium(PDF, a, mes) : armarPDF(PDF, a)).output('blob'), nombre = premium ? `MamaFit-plan-mes-${mes + 1}.pdf` : `MamaFit-semana-${semana + 1}.pdf`;
+    const PDF = await cargarPDF(), premium = m !== undefined;
+    const blob = (premium ? armarPremium(PDF, a, m) : armarPDF(PDF, a)).output('blob'), nombre = premium ? `MamaFit-plan-mes-${m + 1}.pdf` : `MamaFit-semana-${semana + 1}.pdf`;
     const file = new File([blob], nombre, { type: 'application/pdf' });
     if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [file] })) {
       try { await navigator.share({ files: [file] }); return aviso.textContent = ''; } catch (e) { if (e.name === 'AbortError') return aviso.textContent = ''; }

@@ -6,6 +6,32 @@ const WEB = 'https://manu-alz.github.io/mamafit/';
 const responder = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 const props = () => PropertiesService.getScriptProperties();
 
+const limpio = n => String(n).replace(/[<>&"]/g, '').slice(0, 30);
+const carta = (titulo, parrafos) => '<div style="font-family:Arial,sans-serif;max-width:480px;color:#1a1419"><h2 style="color:#b02a60">' + titulo + '</h2>' +
+  parrafos.map(p => '<p>' + p + '</p>').join('') + '<p style="font-size:12px;color:#655c63">MamaFit no reemplaza a un médico. Si algo duele, frená.</p></div>';
+
+// Seguimiento: a los 12 y a los 25 días de la compra. Ejecutá activarSeguimiento() una sola vez.
+const SEGUIMIENTO = [
+  { dia: 12, asunto: '¿Cómo venís con tu plan?', texto: ['Ya pasaron casi dos semanas. ¿Pudiste hacer las rutinas?', '<b>Respondé este mail</b> contándonos qué te costó, qué te gustó o si algo te molestó, y te ayudamos a ajustarlo.'] },
+  { dia: 25, asunto: 'Se termina tu mes en MamaFit', texto: ['Estás por completar tu plan. ¿Cómo te sentís?', 'Cuando quieras seguir, entrá a <a href="' + WEB + '">MamaFit</a> desde el mismo teléfono y pedí el mes siguiente: trae rutinas, recetas y reto nuevos.'] }
+];
+function seguimiento() {
+  const todo = props().getProperties();
+  Object.keys(todo).filter(k => k.indexOf('s:') === 0).forEach(k => {
+    const c = JSON.parse(todo[k]), paso = SEGUIMIENTO[c.enviados];
+    if (!paso) return props().deleteProperty(k);
+    if ((Date.now() - c.fecha) / 864e5 < paso.dia) return;
+    MailApp.sendEmail({ to: c.mail, name: 'MamaFit', subject: paso.asunto,
+      htmlBody: carta('Hola ' + c.nombre, paso.texto.concat('Si no querés recibir estos mails, respondé "no".')) });
+    c.enviados++;
+    props().setProperty(k, JSON.stringify(c));
+  });
+}
+function activarSeguimiento() {
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'seguimiento').forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('seguimiento').timeBased().everyDays(1).atHour(10).create();
+}
+
 // La web consulta si una clave corresponde a un pago real.
 function doGet(e) {
   const mes = props().getProperty('k:' + e.parameter.k);
@@ -32,16 +58,16 @@ function doPost(e) {
 
   const clave = Utilities.getUuid();
   props().setProperty('k:' + clave, String(d.mes));
+  props().setProperty('s:' + clave, JSON.stringify({ mail: f.payer.email, nombre: limpio(d.nombre), fecha: Date.now(), enviados: 0 }));
   let enviado = true;
   try {
-    const enlace = (String(d.enlace).indexOf(WEB) === 0 ? d.enlace : WEB + '#') + '&k=' + clave;
-    const nombre = String(d.nombre).replace(/[<>&"]/g, '').slice(0, 30);
+    const nombre = limpio(d.nombre);
     MailApp.sendEmail({
       to: f.payer.email, bcc: Session.getEffectiveUser().getEmail(), name: 'MamaFit',
       subject: 'Tu plan MamaFit, mes ' + (d.mes + 1),
-      htmlBody: '<div style="font-family:Arial,sans-serif;max-width:480px;color:#1a1419"><h2 style="color:#b02a60">¡Gracias, ' + nombre + '!</h2>' +
-        '<p>Te adjuntamos tus 4 semanas en PDF.</p><p><a href="' + enlace + '" style="background:#b02a60;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none">Abrir mi rutina</a></p>' +
-        '<p style="font-size:12px;color:#655c63">Guardá este mail: el botón abre tu plan en cualquier teléfono. Si algo duele, frená.</p></div>',
+      htmlBody: carta('¡Gracias, ' + nombre + '!', ['Tu plan completo está en el <b>PDF adjunto</b>. Guardalo en tu teléfono.',
+        '¿Dudas sobre un ejercicio o algo te molesta? <b>Respondé este mail</b>: contestamos dentro de las 48 horas.',
+        'Te vamos a escribir un par de veces durante el mes para saber cómo vas.']),
       attachments: [Utilities.newBlob(Utilities.base64Decode(d.pdf), 'application/pdf', 'MamaFit-mes-' + (d.mes + 1) + '.pdf')]
     });
   } catch (err) { enviado = false; console.error(err); }
