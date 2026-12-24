@@ -473,13 +473,13 @@ function cargar(src, extra = {}) {
 const sumarMes = (m, clave) => { const l = get('meses') || []; while (l.length <= m) l.push(clave); set('meses', l); };
 
 // Cobra en el servidor, desbloquea y el servidor manda la rutina al mail de la tarjeta.
-async function pagar(datos, tipo, a, m, aviso) {async function pagar(datos, a, m, aviso) {
+async function pagar(datos, tipo, a, m, aviso) {
   aviso.textContent = 'Procesando tu pago...';
   let r;
   try {
     const doc = armarPDF(await cargarPDF(), a, [0, 1, 2, 3], m);
     r = await (await fetch(CONFIG.servidor, { method: 'POST', body: JSON.stringify({
-      id: crypto.randomUUID(), pago: datos, tipo, mes: m,pago: datos, mes: m, nombre: a.n, enlace: url() + '#yo=' + b64(a), pdf: doc.output('datauristring').split(',')[1] }) })).json();
+      id: crypto.randomUUID(), pago: datos, tipo, mes: m, nombre: a.n, enlace: url() + '#yo=' + b64(a), pdf: doc.output('datauristring').split(',')[1] }) })).json();
   } catch (e) {
     aviso.textContent = 'No pudimos confirmar el pago. Antes de reintentar, fijate en tu mail o escribinos.';
     throw e;
@@ -509,7 +509,7 @@ function cobro(a) {
       return new MercadoPago(CONFIG.mpPublicKey, { locale: 'es-UY' }).bricks().create('cardPayment', 'mp', {
         initialization: { amount: CONFIG.monto },
         customization: { paymentMethods: { maxInstallments: 1 } },
-        callbacks: { onReady: () => {}, onError: e => console.error(e), onSubmit: (datos, extra) => pagar(datos, extra?.paymentTypeId, a, m, aviso)onSubmit: datos => pagar(datos, a, m, aviso) }
+        callbacks: { onReady: () => {}, onError: e => console.error(e), onSubmit: (datos, extra) => pagar(datos, extra?.paymentTypeId, a, m, aviso) }
       }).then(c => window.brick = c);
     }).catch(() => aviso.textContent = 'No pudimos cargar el formulario de pago. Revisá tu conexión.');
   }
