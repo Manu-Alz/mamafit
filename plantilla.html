@@ -57,7 +57,7 @@ input,textarea{width:100%;font:inherit;padding:13px;border-radius:12px;border:1p
 .checks{list-style:none;padding:0;margin:8px 0 20px}
 .checks li{padding:7px 0 7px 28px;position:relative;color:var(--mut)}
 .checks li:before{content:"✓";position:absolute;left:0;color:var(--acc);font-weight:800}
-.faq{max-width:640px}
+.faq{max-width:680px;margin:0 auto}.faq>h2{text-align:center}
 .gris{background:var(--soft);border-color:transparent}
 ul{padding-left:20px;margin:8px 0;color:var(--mut)}
 .barra{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:16px 0}
@@ -74,7 +74,14 @@ ul{padding-left:20px;margin:8px 0;color:var(--mut)}
 .reloj{font-size:3.2rem;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
 details{border-bottom:1px solid var(--line);padding:16px 0}
 summary{font-weight:600;cursor:pointer}
-footer{margin-top:56px;border-top:1px solid var(--line);padding:22px 0 40px;font-size:.8rem;color:var(--mut)}
+footer{margin-top:64px;background:var(--ink);color:#fff;padding:40px 0 28px}
+.pie{display:flex;flex-wrap:wrap;gap:22px;justify-content:space-between;align-items:center;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.14)}
+.marca{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.1rem}
+.marca img{border-radius:50%}
+footer p{margin:8px 0 0;color:#c9bfc6;font-size:.92rem}
+.ig{color:#fff;text-decoration:none;font-weight:600;font-size:.92rem;border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:11px 18px;transition:background .2s,color .2s}
+.ig:hover{background:#fff;color:var(--ink)}
+footer .aviso{margin-top:18px;font-size:.78rem;color:#a89da5}
 @keyframes subir{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes llenar{from{transform:scaleX(0)}}
 main>*{animation:subir .5s ease both}
@@ -89,7 +96,13 @@ main>*{animation:subir .5s ease both}
 <body>
 <header><div class="ancho"><img src="__LOGO__" width="34" height="34" alt=""><span>MamaFit</span><button class="sec" id="mio" hidden>Mi rutina</button></div></header>
 <main id="app"></main>
-<footer class="ancho">MamaFit es una guía de ejercicio y no reemplaza a un médico ni a un fisioterapeuta. Si sentís dolor, mareo o falta de aire fuera de lo normal, frená y consultá. Los videos son de sus autores en YouTube. Tus respuestas se guardan en tu teléfono y solo nos llegan si nos mandás tu código.</footer>
+<footer><div class="ancho">
+<div class="pie">
+<div><div class="marca"><img src="__LOGO__" width="34" height="34" alt="">MamaFit</div><p>Rutinas de 30 minutos para mamás, en casa.</p></div>
+<a class="ig" href="https://ig.me/m/equipomamafit" target="_blank" rel="noopener">Escribinos por Instagram</a>
+</div>
+<p class="aviso">MamaFit no reemplaza a un médico. Si sentís dolor o mareo, frená y consultá. Videos de sus autores en YouTube.</p>
+</div></footer>
 <script>
 // Para cobrar en la página: pegá el link y el product_id de tu producto de Gumroad (con claves de licencia).
 const CONFIG = { instagram: 'equipomamafit', precio: 'US$9', pagoUrl: '', productoId: '' };
